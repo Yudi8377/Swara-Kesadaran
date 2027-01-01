@@ -2,7 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Swara Kesadaran - Literasi Lintas Tradisi",
   "type": "object",
-  "required": ["id", "tradition", "theme", "contentType", "summary", "affirmation", "reviewStatus"],
+  "required": ["id", "tradition", "theme", "contentType", "summary", "reviewStatus"],
+  "allOf": [
+    {
+      "if": {
+        "properties": { "contentType": { "const": "universal_original_reflection" } }
+      },
+      "then": { "required": ["affirmation"] }
+    }
+  ],
   "properties": {
     "id": { "type": "string", "minLength": 1 },
     "tradition": { "type": "string", "minLength": 1 },

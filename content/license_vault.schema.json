@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Swara Kesadaran Content License Vault",
+  "type": "object",
+  "required": ["schemaVersion", "updatedOn", "policy", "entries"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "updatedOn": { "type": "string", "format": "date" },
+    "policy": { "type": "string", "minLength": 1 },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "status", "title", "license", "publicAffirmation", "commercialUse", "reviewStatus"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "license": { "type": "string", "minLength": 1 },
+          "publicAffirmation": { "type": "boolean" },
+          "commercialUse": { "type": "string", "minLength": 1 },
+          "reviewStatus": { "type": "string", "minLength": 1 },
+          "source": { "type": "object" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

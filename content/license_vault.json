@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2027-01-01",
+  "policy": "Only original universal reflections are approved for public affirmation use. Drafts remain read-only and need review.",
+  "entries": [
+    {
+      "id": "original-universal-reflections",
+      "kind": "text",
+      "status": "approved_for_public_affirmation",
+      "title": "Refleksi universal original Swara Kesadaran",
+      "creator": "Swara Kesadaran project",
+      "license": "Original project content; repository license pending",
+      "attribution": "Swara Kesadaran",
+      "publicAffirmation": true,
+      "commercialUse": "pending_project_license_review",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "original-web-audio",
+      "kind": "audio",
+      "status": "original_generated",
+      "title": "Sound & Breath Studio Web Audio synthesis",
+      "creator": "Swara Kesadaran project",
+      "license": "Original browser-generated audio; no third-party recording or melody",
+      "attribution": "Swara Kesadaran",
+      "publicAffirmation": false,
+      "commercialUse": "pending_project_license_review",
+      "reviewStatus": "approved_technical_only",
+      "notes": "Original Web Audio synthesis, including an original pentatonic Nusantara-inspired ambient preset; not a traditional recording, medical therapy, or brainwave claim."
+    },
+    {
+      "id": "affirmation-cards",
+      "kind": "image_pdf",
+      "status": "original_assets",
+      "title": "Afirmasi 2027 kartu HP/A4",
+      "creator": "Swara Kesadaran project",
+      "license": "Original project assets; repository license pending",
+      "attribution": "Swara Kesadaran",
+      "publicAffirmation": true,
+      "commercialUse": "pending_project_license_review",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "quran-49-13",
+      "kind": "paraphrase",
+      "status": "needs_cultural_review",
+      "title": "Al-Qur'an",
+      "tradition": "Islam",
+      "source": {
+        "title": "Al-Qur'an",
+        "reference": "Quran 49:13 (Al-Hujurat)",
+        "url": "https://quran.com/al-hujurat/13",
+        "license": "Paraphrase only; no direct quotation included",
+        "permission": "Review required before any direct quotation"
+      },
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review required before any direct quotation",
+      "publicAffirmation": false,
+      "directQuotation": false,
+      "commercialUse": "blocked_pending_review",
+      "reviewStatus": "needs_cultural_review",
+      "notes": "Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Islam."
+    },
+    {
+      "id": "dhammapada-5",
+      "kind": "paraphrase",
+      "status": "needs_cultural_review",
+      "title": "Dhammapada",
+      "tradition": "Buddha",
+      "source": {
+        "title": "Dhammapada",
+        "reference": "Dhammapada 5, Chapter 1",
+        "url": "https://www.buddhanet.net/e-learning/buddhism/dp01/",
+        "license": "Paraphrase only; no direct quotation included",
+        "permission": "Review translation and license before direct quotation"
+      },
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review translation and license before direct quotation",
+      "publicAffirmation": false,
+      "directQuotation": false,
+      "commercialUse": "blocked_pending_review",
+      "reviewStatus": "needs_cultural_review",
+      "notes": "Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Buddha."
+    },
+    {
+      "id": "bhagavad-gita-2-47",
+      "kind": "paraphrase",
+      "status": "needs_cultural_review",
+      "title": "Bhagavad Gita",
+      "tradition": "Hindu",
+      "source": {
+        "title": "Bhagavad Gita",
+        "reference": "Bhagavad Gita 2.47",
+        "url": "https://heritage.iitk.ac.in/SBG/2.47?view=simple",
+        "license": "Paraphrase only; no direct quotation included",
+        "permission": "Review context and license before direct quotation"
+      },
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review context and license before direct quotation",
+      "publicAffirmation": false,
+      "directQuotation": false,
+      "commercialUse": "blocked_pending_review",
+      "reviewStatus": "needs_cultural_review",
+      "notes": "Paraphrase dalam konteks karma yoga; perlu review oleh praktisi atau pakar Hindu."
+    },
+    {
+      "id": "matthew-5-7",
+      "kind": "paraphrase",
+      "status": "needs_cultural_review",
+      "title": "Alkitab",
+      "tradition": "Kristen",
+      "source": {
+        "title": "Alkitab",
+        "reference": "Matius 5:7",
+        "url": "https://bible.usccb.org/bible/matthew/5",
+        "license": "Paraphrase only; no direct quotation included",
+        "permission": "Review translation and license before direct quotation"
+      },
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review translation and license before direct quotation",
+      "publicAffirmation": false,
+      "directQuotation": false,
+      "commercialUse": "blocked_pending_review",
+      "reviewStatus": "needs_cultural_review",
+      "notes": "Paraphrase, bukan kutipan dari terjemahan USCCB. Perlu review oleh praktisi atau pakar Kristen."
+    },
+    {
+      "id": "tao-te-ching-8",
+      "kind": "paraphrase",
+      "status": "needs_cultural_review",
+      "title": "Tao Teh King",
+      "tradition": "Taoisme / Tiongkok",
+      "source": {
+        "title": "Tao Teh King",
+        "reference": "Tao Te Ching 8",
+        "url": "https://www.gutenberg.org/files/216/216-h/216-h.htm",
+        "license": "Paraphrase only; no direct quotation included",
+        "permission": "Project Gutenberg license applies to source text; review before direct quotation"
+      },
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Project Gutenberg license applies to source text; review before direct quotation",
+      "publicAffirmation": false,
+      "directQuotation": false,
+      "commercialUse": "blocked_pending_review",
+      "reviewStatus": "needs_cultural_review",
+      "notes": "Paraphrase, bukan kutipan dari terjemahan James Legge. Perlu review oleh praktisi atau pakar Taoisme."
+    },
+    {
+      "id": "primbon-nusantara",
+      "kind": "text",
+      "status": "pending_source_context_review",
+      "title": "Primbon Nusantara",
+      "creator": "Unverified",
+      "license": "Unknown; no content included",
+      "publicAffirmation": false,
+      "commercialUse": "blocked_pending_review",
+      "reviewStatus": "needs_source_context_and_cultural_review",
+      "notes": "Specific Java draft primbon-jawa-weton is read-only with needs_source_review. Bali and other regional Primbon remain pending local sources, context, rights, and cultural review."
+    },
+    {
+      "id": "external-video-music",
+      "kind": "media",
+      "status": "excluded_pending_license_and_permission",
+      "title": "External YouTube/video/music redistribution",
+      "creator": "Third parties",
+      "license": "Not verified",
+      "publicAffirmation": false,
+      "commercialUse": "blocked",
+      "reviewStatus": "excluded",
+      "notes": "No external media is redistributed. Verify license, attribution, NC/ND terms, and creator permission."
+    },
+    {
+      "id": "primbon-jawa-weton",
+      "kind": "paraphrase",
+      "status": "needs_source_review",
+      "title": "Javanologi Explore — Tradisi Jawa: Primbon",
+      "tradition": "Jawa / Nusantara",
+      "source": {
+        "title": "Javanologi Explore — Tradisi Jawa: Primbon",
+        "reference": "Universitas Sebelas Maret, 17 Oktober 2022",
+        "url": "https://javanologi.uns.ac.id/2022/10/17/javanologi-explore-tradisi-jawa-primbon/",
+        "license": "Paraphrase only; no direct quotation included; redistribution rights require review",
+        "permission": "Source/context, cultural review, and permission required before publication or commercial use"
+      },
+      "license": "Paraphrase only; no direct quotation included; redistribution rights require review",
+      "permission": "Source/context, cultural review, and permission required before publication or commercial use",
+      "publicAffirmation": false,
+      "directQuotation": false,
+      "commercialUse": "blocked_pending_review",
+      "reviewStatus": "needs_source_review",
+      "notes": "Draft internal Primbon Nusantara. Tidak ada kutipan langsung atau affirmasi. Perlu verifikasi naskah primer, konteks lokal, hak redistribusi, dan reviewer budaya Jawa. Metadata katalog UI Primbon jawi juga diperiksa, tetapi isi manuskrip tidak disalin."
+    }
+  ]
+}

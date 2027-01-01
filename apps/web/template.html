@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b3d">
+  <meta name="description" content="Swara Kesadaran — ruang refleksi, afirmasi original, literasi lintas tradisi, dan audio original untuk relaksasi.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Swara Kesadaran</title>
+  <!-- INLINE_STYLES -->
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><strong>Swara</strong><span>Kesadaran</span></div></div>
+      <nav aria-label="Navigasi utama">
+        <button class="nav-btn active" data-view="home" aria-current="page"><span class="nav-icon">⌂</span>Beranda</button>
+        <button class="nav-btn" data-view="sessions"><span class="nav-icon">♫</span>Sesi & audio</button>
+        <button class="nav-btn" data-view="affirmations"><span class="nav-icon">✧</span>Afirmasi</button>
+        <button class="nav-btn" data-view="literasi"><span class="nav-icon">▤</span>Literasi</button>
+        <button class="nav-btn" data-view="journal"><span class="nav-icon">▤</span>Jurnal</button>
+        <button class="nav-btn" data-view="companion"><span class="nav-icon">◇</span>SwarA</button>
+        <button class="nav-btn" data-view="privacy"><span class="nav-icon">◉</span>Privasi</button>
+      </nav>
+      <div class="privacy-pill"><strong>Lokal & privat</strong><span id="storageModeLabel">Mode lokal: data tersimpan di browser ini.</span></div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <header class="topbar">
+        <div><p class="eyebrow">RUANG UNTUK DIRIMU</p><h1 id="pageTitle">Beranda</h1></div>
+        <button class="memory-chip" data-view="privacy" id="memoryChip">Memori SwarA: nonaktif</button>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <span class="gold-label">SELAMAT DATANG</span>
+          <h2>Satu napas, satu niat,<br>satu langkah hari ini.</h2>
+          <p>Swara Kesadaran adalah ruang untuk bernapas, menulis niat, dan melihat progresmu—dengan kendali penuh di tanganmu.</p>
+          <div class="hero-actions"><button class="btn btn-gold" data-open-ritual>Mulai ritual 3 menit</button><button class="btn btn-light" data-view="companion">Tanya SwarA</button></div>
+        </div>
+        <div class="section-title"><h2>Perjalananmu</h2><p>Data lokal tersimpan di browser; sinkronisasi akun bersifat opsional</p></div>
+        <div class="grid grid-3">
+          <div class="card stat"><strong id="statSessions">0</strong><span>sesi audio diputar</span></div>
+          <div class="card stat"><strong id="statCheckins">0</strong><span>catatan refleksi</span></div>
+          <div class="card stat"><strong id="statAffirmations">0</strong><span>afirmasi dilakukan</span></div>
+        </div>
+        <div class="card mt">
+          <span class="gold-label">KEBUN INGATAN</span>
+          <h3 class="mt">Progres yang tumbuh dari refleksi Anda</h3>
+          <p>Setiap check-in menambahkan bunga; setiap afirmasi yang dilakukan menambahkan bintang. Visual ini hanya untuk refleksi pribadi.</p>
+          <div class="garden" id="memoryGarden"></div>
+          <p class="small muted mt" id="gardenSummary"></p>
+        </div>
+        <div class="grid grid-2 mt">
+          <div class="card"><span class="gold-label">NIAT HARI INI</span><h3 class="mt">Apa satu hal yang ingin kamu rawat?</h3><p>Tuliskan tujuan sederhana. AI companion tidak akan menggunakannya tanpa izin memori.</p><div class="goal-row"><input class="input" id="goalInput" aria-label="Niat harian" placeholder="Contoh: lebih sabar dan konsisten" maxlength="140"><button class="btn btn-soft" id="saveGoal">Simpan</button></div><p class="small mt" id="goalDisplay"></p></div>
+          <div class="card"><span class="gold-label">RITUAL 11.11</span><h3 class="mt">Berhenti sejenak, bukan terburu-buru.</h3><div class="ritual-steps"><div class="ritual-step"><span class="step-num">1</span><span>Duduk nyaman, tangan kanan di dada.</span></div><div class="ritual-step"><span class="step-num">2</span><span>Napas 4 detik, tahan 4, hembus 6.</span></div><div class="ritual-step"><span class="step-num">3</span><span>Ucapkan niat dan satu aksi kecil.</span></div></div><button class="btn btn-gold btn-small" data-open-ritual>Buka panduan</button></div>
+        </div>
+        <div class="card mt"><span class="gold-label">AFIRMASI HARI INI</span><h3 class="mt" id="dailyAffirmation">Saya memberi ruang untuk bertumbuh dengan sabar.</h3><p>Tidak perlu sempurna. Cukup hadir dan mengambil satu langkah yang mungkin.</p><button class="btn btn-soft btn-small" data-view="affirmations">Lihat semua afirmasi</button></div>
+      </section>
+
+      <section class="view" id="view-sessions">
+        <div class="grid grid-3">
+          <div class="card session-card"><div class="session-icon">≈</div><span class="gold-label">Relaksasi</span><h3 class="mt">Tenang &amp; lembut</h3><p>Ambient original dengan nada rendah untuk menemani latihan napas.</p><div class="session-meta">5–10 MENIT · AUDIO ORIGINAL</div><button class="btn btn-soft btn-small" data-session="relaksasi">Putar ambient</button></div>
+          <div class="card session-card"><div class="session-icon">◇</div><span class="gold-label">FOKUS</span><h3 class="mt">Jernih &amp; terarah</h3><p>Suara latar sederhana untuk menemani pekerjaan atau belajar ringan.</p><div class="session-meta">10–20 MENIT · AUDIO ORIGINAL</div><button class="btn btn-soft btn-small" data-session="fokus">Putar ambient</button></div>
+          <div class="card session-card"><div class="session-icon">☾</div><span class="gold-label">ISTIRAHAT</span><h3 class="mt">Menenangkan malam</h3><p>Nada rendah dan pelan. Hentikan kapan saja; jangan putar terlalu keras.</p><div class="session-meta">5–15 MENIT · AUDIO ORIGINAL</div><button class="btn btn-soft btn-small" data-session="istirahat">Putar ambient</button></div>
+        </div>
+        <div class="card mt" id="audioStudio">
+          <div class="section-title" style="margin:0 0 12px"><div><span class="gold-label">SOUND &amp; BREATH STUDIO</span><h3 class="mt">Audio original &amp; preset frekuensi</h3></div><span class="status-badge">ORIGINAL</span></div>
+          <p>Suara disintesis langsung di browser tanpa rekaman pihak ketiga. Pilih gaya ambient, preset frekuensi, atau keduanya. Ini untuk relaksasi/fokus, <strong>bukan hipnoterapi atau terapi medis</strong>; tidak ada klaim perubahan gelombang otak atau penyembuhan.</p>
+          <div class="form-row">
+            <div class="field"><label for="audioStyle">Gaya suara</label><select id="audioStyle"><option value="ambient">Ambient original</option><option value="frequency">Preset frekuensi</option><option value="both">Ambient + frekuensi</option></select></div>
+            <div class="field"><label for="musicPreset">Ambient original</label><select id="musicPreset"><option value="original">Ambient reflektif</option><option value="nusantara">Pentatonik Nusantara original · inspirasi, bukan rekaman adat</option></select></div>
+            <div class="field"><label for="frequencyPreset">Preset frekuensi</label><select id="frequencyPreset"><option value="relaksasi">Relaksasi · 174,61 Hz</option><option value="fokus">Fokus · 256 Hz</option><option value="istirahat">Istirahat · 110 Hz</option><option value="netral">Netral · 196 Hz</option></select></div>
+          </div>
+          <div class="form-row mt"><div class="field"><label for="audioDuration">Durasi otomatis</label><select id="audioDuration"><option value="300">5 menit</option><option value="600" selected>10 menit</option><option value="900">15 menit</option><option value="1800">30 menit</option><option value="0">Tanpa batas (awas volume)</option></select></div><div class="field"><label for="volume">Volume · mulai rendah</label><input id="volume" type="range" min="0" max="100" value="20"><span class="small muted" id="volumeValue">20%</span></div></div>
+          <div class="audio-bar"><button class="btn btn-gold btn-small" id="playAudio">Putar audio</button><button class="btn btn-soft btn-small" id="stopAudio">Hentikan audio</button></div><div class="audio-status" id="audioStatus" role="status">Audio belum diputar.</div>
+          <p class="small muted mt">Jika merasa tidak nyaman, pusing, atau terdistraksi, hentikan audio dan bernapas normal. Konsultasikan dengan profesional untuk kondisi medis, epilepsi, kehamilan, atau gangguan jiwa tertentu.</p>
+        </div>
+        <div class="card mt"><h3>Latihan napas 4–4–6</h3><p>Tarik napas 4 detik, tahan 4 detik, hembuskan 6 detik. Jika tidak nyaman, bernapaslah normal dan hentikan latihan.</p><button class="btn btn-gold btn-small" data-open-ritual>Mulai visual napas</button></div>
+      </section>
+
+      <section class="view" id="view-affirmations">
+        <div class="card" style="margin-bottom:16px"><div class="field"><label for="affirmationAttribution">Mode atribusi affirmasi</label><select id="affirmationAttribution"><option value="full">Atribusi lengkap</option><option value="optional">Atribusi opsional</option><option value="universal">Universal saja</option></select></div><p class="small muted mt">Semua affirmasi di daftar ini adalah refleksi original universal Swara Kesadaran.</p></div>
+        <div class="card" style="margin-bottom:16px">
+          <span class="gold-label">RITUAL LINGKUNGAN</span>
+          <h3 class="mt">Reset Rumah &amp; Usaha</h3>
+          <p>Bersihkan atau rapikan satu area, tetapkan niat baik, lalu lakukan satu perbaikan nyata. Ritual ini bersifat praktis dan simbolis.</p>
+          <button class="btn btn-gold btn-small" id="openReset">Buka ritual reset</button>
+          <span class="small muted" id="resetCount" style="margin-left:8px"></span>
+        </div>
+        <div class="section-title" style="margin-top:0"><div><h2>Afirmasi yang bisa kamu pakai</h2><p>Pilih kategori, baca perlahan, lalu pilih satu aksi kecil.</p></div></div>
+        <div class="chip-row" id="affirmationFilters"></div>
+        <div class="affirmation-grid" id="affirmationList"></div>
+        <div class="notice"><strong>Catatan:</strong> affirmasi adalah alat refleksi, bukan jaminan hasil atau pengganti perawatan kesehatan, keuangan, hukum, maupun profesional lainnya.</div>
+      </section>
+
+      <section class="view" id="view-literasi">
+        <div class="section-title" style="margin-top:0"><div><h2>Literasi Lintas Tradisi</h2><p>Ringkasan, refleksi, dan affirmasi dengan konteks.</p></div></div>
+        <div class="notice"><strong>Kurasi:</strong> Hanya refleksi universal original yang disetujui untuk affirmasi publik. Paraphrase tradisi tetap read-only, berstatus <code>needs_cultural_review</code>, dan tidak menampilkan affirmasi.</div>
+        <div class="card" style="margin-bottom:16px"><div class="field"><label for="literacyMode">Mode tampilan</label><select id="literacyMode"><option value="full">Atribusi lengkap</option><option value="optional">Atribusi opsional</option><option value="universal">Universal saja</option></select></div></div>
+        <div class="affirmation-grid" id="literacyList"></div>
+        <details class="curation-queue"><summary><strong>Kurasi internal · draft read-only</strong><span>6 paraphrase · review sumber/budaya · bukan affirmasi publik</span></summary><div class="affirmation-grid" id="literacyDraftList"></div></details>
+        <div class="card mt"><div class="section-title" style="margin:0 0 12px"><div><h3>Content License Vault</h3><p>Inventaris read-only untuk review lisensi, atribusi, dan hak komersial.</p></div><span class="status-badge">READ-ONLY</span></div><div class="entries" id="licenseVaultList"></div></div>
+      </section>
+
+      <section class="view" id="view-journal">
+        <div class="grid grid-2">
+          <div class="card"><h3>Tulis check-in hari ini</h3><p id="journalPrivacyNote">Catatan disimpan lokal di browser. Jika akun terhubung, sinkronisasi bersifat opsional.</p><form class="journal-form" id="journalForm"><div class="form-row"><div class="field"><label for="mood">Mood</label><select id="mood"><option>Tenang</option><option>Baik</option><option>Biasa saja</option><option>Lebih sulit</option><option>Sulit</option></select></div><div class="field"><label for="sleep">Tidur (jam, opsional)</label><input id="sleep" type="number" min="0" max="24" step="0.5" placeholder="7"></div></div><div class="field"><label for="journalNote">Apa yang ingin kamu catat?</label><textarea id="journalNote" placeholder="Satu hal yang saya rasakan, syukuri, atau butuhkan..." maxlength="1200"></textarea></div><button class="btn btn-gold" type="submit">Simpan refleksi</button></form></div>
+          <div class="card"><h3>Riwayat refleksi</h3><p id="journalSummary">Belum ada catatan.</p><div class="entries" id="journalList"></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-companion">
+        <div class="card"><div class="section-title" style="margin:0 0 12px"><div><h3>SwarA</h3><p id="companionMode">Companion · demo offline rule-based</p></div><span class="gold-label">BETA</span></div><div class="notice" id="companionNotice"><strong>Mode lokal:</strong> jawaban disusun dari aturan sederhana. Jangan gunakan sebagai diagnosis atau terapi.</div><div class="chat" id="chatLog" aria-live="polite"></div><div class="quick-prompts"><button class="chip quick-prompt">Saya butuh ketenangan</button><button class="chip quick-prompt">Bantu saya fokus</button><button class="chip quick-prompt">Bantu refleksi hari ini</button></div><form class="chat-form" id="chatForm"><input class="input" id="companionInput" aria-label="Pesan untuk SwarA" placeholder="Tulis pesan untuk SwarA..." maxlength="500" autocomplete="off"><button class="btn btn-gold" type="submit">Kirim</button></form><div class="voice-controls"><div class="field"><label for="voiceSelect">Suara SwarA</label><select id="voiceSelect"><option value="">Suara sistem default</option></select></div><div class="button-row"><button class="btn btn-soft btn-small" id="speakCompanion" type="button">Dengarkan jawaban</button><button class="btn btn-ghost btn-small" id="stopSpeaking" type="button">Hentikan suara</button></div></div><p class="small muted mt" id="voiceStatus" role="status">Suara menggunakan Web Speech API perangkat; ketersediaan suara Indonesia bergantung pada browser.</p><p class="small muted mt" id="chatStatus" role="status">Chat mentah tidak disimpan secara persisten.</p><p class="small muted mt">Jika memori aktif, backend hanya menggunakan ringkasan memori yang telah Anda setujui—bukan catatan jurnal mentah.</p></div>
+      </section>
+
+      <section class="view" id="view-privacy">
+        <div class="grid grid-2">
+          <div class="card"><h3>Akun &amp; sinkronisasi opsional</h3><p id="authStatus" role="status" aria-live="polite">Memeriksa konfigurasi backend…</p><form id="authForm" class="journal-form"><div class="field"><label for="authEmail">Email</label><input class="input" id="authEmail" type="email" autocomplete="username" placeholder="nama@example.com"></div><div class="field"><label for="authPassword">Kata sandi</label><input class="input" id="authPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></div><div class="button-row"><button class="btn btn-gold btn-small" id="authSubmit" type="submit">Masuk</button><button class="btn btn-soft btn-small" id="authSignup" type="button">Daftar</button></div></form><button class="btn btn-soft btn-small mt" id="logoutAuth" hidden>Keluarkan sesi</button><p class="small muted mt">Token sesi hanya disimpan di <code>sessionStorage</code> tab ini, bukan localStorage. Jangan gunakan perangkat bersama.</p></div>
+          <div class="card"><h3>Memori &amp; data</h3><p>Toggle ini mengontrol apakah SwarA boleh menggunakan ringkasan refleksi. Data inti tetap dapat dipakai secara lokal.</p><div class="settings-row"><div><h3>Memori SwarA</h3><p>Gunakan ringkasan yang Anda setujui untuk konteks companion.</p></div><label class="switch"><input type="checkbox" id="memoryToggle" aria-label="Izinkan SwarA menggunakan ringkasan refleksi"><span class="slider"></span></label></div><div class="settings-row"><div><h3>Ekspor data</h3><p>Unduh salinan JSON data Anda.</p></div><button class="btn btn-soft btn-small" id="exportData">Ekspor</button></div><div class="settings-row"><div><h3>Hapus data</h3><p>Hapus data lokal dan, jika terhubung, data server.</p></div><button class="btn btn-danger btn-small" id="deleteData">Hapus</button></div></div>
+        </div>
+        <div class="grid grid-2 mt">
+          <div class="card"><h3>Batas yang kami jaga</h3><p>Swara Kesadaran adalah alat edukasi dan refleksi. Bukan perangkat medis, hipnoterapi, atau pengganti tenaga profesional.</p><div class="notice"><strong>Keamanan:</strong> hentikan audio jika tidak nyaman. Untuk kondisi medis, epilepsi, kehamilan, atau gangguan jiwa tertentu, konsultasikan dengan profesional sebelum menggunakan audio relaksasi.</div><p class="small muted" id="privacyModeNote">AI belum dikonfigurasi; companion menggunakan fallback demo.</p></div>
+          <div class="card"><h3>Dokumen layanan</h3><p>Transparansi untuk penggunaan dan data.</p><div class="button-row"><a class="btn btn-soft btn-small" href="./privacy.html">Kebijakan Privasi</a><a class="btn btn-soft btn-small" href="./terms.html">Syarat Layanan</a></div><p class="small muted mt">Konten tradisi yang belum direview tidak boleh digunakan sebagai affirmasi publik atau klaim kesembuhan.</p></div>
+        </div>
+      </section>
+    <footer class="app-footer"><span>Swara Kesadaran · refleksi untuk keseharian</span><span>Audio &amp; afirmasi original · bukan terapi medis</span></footer>
+    </main>
+  </div>
+  <noscript><div class="notice">Aktifkan JavaScript untuk menggunakan fitur interaktif Swara Kesadaran.</div></noscript>
+
+  <nav class="mobile-nav" aria-label="Navigasi mobile">
+    <button class="nav-btn active" data-view="home" aria-current="page"><span class="nav-icon">⌂</span>Beranda</button><button class="nav-btn" data-view="sessions"><span class="nav-icon">♫</span>Sesi</button><button class="nav-btn" data-view="affirmations"><span class="nav-icon">✧</span>Afirmasi</button><button class="nav-btn" data-view="literasi"><span class="nav-icon">▤</span>Literasi</button><button class="nav-btn" data-view="journal"><span class="nav-icon">▤</span>Jurnal</button><button class="nav-btn" data-view="companion"><span class="nav-icon">◇</span>SwarA</button><button class="nav-btn" data-view="privacy"><span class="nav-icon">◉</span>Data</button>
+  </nav>
+
+  <div class="modal-backdrop" id="ritualModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ritualTitle"><div class="modal-head"><div><span class="gold-label">RITUAL 3 MENIT</span><h2 id="ritualTitle">Kembali ke napas</h2></div><button class="close-btn" id="closeRitual" aria-label="Tutup">×</button></div><div class="breath-stage"><div class="breath-circle" id="breathCircle">Siap?</div></div><div class="ritual-steps"><div class="ritual-step"><span class="step-num">1</span><span>Duduk nyaman. Tangan kanan di dada jika nyaman.</span></div><div class="ritual-step"><span class="step-num">2</span><span>Ikuti lingkaran: tarik 4, tahan 4, hembus 6.</span></div><div class="ritual-step"><span class="step-num">3</span><span>Ucapkan niat dan tulis satu aksi kecil.</span></div></div><button class="btn btn-gold" id="startBreathing" style="width:100%">Mulai latihan napas</button><button class="btn btn-soft btn-small" id="finishRitual" style="width:100%;margin-top:8px">Selesai, catat niat saya</button></div>
+  </div>
+  <div class="modal-backdrop" id="resetModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="modal-head"><div><span class="gold-label">RITUAL LINGKUNGAN</span><h2 id="resetTitle">Reset Rumah &amp; Usaha</h2></div><button class="close-btn" id="closeReset" aria-label="Tutup">×</button></div>
+      <p class="muted">Pilih satu area kecil yang bisa Anda selesaikan hari ini.</p>
+      <div class="ritual-steps">
+        <div class="ritual-step"><span class="step-num">1</span><span>Rapikan atau bersihkan satu area.</span></div>
+        <div class="ritual-step"><span class="step-num">2</span><span>Buka ventilasi jika memungkinkan.</span></div>
+        <div class="ritual-step"><span class="step-num">3</span><span>Tetapkan niat: ruang yang tertata dan mendukung.</span></div>
+        <div class="ritual-step"><span class="step-num">4</span><span>Lakukan satu perbaikan nyata untuk rumah atau usaha.</span></div>
+      </div>
+      <button class="btn btn-gold" id="finishReset" style="width:100%">Tandai ritual selesai</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- INLINE_APP -->
+</body>
+</html>

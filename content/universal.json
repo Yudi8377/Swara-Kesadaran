@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lit-gratitude",
+    "tradition": "Universal / lintas tradisi",
+    "contentType": "universal_original_reflection",
+    "theme": "Syukur",
+    "summary": "Mengakui kebaikan kecil membantu kita hadir dan tidak menganggapnya sebagai hal yang sudah pasti.",
+    "affirmation": "Saya bersyukur atas kebaikan kecil yang saya terima hari ini.",
+    "source": { "title": "Refleksi original", "reference": "Swara Kesadaran" },
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "lit-patience",
+    "tradition": "Universal / lintas tradisi",
+    "contentType": "universal_original_reflection",
+    "theme": "Kesabaran",
+    "summary": "Progres tidak selalu cepat; kehadiran yang konsisten lebih bermakna daripada tekanan.",
+    "affirmation": "Saya sabar dengan proses saya dan mengambil satu langkah kecil.",
+    "source": { "title": "Refleksi original", "reference": "Swara Kesadaran" },
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "lit-compassion",
+    "tradition": "Universal / lintas tradisi",
+    "contentType": "universal_original_reflection",
+    "theme": "Empati",
+    "summary": "Memperlakukan diri dan orang lain dengan empati membantu menciptakan ruang yang lebih aman.",
+    "affirmation": "Saya memilih empati dalam kata dan tindakan.",
+    "source": { "title": "Refleksi original", "reference": "Swara Kesadaran" },
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "lit-responsibility",
+    "tradition": "Universal / lintas tradisi",
+    "contentType": "universal_original_reflection",
+    "theme": "Tanggung jawab",
+    "summary": "Niat baik menjadi bermakna ketika diikuti oleh tindakan yang konsisten.",
+    "affirmation": "Saya menjalankan niat baik dengan tanggung jawab.",
+    "source": { "title": "Refleksi original", "reference": "Swara Kesadaran" },
+    "reviewStatus": "approved"
+  }
+]

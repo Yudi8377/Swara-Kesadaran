@@ -1,0 +1,19 @@
+{
+  "name": "Swara Kesadaran",
+  "short_name": "Swara",
+  "description": "Ruang refleksi, afirmasi original, literasi lintas tradisi, dan audio original.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#0f1b3d",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Swara Kesadaran</title>
+  <desc id="desc">Bintang emas di atas latar biru gelap</desc>
+  <rect width="512" height="512" rx="112" fill="#0f1b3d"/>
+  <circle cx="256" cy="256" r="164" fill="none" stroke="#d4af37" stroke-width="8" opacity=".65"/>
+  <path d="M256 76 L278 218 L422 256 L278 294 L256 436 L234 294 L90 256 L234 218 Z" fill="#f0d98c"/>
+  <circle cx="256" cy="256" r="34" fill="#0f1b3d" stroke="#f0d98c" stroke-width="6"/>
+</svg>

@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b3d">
+  <meta name="description" content="Swara Kesadaran — ruang refleksi, afirmasi original, literasi lintas tradisi, dan audio original untuk relaksasi.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Swara Kesadaran</title>
+  <style>
+:root{--navy:#0f1b3d;--navy2:#1b2a5e;--ink:#172033;--muted:#667085;--gold:#d4af37;--gold2:#f0d98c;--cream:#f7f4ec;--line:#e7e2d8;--white:#fff;--green:#287a5b;--shadow:0 14px 40px rgba(15,27,61,.08)}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:232px;background:linear-gradient(160deg,var(--navy),#111d42 70%,#0a1230);color:#fff;padding:28px 18px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px}.brand-mark{width:42px;height:42px;border:1px solid rgba(212,175,55,.65);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:22px}.brand strong{display:block;font-size:20px;letter-spacing:.2px}.brand span{display:block;color:#cbd5e1;font-size:12px;margin-top:2px}.sidebar nav{display:grid;gap:6px}.nav-btn{border:0;background:transparent;color:#cbd5e1;text-align:left;padding:12px 14px;border-radius:12px;display:flex;gap:10px;align-items:center}.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.1);color:#fff}.nav-btn.active{box-shadow:inset 3px 0 0 var(--gold)}.nav-icon{width:20px;text-align:center}.privacy-pill{margin-top:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px;color:#dbe5f5;font-size:12px;line-height:1.5}.privacy-pill strong{color:var(--gold2);display:block;margin-bottom:3px}.main{margin-left:232px;padding:28px 34px 60px;max-width:1500px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800;margin:0 0 5px}.topbar h1{margin:0;font-size:28px;letter-spacing:-.5px}.memory-chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 14px;font-size:12px;white-space:nowrap}.view{display:none}.view.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:28px;top:10px;color:rgba(212,175,55,.25);font-size:150px;line-height:1}.hero>*{position:relative;z-index:1}.hero h2{font-size:30px;line-height:1.15;max-width:560px;margin:8px 0 12px;letter-spacing:-.7px}.hero p{color:#d5def0;max-width:580px;line-height:1.6;margin:0 0 22px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-gold{background:var(--gold);color:#182033}.btn-gold:hover{background:var(--gold2)}.btn-light{background:#fff;color:var(--navy)}.btn-ghost{background:transparent;color:inherit;border:1px solid currentColor}.btn-soft{background:#f1eee6;color:var(--navy)}.btn-danger{background:#fff0ee;color:#a43b32}.btn-small{padding:8px 11px;font-size:12px}.grid{display:grid;gap:16px}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 12px}.section-title h2{font-size:18px;margin:0}.section-title p{margin:0;color:var(--muted);font-size:12px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(15,27,61,.03)}.card h3{margin:0 0 8px;font-size:16px}.card p{color:var(--muted);line-height:1.55;font-size:13px;margin:0 0 14px}.stat{display:flex;flex-direction:column;gap:5px}.stat strong{font-size:28px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}.gold-label{color:#9a7615;text-transform:uppercase;letter-spacing:1.2px;font-size:10px;font-weight:800}.goal-row{display:flex;gap:8px;margin-top:12px}.goal-row input{flex:1;min-width:0}.input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:11px 12px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.13)}textarea{resize:vertical;min-height:90px}.ritual-steps{display:grid;gap:9px;margin:14px 0}.ritual-step{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#475467}.step-num{flex:0 0 23px;height:23px;border-radius:50%;background:#f7edd0;color:#8a6710;display:grid;place-items:center;font-size:11px;font-weight:800}.session-card{position:relative;overflow:hidden}.session-card .session-icon{width:42px;height:42px;border-radius:13px;background:#f7edd0;display:grid;place-items:center;font-size:20px;margin-bottom:14px}.session-card h3{margin-bottom:5px}.session-card p{min-height:40px}.session-meta{font-size:11px;color:#9a7615;font-weight:700;margin-bottom:14px}.audio-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.audio-bar input[type=range]{width:150px;accent-color:var(--gold)}.audio-status{font-size:12px;color:var(--green);min-height:18px}.affirmation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.affirmation-card{display:flex;flex-direction:column;gap:14px}.affirmation-card blockquote{margin:0;font-size:15px;line-height:1.55;color:var(--navy);font-weight:600}.affirmation-action{font-size:12px;color:var(--green);font-weight:700}.affirmation-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}.chip-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:7px 11px;font-size:12px}.chip.active{background:var(--navy);border-color:var(--navy);color:#fff}.journal-form{display:grid;gap:12px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#475467}.entries{display:grid;gap:10px;margin-top:16px}.entry{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fdfcf9}.entry-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-bottom:7px}.entry p{margin:0;color:#344054;font-size:13px;line-height:1.5;white-space:pre-wrap}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:14px}.chat{height:390px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:16px;background:#fcfbf8;display:flex;flex-direction:column;gap:10px}.message{max-width:85%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap}.message.user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}.message.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}.chat-form{display:flex;gap:8px;margin-top:12px}.chat-form input{flex:1}.quick-prompts{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}.settings-row:last-child{border-bottom:0}.settings-row h3{font-size:14px;margin:0 0 5px}.settings-row p{font-size:12px;margin:0}.switch{position:relative;width:46px;height:26px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.2s}.slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:var(--green)}.switch input:checked+.slider:before{transform:translateX(20px)}.notice{border-radius:14px;padding:14px 16px;background:#fff8e6;border:1px solid #f0dfaa;color:#6b5315;font-size:12px;line-height:1.6;margin:16px 0}.notice strong{color:#5b4510}.modal-backdrop{position:fixed;inset:0;background:rgba(10,16,40,.65);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(480px,100%);background:#fff;border-radius:22px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.25);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.modal h2{margin:0;color:var(--navy)}.close-btn{border:0;background:#f1eee6;border-radius:50%;width:32px;height:32px;font-size:18px;color:var(--navy)}.breath-stage{display:grid;place-items:center;padding:24px 0}.breath-circle{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7e8ae,#d4af37);box-shadow:0 0 0 12px rgba(212,175,55,.1);display:grid;place-items:center;color:#4c3a0b;font-weight:800;text-align:center;padding:20px;transition:transform 1s ease,box-shadow 1s ease}.breath-circle.inhale{transform:scale(1.18);box-shadow:0 0 0 22px rgba(212,175,55,.13)}.breath-circle.hold{transform:scale(1.18)}.breath-circle.exhale{transform:scale(.88);box-shadow:0 0 0 5px rgba(212,175,55,.08)}.toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;z-index:30;max-width:320px}.toast.show{opacity:1;transform:none}.mobile-nav{display:none}.muted{color:var(--muted)}.small{font-size:12px}.mt{margin-top:16px}.hidden{display:none!important}
+    .garden{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:54px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#f7f4ec,#eef5ef);border:1px solid var(--line)}
+    .garden-item{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(15,27,61,.06);font-size:20px}
+    .garden-star{color:var(--gold);background:#fff8e6}
+    @media(max-width:1000px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:24px}.hero h2{font-size:26px}}
+    @media(max-width:720px){.sidebar{display:none}.main{margin-left:0;padding:18px 16px 90px}.topbar{align-items:start;margin-bottom:18px}.topbar h1{font-size:24px}.memory-chip{font-size:11px;padding:8px 10px}.hero{padding:22px;border-radius:19px}.hero h2{font-size:25px}.hero:after{font-size:110px;right:10px}.grid-3,.grid-2,.affirmation-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 6px;z-index:10;justify-content:space-around}.mobile-nav .nav-btn{color:var(--muted);padding:8px 9px;display:grid;gap:3px;text-align:center;font-size:10px;border-radius:10px}.mobile-nav .nav-btn.active{color:var(--navy);background:#f7edd0;box-shadow:none}.mobile-nav .nav-icon{font-size:17px}.mobile-nav{overflow-x:auto;justify-content:flex-start}.mobile-nav .nav-btn{min-width:58px}.toast{left:16px;right:16px;bottom:82px;max-width:none}.chat{height:340px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+    /* Production interaction and accessibility fixes. */
+    [hidden]{display:none!important}
+    .skip-link{position:fixed;left:16px;top:-80px;z-index:100;background:var(--gold2);color:var(--navy);padding:10px 14px;border-radius:10px;font-weight:800;text-decoration:none}
+    .skip-link:focus{top:16px}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9a7615;outline-offset:3px}
+    button:disabled{cursor:wait;opacity:.65;transform:none}
+    .button-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .voice-controls{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:12px;align-items:end;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fdfcf9}
+    .voice-controls .button-row{justify-content:flex-end}
+    .status-badge{display:inline-flex;align-items:center;border-radius:999px;background:#eaf5ee;color:var(--green);padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+    .source-line{margin-top:10px!important;margin-bottom:0!important}
+    .source-details{margin-top:10px;font-size:12px;color:var(--muted)}
+    .source-details summary{cursor:pointer;color:var(--navy);font-weight:700}
+    .source-details p{margin:6px 0 0!important}
+    .curation-queue{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px}
+    .curation-queue>summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--navy)}
+    .curation-queue>summary span{font-size:12px;color:var(--muted);font-weight:400}
+    .curation-queue .affirmation-grid{margin-top:16px}
+    .draft-card{background:#fdfcf9;border-style:dashed}
+    .draft-card blockquote{display:none}
+    .entry-delete{margin-top:10px;padding:5px 8px;font-size:11px}
+    .license-entry summary{cursor:pointer;color:var(--navy);font-size:13px}
+    .license-entry p{margin:8px 0 0!important}
+    .app-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+    .toast.error{background:#8d332d}
+    .audio-bar input[type=range]{min-width:140px;accent-color:var(--gold)}
+    .field input[type=range]{padding:0;border:0;box-shadow:none}
+    .modal-backdrop[hidden]{display:none!important}
+    @media(max-width:720px){.app-footer{display:grid}.curation-queue>summary{display:block}.curation-queue>summary span{display:block;margin-top:5px}.mobile-nav .nav-btn{min-width:54px}.voice-controls{grid-template-columns:1fr}.voice-controls .button-row{justify-content:flex-start}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><strong>Swara</strong><span>Kesadaran</span></div></div>
+      <nav aria-label="Navigasi utama">
+        <button class="nav-btn active" data-view="home" aria-current="page"><span class="nav-icon">⌂</span>Beranda</button>
+        <button class="nav-btn" data-view="sessions"><span class="nav-icon">♫</span>Sesi & audio</button>
+        <button class="nav-btn" data-view="affirmations"><span class="nav-icon">✧</span>Afirmasi</button>
+        <button class="nav-btn" data-view="literasi"><span class="nav-icon">▤</span>Literasi</button>
+        <button class="nav-btn" data-view="journal"><span class="nav-icon">▤</span>Jurnal</button>
+        <button class="nav-btn" data-view="companion"><span class="nav-icon">◇</span>SwarA</button>
+        <button class="nav-btn" data-view="privacy"><span class="nav-icon">◉</span>Privasi</button>
+      </nav>
+      <div class="privacy-pill"><strong>Lokal & privat</strong><span id="storageModeLabel">Mode lokal: data tersimpan di browser ini.</span></div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <header class="topbar">
+        <div><p class="eyebrow">RUANG UNTUK DIRIMU</p><h1 id="pageTitle">Beranda</h1></div>
+        <button class="memory-chip" data-view="privacy" id="memoryChip">Memori SwarA: nonaktif</button>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <span class="gold-label">SELAMAT DATANG</span>
+          <h2>Satu napas, satu niat,<br>satu langkah hari ini.</h2>
+          <p>Swara Kesadaran adalah ruang untuk bernapas, menulis niat, dan melihat progresmu—dengan kendali penuh di tanganmu.</p>
+          <div class="hero-actions"><button class="btn btn-gold" data-open-ritual>Mulai ritual 3 menit</button><button class="btn btn-light" data-view="companion">Tanya SwarA</button></div>
+        </div>
+        <div class="section-title"><h2>Perjalananmu</h2><p>Data lokal tersimpan di browser; sinkronisasi akun bersifat opsional</p></div>
+        <div class="grid grid-3">
+          <div class="card stat"><strong id="statSessions">0</strong><span>sesi audio diputar</span></div>
+          <div class="card stat"><strong id="statCheckins">0</strong><span>catatan refleksi</span></div>
+          <div class="card stat"><strong id="statAffirmations">0</strong><span>afirmasi dilakukan</span></div>
+        </div>
+        <div class="card mt">
+          <span class="gold-label">KEBUN INGATAN</span>
+          <h3 class="mt">Progres yang tumbuh dari refleksi Anda</h3>
+          <p>Setiap check-in menambahkan bunga; setiap afirmasi yang dilakukan menambahkan bintang. Visual ini hanya untuk refleksi pribadi.</p>
+          <div class="garden" id="memoryGarden"></div>
+          <p class="small muted mt" id="gardenSummary"></p>
+        </div>
+        <div class="grid grid-2 mt">
+          <div class="card"><span class="gold-label">NIAT HARI INI</span><h3 class="mt">Apa satu hal yang ingin kamu rawat?</h3><p>Tuliskan tujuan sederhana. AI companion tidak akan menggunakannya tanpa izin memori.</p><div class="goal-row"><input class="input" id="goalInput" aria-label="Niat harian" placeholder="Contoh: lebih sabar dan konsisten" maxlength="140"><button class="btn btn-soft" id="saveGoal">Simpan</button></div><p class="small mt" id="goalDisplay"></p></div>
+          <div class="card"><span class="gold-label">RITUAL 11.11</span><h3 class="mt">Berhenti sejenak, bukan terburu-buru.</h3><div class="ritual-steps"><div class="ritual-step"><span class="step-num">1</span><span>Duduk nyaman, tangan kanan di dada.</span></div><div class="ritual-step"><span class="step-num">2</span><span>Napas 4 detik, tahan 4, hembus 6.</span></div><div class="ritual-step"><span class="step-num">3</span><span>Ucapkan niat dan satu aksi kecil.</span></div></div><button class="btn btn-gold btn-small" data-open-ritual>Buka panduan</button></div>
+        </div>
+        <div class="card mt"><span class="gold-label">AFIRMASI HARI INI</span><h3 class="mt" id="dailyAffirmation">Saya memberi ruang untuk bertumbuh dengan sabar.</h3><p>Tidak perlu sempurna. Cukup hadir dan mengambil satu langkah yang mungkin.</p><button class="btn btn-soft btn-small" data-view="affirmations">Lihat semua afirmasi</button></div>
+      </section>
+
+      <section class="view" id="view-sessions">
+        <div class="grid grid-3">
+          <div class="card session-card"><div class="session-icon">≈</div><span class="gold-label">Relaksasi</span><h3 class="mt">Tenang &amp; lembut</h3><p>Ambient original dengan nada rendah untuk menemani latihan napas.</p><div class="session-meta">5–10 MENIT · AUDIO ORIGINAL</div><button class="btn btn-soft btn-small" data-session="relaksasi">Putar ambient</button></div>
+          <div class="card session-card"><div class="session-icon">◇</div><span class="gold-label">FOKUS</span><h3 class="mt">Jernih &amp; terarah</h3><p>Suara latar sederhana untuk menemani pekerjaan atau belajar ringan.</p><div class="session-meta">10–20 MENIT · AUDIO ORIGINAL</div><button class="btn btn-soft btn-small" data-session="fokus">Putar ambient</button></div>
+          <div class="card session-card"><div class="session-icon">☾</div><span class="gold-label">ISTIRAHAT</span><h3 class="mt">Menenangkan malam</h3><p>Nada rendah dan pelan. Hentikan kapan saja; jangan putar terlalu keras.</p><div class="session-meta">5–15 MENIT · AUDIO ORIGINAL</div><button class="btn btn-soft btn-small" data-session="istirahat">Putar ambient</button></div>
+        </div>
+        <div class="card mt" id="audioStudio">
+          <div class="section-title" style="margin:0 0 12px"><div><span class="gold-label">SOUND &amp; BREATH STUDIO</span><h3 class="mt">Audio original &amp; preset frekuensi</h3></div><span class="status-badge">ORIGINAL</span></div>
+          <p>Suara disintesis langsung di browser tanpa rekaman pihak ketiga. Pilih gaya ambient, preset frekuensi, atau keduanya. Ini untuk relaksasi/fokus, <strong>bukan hipnoterapi atau terapi medis</strong>; tidak ada klaim perubahan gelombang otak atau penyembuhan.</p>
+          <div class="form-row">
+            <div class="field"><label for="audioStyle">Gaya suara</label><select id="audioStyle"><option value="ambient">Ambient original</option><option value="frequency">Preset frekuensi</option><option value="both">Ambient + frekuensi</option></select></div>
+            <div class="field"><label for="musicPreset">Ambient original</label><select id="musicPreset"><option value="original">Ambient reflektif</option><option value="nusantara">Pentatonik Nusantara original · inspirasi, bukan rekaman adat</option></select></div>
+            <div class="field"><label for="frequencyPreset">Preset frekuensi</label><select id="frequencyPreset"><option value="relaksasi">Relaksasi · 174,61 Hz</option><option value="fokus">Fokus · 256 Hz</option><option value="istirahat">Istirahat · 110 Hz</option><option value="netral">Netral · 196 Hz</option></select></div>
+          </div>
+          <div class="form-row mt"><div class="field"><label for="audioDuration">Durasi otomatis</label><select id="audioDuration"><option value="300">5 menit</option><option value="600" selected>10 menit</option><option value="900">15 menit</option><option value="1800">30 menit</option><option value="0">Tanpa batas (awas volume)</option></select></div><div class="field"><label for="volume">Volume · mulai rendah</label><input id="volume" type="range" min="0" max="100" value="20"><span class="small muted" id="volumeValue">20%</span></div></div>
+          <div class="audio-bar"><button class="btn btn-gold btn-small" id="playAudio">Putar audio</button><button class="btn btn-soft btn-small" id="stopAudio">Hentikan audio</button></div><div class="audio-status" id="audioStatus" role="status">Audio belum diputar.</div>
+          <p class="small muted mt">Jika merasa tidak nyaman, pusing, atau terdistraksi, hentikan audio dan bernapas normal. Konsultasikan dengan profesional untuk kondisi medis, epilepsi, kehamilan, atau gangguan jiwa tertentu.</p>
+        </div>
+        <div class="card mt"><h3>Latihan napas 4–4–6</h3><p>Tarik napas 4 detik, tahan 4 detik, hembuskan 6 detik. Jika tidak nyaman, bernapaslah normal dan hentikan latihan.</p><button class="btn btn-gold btn-small" data-open-ritual>Mulai visual napas</button></div>
+      </section>
+
+      <section class="view" id="view-affirmations">
+        <div class="card" style="margin-bottom:16px"><div class="field"><label for="affirmationAttribution">Mode atribusi affirmasi</label><select id="affirmationAttribution"><option value="full">Atribusi lengkap</option><option value="optional">Atribusi opsional</option><option value="universal">Universal saja</option></select></div><p class="small muted mt">Semua affirmasi di daftar ini adalah refleksi original universal Swara Kesadaran.</p></div>
+        <div class="card" style="margin-bottom:16px">
+          <span class="gold-label">RITUAL LINGKUNGAN</span>
+          <h3 class="mt">Reset Rumah &amp; Usaha</h3>
+          <p>Bersihkan atau rapikan satu area, tetapkan niat baik, lalu lakukan satu perbaikan nyata. Ritual ini bersifat praktis dan simbolis.</p>
+          <button class="btn btn-gold btn-small" id="openReset">Buka ritual reset</button>
+          <span class="small muted" id="resetCount" style="margin-left:8px"></span>
+        </div>
+        <div class="section-title" style="margin-top:0"><div><h2>Afirmasi yang bisa kamu pakai</h2><p>Pilih kategori, baca perlahan, lalu pilih satu aksi kecil.</p></div></div>
+        <div class="chip-row" id="affirmationFilters"></div>
+        <div class="affirmation-grid" id="affirmationList"></div>
+        <div class="notice"><strong>Catatan:</strong> affirmasi adalah alat refleksi, bukan jaminan hasil atau pengganti perawatan kesehatan, keuangan, hukum, maupun profesional lainnya.</div>
+      </section>
+
+      <section class="view" id="view-literasi">
+        <div class="section-title" style="margin-top:0"><div><h2>Literasi Lintas Tradisi</h2><p>Ringkasan, refleksi, dan affirmasi dengan konteks.</p></div></div>
+        <div class="notice"><strong>Kurasi:</strong> Hanya refleksi universal original yang disetujui untuk affirmasi publik. Paraphrase tradisi tetap read-only, berstatus <code>needs_cultural_review</code>, dan tidak menampilkan affirmasi.</div>
+        <div class="card" style="margin-bottom:16px"><div class="field"><label for="literacyMode">Mode tampilan</label><select id="literacyMode"><option value="full">Atribusi lengkap</option><option value="optional">Atribusi opsional</option><option value="universal">Universal saja</option></select></div></div>
+        <div class="affirmation-grid" id="literacyList"></div>
+        <details class="curation-queue"><summary><strong>Kurasi internal · draft read-only</strong><span>6 paraphrase · review sumber/budaya · bukan affirmasi publik</span></summary><div class="affirmation-grid" id="literacyDraftList"></div></details>
+        <div class="card mt"><div class="section-title" style="margin:0 0 12px"><div><h3>Content License Vault</h3><p>Inventaris read-only untuk review lisensi, atribusi, dan hak komersial.</p></div><span class="status-badge">READ-ONLY</span></div><div class="entries" id="licenseVaultList"></div></div>
+      </section>
+
+      <section class="view" id="view-journal">
+        <div class="grid grid-2">
+          <div class="card"><h3>Tulis check-in hari ini</h3><p id="journalPrivacyNote">Catatan disimpan lokal di browser. Jika akun terhubung, sinkronisasi bersifat opsional.</p><form class="journal-form" id="journalForm"><div class="form-row"><div class="field"><label for="mood">Mood</label><select id="mood"><option>Tenang</option><option>Baik</option><option>Biasa saja</option><option>Lebih sulit</option><option>Sulit</option></select></div><div class="field"><label for="sleep">Tidur (jam, opsional)</label><input id="sleep" type="number" min="0" max="24" step="0.5" placeholder="7"></div></div><div class="field"><label for="journalNote">Apa yang ingin kamu catat?</label><textarea id="journalNote" placeholder="Satu hal yang saya rasakan, syukuri, atau butuhkan..." maxlength="1200"></textarea></div><button class="btn btn-gold" type="submit">Simpan refleksi</button></form></div>
+          <div class="card"><h3>Riwayat refleksi</h3><p id="journalSummary">Belum ada catatan.</p><div class="entries" id="journalList"></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-companion">
+        <div class="card"><div class="section-title" style="margin:0 0 12px"><div><h3>SwarA</h3><p id="companionMode">Companion · demo offline rule-based</p></div><span class="gold-label">BETA</span></div><div class="notice" id="companionNotice"><strong>Mode lokal:</strong> jawaban disusun dari aturan sederhana. Jangan gunakan sebagai diagnosis atau terapi.</div><div class="chat" id="chatLog" aria-live="polite"></div><div class="quick-prompts"><button class="chip quick-prompt">Saya butuh ketenangan</button><button class="chip quick-prompt">Bantu saya fokus</button><button class="chip quick-prompt">Bantu refleksi hari ini</button></div><form class="chat-form" id="chatForm"><input class="input" id="companionInput" aria-label="Pesan untuk SwarA" placeholder="Tulis pesan untuk SwarA..." maxlength="500" autocomplete="off"><button class="btn btn-gold" type="submit">Kirim</button></form><div class="voice-controls"><div class="field"><label for="voiceSelect">Suara SwarA</label><select id="voiceSelect"><option value="">Suara sistem default</option></select></div><div class="button-row"><button class="btn btn-soft btn-small" id="speakCompanion" type="button">Dengarkan jawaban</button><button class="btn btn-ghost btn-small" id="stopSpeaking" type="button">Hentikan suara</button></div></div><p class="small muted mt" id="voiceStatus" role="status">Suara menggunakan Web Speech API perangkat; ketersediaan suara Indonesia bergantung pada browser.</p><p class="small muted mt" id="chatStatus" role="status">Chat mentah tidak disimpan secara persisten.</p><p class="small muted mt">Jika memori aktif, backend hanya menggunakan ringkasan memori yang telah Anda setujui—bukan catatan jurnal mentah.</p></div>
+      </section>
+
+      <section class="view" id="view-privacy">
+        <div class="grid grid-2">
+          <div class="card"><h3>Akun &amp; sinkronisasi opsional</h3><p id="authStatus" role="status" aria-live="polite">Memeriksa konfigurasi backend…</p><form id="authForm" class="journal-form"><div class="field"><label for="authEmail">Email</label><input class="input" id="authEmail" type="email" autocomplete="username" placeholder="nama@example.com"></div><div class="field"><label for="authPassword">Kata sandi</label><input class="input" id="authPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></div><div class="button-row"><button class="btn btn-gold btn-small" id="authSubmit" type="submit">Masuk</button><button class="btn btn-soft btn-small" id="authSignup" type="button">Daftar</button></div></form><button class="btn btn-soft btn-small mt" id="logoutAuth" hidden>Keluarkan sesi</button><p class="small muted mt">Token sesi hanya disimpan di <code>sessionStorage</code> tab ini, bukan localStorage. Jangan gunakan perangkat bersama.</p></div>
+          <div class="card"><h3>Memori &amp; data</h3><p>Toggle ini mengontrol apakah SwarA boleh menggunakan ringkasan refleksi. Data inti tetap dapat dipakai secara lokal.</p><div class="settings-row"><div><h3>Memori SwarA</h3><p>Gunakan ringkasan yang Anda setujui untuk konteks companion.</p></div><label class="switch"><input type="checkbox" id="memoryToggle" aria-label="Izinkan SwarA menggunakan ringkasan refleksi"><span class="slider"></span></label></div><div class="settings-row"><div><h3>Ekspor data</h3><p>Unduh salinan JSON data Anda.</p></div><button class="btn btn-soft btn-small" id="exportData">Ekspor</button></div><div class="settings-row"><div><h3>Hapus data</h3><p>Hapus data lokal dan, jika terhubung, data server.</p></div><button class="btn btn-danger btn-small" id="deleteData">Hapus</button></div></div>
+        </div>
+        <div class="grid grid-2 mt">
+          <div class="card"><h3>Batas yang kami jaga</h3><p>Swara Kesadaran adalah alat edukasi dan refleksi. Bukan perangkat medis, hipnoterapi, atau pengganti tenaga profesional.</p><div class="notice"><strong>Keamanan:</strong> hentikan audio jika tidak nyaman. Untuk kondisi medis, epilepsi, kehamilan, atau gangguan jiwa tertentu, konsultasikan dengan profesional sebelum menggunakan audio relaksasi.</div><p class="small muted" id="privacyModeNote">AI belum dikonfigurasi; companion menggunakan fallback demo.</p></div>
+          <div class="card"><h3>Dokumen layanan</h3><p>Transparansi untuk penggunaan dan data.</p><div class="button-row"><a class="btn btn-soft btn-small" href="./privacy.html">Kebijakan Privasi</a><a class="btn btn-soft btn-small" href="./terms.html">Syarat Layanan</a></div><p class="small muted mt">Konten tradisi yang belum direview tidak boleh digunakan sebagai affirmasi publik atau klaim kesembuhan.</p></div>
+        </div>
+      </section>
+    <footer class="app-footer"><span>Swara Kesadaran · refleksi untuk keseharian</span><span>Audio &amp; afirmasi original · bukan terapi medis</span></footer>
+    </main>
+  </div>
+  <noscript><div class="notice">Aktifkan JavaScript untuk menggunakan fitur interaktif Swara Kesadaran.</div></noscript>
+
+  <nav class="mobile-nav" aria-label="Navigasi mobile">
+    <button class="nav-btn active" data-view="home" aria-current="page"><span class="nav-icon">⌂</span>Beranda</button><button class="nav-btn" data-view="sessions"><span class="nav-icon">♫</span>Sesi</button><button class="nav-btn" data-view="affirmations"><span class="nav-icon">✧</span>Afirmasi</button><button class="nav-btn" data-view="literasi"><span class="nav-icon">▤</span>Literasi</button><button class="nav-btn" data-view="journal"><span class="nav-icon">▤</span>Jurnal</button><button class="nav-btn" data-view="companion"><span class="nav-icon">◇</span>SwarA</button><button class="nav-btn" data-view="privacy"><span class="nav-icon">◉</span>Data</button>
+  </nav>
+
+  <div class="modal-backdrop" id="ritualModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ritualTitle"><div class="modal-head"><div><span class="gold-label">RITUAL 3 MENIT</span><h2 id="ritualTitle">Kembali ke napas</h2></div><button class="close-btn" id="closeRitual" aria-label="Tutup">×</button></div><div class="breath-stage"><div class="breath-circle" id="breathCircle">Siap?</div></div><div class="ritual-steps"><div class="ritual-step"><span class="step-num">1</span><span>Duduk nyaman. Tangan kanan di dada jika nyaman.</span></div><div class="ritual-step"><span class="step-num">2</span><span>Ikuti lingkaran: tarik 4, tahan 4, hembus 6.</span></div><div class="ritual-step"><span class="step-num">3</span><span>Ucapkan niat dan tulis satu aksi kecil.</span></div></div><button class="btn btn-gold" id="startBreathing" style="width:100%">Mulai latihan napas</button><button class="btn btn-soft btn-small" id="finishRitual" style="width:100%;margin-top:8px">Selesai, catat niat saya</button></div>
+  </div>
+  <div class="modal-backdrop" id="resetModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="modal-head"><div><span class="gold-label">RITUAL LINGKUNGAN</span><h2 id="resetTitle">Reset Rumah &amp; Usaha</h2></div><button class="close-btn" id="closeReset" aria-label="Tutup">×</button></div>
+      <p class="muted">Pilih satu area kecil yang bisa Anda selesaikan hari ini.</p>
+      <div class="ritual-steps">
+        <div class="ritual-step"><span class="step-num">1</span><span>Rapikan atau bersihkan satu area.</span></div>
+        <div class="ritual-step"><span class="step-num">2</span><span>Buka ventilasi jika memungkinkan.</span></div>
+        <div class="ritual-step"><span class="step-num">3</span><span>Tetapkan niat: ruang yang tertata dan mendukung.</span></div>
+        <div class="ritual-step"><span class="step-num">4</span><span>Lakukan satu perbaikan nyata untuk rumah atau usaha.</span></div>
+      </div>
+      <button class="btn btn-gold" id="finishReset" style="width:100%">Tandai ritual selesai</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+'use strict';
+
+const STORAGE_KEY = 'swara-kesadaran-v2';
+const LEGACY_STORAGE_KEY = 'swara-kesadaran-demo-v1';
+const AUTH_SESSION_KEY = 'swara-kesadaran-auth-session';
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+const API_BASE = String(window.SWARA_API_URL || '').replace(/\/+$/, '');
+
+const defaultState = {
+  goal: '', goalId: null, journal: [], sessions: 0, sessionRecords: [],
+  affirmations: [], resets: 0, literacyMode: 'full', affirmationAttribution: 'full',
+  memoryEnabled: false, audioStyle: 'ambient', musicPreset: 'original', frequencyPreset: 'relaksasi', audioDuration: 600,
+};
+
+function normalizeState(value) {
+  const input = value && typeof value === 'object' ? value : {};
+  const state = { ...defaultState, ...input };
+  state.goal = typeof state.goal === 'string' ? state.goal.slice(0, 140) : '';
+  state.goalId = typeof state.goalId === 'string' ? state.goalId : null;
+  state.journal = Array.isArray(state.journal) ? state.journal.filter(item => item && typeof item === 'object').slice(-100).map(item => ({
+    id: String(item.id || Date.now() + Math.random()), remoteId: typeof item.remoteId === 'string' ? item.remoteId : null,
+    date: String(item.date || new Date().toLocaleString('id-ID')), mood: String(item.mood || 'Biasa saja').slice(0, 30),
+    sleep: item.sleep === undefined || item.sleep === null ? '' : String(item.sleep).slice(0, 10), note: String(item.note || '').slice(0, 1200),
+  })) : [];
+  state.sessions = Number.isFinite(Number(state.sessions)) ? Math.max(0, Number(state.sessions)) : 0;
+  state.sessionRecords = Array.isArray(state.sessionRecords) ? state.sessionRecords.slice(-100) : [];
+  state.affirmations = Array.isArray(state.affirmations) ? state.affirmations.filter(item => typeof item === 'string').slice(-200) : [];
+  state.resets = Number.isFinite(Number(state.resets)) ? Math.max(0, Number(state.resets)) : 0;
+  state.literacyMode = ['full', 'optional', 'universal'].includes(state.literacyMode) ? state.literacyMode : 'full';
+  state.affirmationAttribution = ['full', 'optional', 'universal'].includes(state.affirmationAttribution) ? state.affirmationAttribution : 'full';
+  state.memoryEnabled = state.memoryEnabled === true;
+  state.audioStyle = ['ambient', 'frequency', 'both'].includes(state.audioStyle) ? state.audioStyle : 'ambient';
+  state.musicPreset = ['original', 'nusantara'].includes(state.musicPreset) ? state.musicPreset : 'original';
+  state.frequencyPreset = ['relaksasi', 'fokus', 'istirahat', 'netral'].includes(state.frequencyPreset) ? state.frequencyPreset : 'relaksasi';
+  state.audioDuration = [300, 600, 900, 1800, 0].includes(Number(state.audioDuration)) ? Number(state.audioDuration) : 600;
+  // Raw companion messages are deliberately not restored or persisted.
+  delete state.companion;
+  return state;
+}
+
+function readState() {
+  try {
+    const current = localStorage.getItem(STORAGE_KEY);
+    if (current) return normalizeState(JSON.parse(current));
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy) return normalizeState(JSON.parse(legacy));
+  } catch (error) {
+    console.warn('Local state could not be read', error);
+  }
+  return normalizeState({});
+}
+
+let state = readState();
+let toastTimer;
+let runtimeConfig = { mode: 'local', supabaseUrl: null, supabasePublishableKey: null, aiMode: 'demo' };
+let authSession = readAuthSession();
+let chatMessages = [];
+let lastBotReply = '';
+let availableVoices = [];
+let affirmationCategory = 'Semua';
+
+function readAuthSession() {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || 'null');
+    if (value && typeof value.accessToken === 'string' && value.user?.id) return value;
+  } catch (error) { /* An invalid session is simply cleared. */ }
+  sessionStorage.removeItem(AUTH_SESSION_KEY);
+  return null;
+}
+
+function saveAuthSession(session) {
+  if (!session) sessionStorage.removeItem(AUTH_SESSION_KEY);
+  else sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+  authSession = session;
+}
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (error) { toast('Penyimpanan browser tidak tersedia.'); }
+}
+
+function toast(message, isError = false) {
+  const element = $('#toast');
+  if (!element) return;
+  element.textContent = message;
+  element.classList.toggle('error', isError);
+  element.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => element.classList.remove('show'), 4200);
+}
+
+const titles = { home: 'Beranda', sessions: 'Sesi & audio', affirmations: 'Afirmasi', literasi: 'Literasi', journal: 'Jurnal refleksi', companion: 'SwarA', privacy: 'Privasi & data' };
+function showView(name) {
+  if (!titles[name]) return;
+  $$('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
+  $$('[data-view]').forEach(button => {
+    const active = button.dataset.view === name && button.classList.contains('nav-btn');
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  });
+  $('#pageTitle').textContent = titles[name];
+  document.title = `${titles[name]} · Swara Kesadaran`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'journal') renderJournal();
+  if (name === 'companion') renderChat();
+  if (name === 'literasi') renderLiteracy();
+  if (name === 'privacy') renderAuth();
+}
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-view]');
+  if (trigger) showView(trigger.dataset.view);
+});
+
+const affirmations = [
+  { id: 'health', category: 'Kesehatan', text: 'Saya merawat tubuh saya dengan istirahat, nutrisi, dan perawatan yang tepat.', action: 'Minum air dan beristirahat sejenak.' },
+  { id: 'recovery', category: 'Pemulihan', text: 'Saya memberi ruang bagi proses pemulihan saya dan meminta bantuan ketika diperlukan.', action: 'Hubungi tenaga profesional jika perlu.' },
+  { id: 'finance', category: 'Keuangan', text: 'Saya mengelola keuangan dengan bijak dan jujur, satu keputusan pada satu waktu.', action: 'Tinjau satu pengeluaran hari ini.' },
+  { id: 'business', category: 'Usaha', text: 'Saya menjalankan usaha dengan tanggung jawab dan manfaat bagi orang lain.', action: 'Perbaiki satu proses kecil.' },
+  { id: 'relations', category: 'Relasi', text: 'Saya berkomunikasi dengan jujur, empati, dan batasan yang sehat.', action: 'Dengarkan tanpa menyela.' },
+  { id: 'spiritual', category: 'Spiritual', text: 'Saya membuka ruang untuk doa, syukur, dan keyakinan saya dengan tenang.', action: 'Luangkan waktu untuk doa atau diam.' },
+  { id: 'home', category: 'Rumah', text: 'Saya menciptakan rumah yang bersih, tertata, dan nyaman untuk ditinggali.', action: 'Rapikan satu sudut.' },
+  { id: 'growth', category: 'Pembelajaran', text: 'Saya terbuka untuk belajar dan berkembang setiap hari.', action: 'Pelajari satu hal baru.' },
+  { id: 'courage', category: 'Keberanian', text: 'Saya berani mengambil langkah kecil yang benar dan perlu.', action: 'Ambil satu langkah konkret.' },
+  { id: 'self', category: 'Cinta diri', text: 'Saya memperlakukan diri dengan sabar dan menjaga batas yang sehat.', action: 'Katakan “tidak” pada satu hal yang menguras.' },
+  { id: 'digital', category: 'Digital', text: 'Saya menggunakan teknologi dengan sadar dan seimbang.', action: 'Batasi layar selama 15 menit.' },
+  { id: 'contribution', category: 'Kontribusi', text: 'Saya bersyukur atas ilmu dan karya yang dapat bermanfaat bagi orang lain.', action: 'Bantu satu orang dengan kebaikan.' },
+].map(item => ({ ...item, source: 'Refleksi original Swara Kesadaran', reviewStatus: 'approved', contentType: 'universal_original_reflection' }));
+
+const literacyEntries = [{"id":"lit-gratitude","tradition":"Universal / lintas tradisi","contentType":"universal_original_reflection","theme":"Syukur","summary":"Mengakui kebaikan kecil membantu kita hadir dan tidak menganggapnya sebagai hal yang sudah pasti.","affirmation":"Saya bersyukur atas kebaikan kecil yang saya terima hari ini.","source":{"title":"Refleksi original","reference":"Swara Kesadaran"},"reviewStatus":"approved"},{"id":"lit-patience","tradition":"Universal / lintas tradisi","contentType":"universal_original_reflection","theme":"Kesabaran","summary":"Progres tidak selalu cepat; kehadiran yang konsisten lebih bermakna daripada tekanan.","affirmation":"Saya sabar dengan proses saya dan mengambil satu langkah kecil.","source":{"title":"Refleksi original","reference":"Swara Kesadaran"},"reviewStatus":"approved"},{"id":"lit-compassion","tradition":"Universal / lintas tradisi","contentType":"universal_original_reflection","theme":"Empati","summary":"Memperlakukan diri dan orang lain dengan empati membantu menciptakan ruang yang lebih aman.","affirmation":"Saya memilih empati dalam kata dan tindakan.","source":{"title":"Refleksi original","reference":"Swara Kesadaran"},"reviewStatus":"approved"},{"id":"lit-responsibility","tradition":"Universal / lintas tradisi","contentType":"universal_original_reflection","theme":"Tanggung jawab","summary":"Niat baik menjadi bermakna ketika diikuti oleh tindakan yang konsisten.","affirmation":"Saya menjalankan niat baik dengan tanggung jawab.","source":{"title":"Refleksi original","reference":"Swara Kesadaran"},"reviewStatus":"approved"},{"id":"quran-49-13","tradition":"Islam","contentType":"paraphrase_with_source","theme":"Saling mengenal dan menghormati keberagaman","source":{"title":"Al-Qur'an","reference":"Quran 49:13 (Al-Hujurat)","url":"https://quran.com/al-hujurat/13","license":"Paraphrase only; no direct quotation included","permission":"Review required before any direct quotation"},"summary":"Ayat ini menyampaikan bahwa keberagaman manusia diciptakan agar saling mengenal, dengan penilaian yang berpusat pada ketakwaan.","audio":{"style":"Ambient reflektif original","originalOrLicense":"Original Web Audio synthesis available in Sound & Breath Studio","frequencyPreset":"relaksasi","notes":"Original ambient/frequency preset only; not a sacred recording, traditional melody, medical therapy, or brainwave claim."},"reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Islam."},{"id":"dhammapada-5","tradition":"Buddha","contentType":"paraphrase_with_source","theme":"Non-kebencian dan pengendalian diri","source":{"title":"Dhammapada","reference":"Dhammapada 5, Chapter 1","url":"https://www.buddhanet.net/e-learning/buddhism/dp01/","license":"Paraphrase only; no direct quotation included","permission":"Review translation and license before direct quotation"},"summary":"Bagian ini menekankan bahwa kebencian tidak diselesaikan dengan kebencian, melainkan dengan non-kebencian.","audio":{"style":"Ambient reflektif original","originalOrLicense":"Original Web Audio synthesis available in Sound & Breath Studio","frequencyPreset":"relaksasi","notes":"Original ambient/frequency preset only; not a sacred recording, traditional melody, medical therapy, or brainwave claim."},"reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Buddha."},{"id":"bhagavad-gita-2-47","tradition":"Hindu","contentType":"paraphrase_with_source","theme":"Tindakan yang bertanggung jawab","source":{"title":"Bhagavad Gita","reference":"Bhagavad Gita 2.47","url":"https://heritage.iitk.ac.in/SBG/2.47?view=simple","license":"Paraphrase only; no direct quotation included","permission":"Review context and license before direct quotation"},"summary":"Bagian ini menekankan tanggung jawab untuk melakukan tindakan yang benar tanpa terikat pada hasil.","audio":{"style":"Ambient reflektif original","originalOrLicense":"Original Web Audio synthesis available in Sound & Breath Studio","frequencyPreset":"fokus","notes":"Original ambient/frequency preset only; not a sacred recording, traditional melody, medical therapy, or brainwave claim."},"reviewStatus":"needs_cultural_review","notes":"Paraphrase dalam konteks karma yoga; perlu review oleh praktisi atau pakar Hindu."},{"id":"matthew-5-7","tradition":"Kristen","contentType":"paraphrase_with_source","theme":"Belas kasihan","source":{"title":"Alkitab","reference":"Matius 5:7","url":"https://bible.usccb.org/bible/matthew/5","license":"Paraphrase only; no direct quotation included","permission":"Review translation and license before direct quotation"},"summary":"Bagian ini menempatkan belas kasihan sebagai bagian dari ajaran kebahagiaan dalam Khotbah di Bukit.","audio":{"style":"Ambient reflektif original","originalOrLicense":"Original Web Audio synthesis available in Sound & Breath Studio","frequencyPreset":"relaksasi","notes":"Original ambient/frequency preset only; not a sacred recording, traditional melody, medical therapy, or brainwave claim."},"reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan dari terjemahan USCCB. Perlu review oleh praktisi atau pakar Kristen."},{"id":"tao-te-ching-8","tradition":"Taoisme / Tiongkok","contentType":"paraphrase_with_source","theme":"Kebaikan seperti air dan kerendahan hati","source":{"title":"Tao Teh King","reference":"Tao Te Ching 8","url":"https://www.gutenberg.org/files/216/216-h/216-h.htm","license":"Paraphrase only; no direct quotation included","permission":"Project Gutenberg license applies to source text; review before direct quotation"},"summary":"Bagian ini membandingkan kebajikan tertinggi dengan air: memberi manfaat tanpa berusaha mendominasi dan memilih tempat rendah.","audio":{"style":"Ambient reflektif original","originalOrLicense":"Original Web Audio synthesis available in Sound & Breath Studio","frequencyPreset":"relaksasi","notes":"Original ambient/frequency preset only; not a sacred recording, traditional melody, medical therapy, or brainwave claim."},"reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan dari terjemahan James Legge. Perlu review oleh praktisi atau pakar Taoisme."},{"id":"primbon-jawa-weton","tradition":"Jawa / Nusantara","contentType":"paraphrase_with_source","theme":"Weton sebagai pedoman tradisional, bukan kepastian","source":{"title":"Javanologi Explore — Tradisi Jawa: Primbon","reference":"Universitas Sebelas Maret, 17 Oktober 2022","url":"https://javanologi.uns.ac.id/2022/10/17/javanologi-explore-tradisi-jawa-primbon/","license":"Paraphrase only; no direct quotation included; redistribution rights require review","permission":"Source/context, cultural review, and permission required before publication or commercial use"},"summary":"Sumber sekunder Javanologi UNS menggambarkan primbon Jawa sebagai pedoman dan ramalan tradisional yang menggunakan perhitungan weton serta dapat dikaitkan dengan perilaku, jodoh, tata letak, dan persoalan kehidupan. Draft ini tidak memvalidasi ramalan atau menjadikannya kepastian serta pengganti keputusan profesional.","reviewStatus":"needs_source_review","notes":"Draft internal Primbon Nusantara. Tidak ada kutipan langsung atau affirmasi. Perlu verifikasi naskah primer, konteks lokal, hak redistribusi, dan reviewer budaya Jawa. Metadata katalog UI Primbon jawi juga diperiksa, tetapi isi manuskrip tidak disalin.","audio":{"style":"Ambient reflektif original","originalOrLicense":"Original Web Audio synthesis available in Sound & Breath Studio","frequencyPreset":"relaksasi","notes":"Bukan rekaman atau melodi suci; bukan terapi medis."}}];
+
+function sourceMarkup(entry, mode) {
+  if (mode === 'universal') return '';
+  const source = entry.source?.reference || entry.source || 'Dokumen kurasi';
+  if (mode === 'optional') return `<details class="source-details"><summary>Lihat sumber</summary><p>${esc(source)}</p></details>`;
+  return `<p class="small muted source-line">Sumber: ${esc(source)}</p>`;
+}
+
+function renderFilters() {
+  $('#affirmationFilters').innerHTML = ['Semua', ...new Set(affirmations.map(item => item.category))].map(category => `<button class="chip ${category === affirmationCategory ? 'active' : ''}" data-category="${esc(category)}">${esc(category)}</button>`).join('');
+}
+
+function renderAffirmations() {
+  $('#affirmationAttribution').value = state.affirmationAttribution;
+  const list = affirmationCategory === 'Semua' ? affirmations : affirmations.filter(item => item.category === affirmationCategory);
+  $('#affirmationList').innerHTML = list.map(item => {
+    const done = state.affirmations.includes(item.id);
+    return `<article class="card affirmation-card"><div><span class="gold-label">${esc(item.category)}</span><blockquote class="mt">“${esc(item.text)}”</blockquote><p class="affirmation-action mt">Aksi: ${esc(item.action)}</p>${sourceMarkup(item, state.affirmationAttribution)}</div><div class="affirmation-footer"><button class="btn btn-soft btn-small" data-copy-id="${esc(item.id)}">Salin</button><button class="btn ${done ? 'btn-gold' : 'btn-ghost'} btn-small" data-done="${esc(item.id)}">${done ? '✓ Dilakukan' : 'Tandai dilakukan'}</button></div></article>`;
+  }).join('');
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+    else {
+      const area = document.createElement('textarea'); area.value = text; document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
+    }
+    toast('Teks disalin.');
+  } catch (error) { toast('Salin manual dari teks yang ditampilkan.', true); }
+}
+
+$('#affirmationFilters').addEventListener('click', event => {
+  const button = event.target.closest('[data-category]');
+  if (button) { affirmationCategory = button.dataset.category; renderFilters(); renderAffirmations(); }
+});
+$('#affirmationAttribution').addEventListener('change', event => { state.affirmationAttribution = event.target.value; save(); renderAffirmations(); });
+$('#affirmationList').addEventListener('click', async event => {
+  const copy = event.target.closest('[data-copy-id]');
+  const done = event.target.closest('[data-done]');
+  if (copy) { const item = affirmations.find(entry => entry.id === copy.dataset.copyId); if (item) copyText(item.text); }
+  if (done) {
+    const id = done.dataset.done;
+    const adding = !state.affirmations.includes(id);
+    state.affirmations = adding ? [...state.affirmations, id] : state.affirmations.filter(item => item !== id);
+    save(); renderAffirmations(); renderStats();
+    if (adding && authSession) {
+      try { await apiRequest('/api/affirmations', { method: 'POST', body: { affirmation_key: id } }); }
+      catch (error) { toast('Tersimpan lokal; sinkronisasi afirmasi akan dicoba lagi.', true); }
+    }
+    toast(adding ? 'Progres afirmasi diperbarui.' : 'Tanda afirmasi dibatalkan.');
+  }
+});
+
+const licenseItems = [{"id":"original-universal-reflections","kind":"text","status":"approved_for_public_affirmation","title":"Refleksi universal original Swara Kesadaran","creator":"Swara Kesadaran project","license":"Original project content; repository license pending","attribution":"Swara Kesadaran","publicAffirmation":true,"commercialUse":"pending_project_license_review","reviewStatus":"approved"},{"id":"original-web-audio","kind":"audio","status":"original_generated","title":"Sound & Breath Studio Web Audio synthesis","creator":"Swara Kesadaran project","license":"Original browser-generated audio; no third-party recording or melody","attribution":"Swara Kesadaran","publicAffirmation":false,"commercialUse":"pending_project_license_review","reviewStatus":"approved_technical_only","notes":"Original Web Audio synthesis, including an original pentatonic Nusantara-inspired ambient preset; not a traditional recording, medical therapy, or brainwave claim."},{"id":"affirmation-cards","kind":"image_pdf","status":"original_assets","title":"Afirmasi 2027 kartu HP/A4","creator":"Swara Kesadaran project","license":"Original project assets; repository license pending","attribution":"Swara Kesadaran","publicAffirmation":true,"commercialUse":"pending_project_license_review","reviewStatus":"approved"},{"id":"quran-49-13","kind":"paraphrase","status":"needs_cultural_review","title":"Al-Qur'an","tradition":"Islam","source":{"title":"Al-Qur'an","reference":"Quran 49:13 (Al-Hujurat)","url":"https://quran.com/al-hujurat/13","license":"Paraphrase only; no direct quotation included","permission":"Review required before any direct quotation"},"license":"Paraphrase only; no direct quotation included","permission":"Review required before any direct quotation","publicAffirmation":false,"directQuotation":false,"commercialUse":"blocked_pending_review","reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Islam."},{"id":"dhammapada-5","kind":"paraphrase","status":"needs_cultural_review","title":"Dhammapada","tradition":"Buddha","source":{"title":"Dhammapada","reference":"Dhammapada 5, Chapter 1","url":"https://www.buddhanet.net/e-learning/buddhism/dp01/","license":"Paraphrase only; no direct quotation included","permission":"Review translation and license before direct quotation"},"license":"Paraphrase only; no direct quotation included","permission":"Review translation and license before direct quotation","publicAffirmation":false,"directQuotation":false,"commercialUse":"blocked_pending_review","reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Buddha."},{"id":"bhagavad-gita-2-47","kind":"paraphrase","status":"needs_cultural_review","title":"Bhagavad Gita","tradition":"Hindu","source":{"title":"Bhagavad Gita","reference":"Bhagavad Gita 2.47","url":"https://heritage.iitk.ac.in/SBG/2.47?view=simple","license":"Paraphrase only; no direct quotation included","permission":"Review context and license before direct quotation"},"license":"Paraphrase only; no direct quotation included","permission":"Review context and license before direct quotation","publicAffirmation":false,"directQuotation":false,"commercialUse":"blocked_pending_review","reviewStatus":"needs_cultural_review","notes":"Paraphrase dalam konteks karma yoga; perlu review oleh praktisi atau pakar Hindu."},{"id":"matthew-5-7","kind":"paraphrase","status":"needs_cultural_review","title":"Alkitab","tradition":"Kristen","source":{"title":"Alkitab","reference":"Matius 5:7","url":"https://bible.usccb.org/bible/matthew/5","license":"Paraphrase only; no direct quotation included","permission":"Review translation and license before direct quotation"},"license":"Paraphrase only; no direct quotation included","permission":"Review translation and license before direct quotation","publicAffirmation":false,"directQuotation":false,"commercialUse":"blocked_pending_review","reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan dari terjemahan USCCB. Perlu review oleh praktisi atau pakar Kristen."},{"id":"tao-te-ching-8","kind":"paraphrase","status":"needs_cultural_review","title":"Tao Teh King","tradition":"Taoisme / Tiongkok","source":{"title":"Tao Teh King","reference":"Tao Te Ching 8","url":"https://www.gutenberg.org/files/216/216-h/216-h.htm","license":"Paraphrase only; no direct quotation included","permission":"Project Gutenberg license applies to source text; review before direct quotation"},"license":"Paraphrase only; no direct quotation included","permission":"Project Gutenberg license applies to source text; review before direct quotation","publicAffirmation":false,"directQuotation":false,"commercialUse":"blocked_pending_review","reviewStatus":"needs_cultural_review","notes":"Paraphrase, bukan kutipan dari terjemahan James Legge. Perlu review oleh praktisi atau pakar Taoisme."},{"id":"primbon-nusantara","kind":"text","status":"pending_source_context_review","title":"Primbon Nusantara","creator":"Unverified","license":"Unknown; no content included","publicAffirmation":false,"commercialUse":"blocked_pending_review","reviewStatus":"needs_source_context_and_cultural_review","notes":"Specific Java draft primbon-jawa-weton is read-only with needs_source_review. Bali and other regional Primbon remain pending local sources, context, rights, and cultural review."},{"id":"external-video-music","kind":"media","status":"excluded_pending_license_and_permission","title":"External YouTube/video/music redistribution","creator":"Third parties","license":"Not verified","publicAffirmation":false,"commercialUse":"blocked","reviewStatus":"excluded","notes":"No external media is redistributed. Verify license, attribution, NC/ND terms, and creator permission."},{"id":"primbon-jawa-weton","kind":"paraphrase","status":"needs_source_review","title":"Javanologi Explore — Tradisi Jawa: Primbon","tradition":"Jawa / Nusantara","source":{"title":"Javanologi Explore — Tradisi Jawa: Primbon","reference":"Universitas Sebelas Maret, 17 Oktober 2022","url":"https://javanologi.uns.ac.id/2022/10/17/javanologi-explore-tradisi-jawa-primbon/","license":"Paraphrase only; no direct quotation included; redistribution rights require review","permission":"Source/context, cultural review, and permission required before publication or commercial use"},"license":"Paraphrase only; no direct quotation included; redistribution rights require review","permission":"Source/context, cultural review, and permission required before publication or commercial use","publicAffirmation":false,"directQuotation":false,"commercialUse":"blocked_pending_review","reviewStatus":"needs_source_review","notes":"Draft internal Primbon Nusantara. Tidak ada kutipan langsung atau affirmasi. Perlu verifikasi naskah primer, konteks lokal, hak redistribusi, dan reviewer budaya Jawa. Metadata katalog UI Primbon jawi juga diperiksa, tetapi isi manuskrip tidak disalin."}];
+
+function renderLicenseVault() {
+  const list = $('#licenseVaultList');
+  if (!list) return;
+  list.innerHTML = licenseItems.map(item => {
+    const sourceUrl = item.source?.url && /^https:\/\//.test(item.source.url) ? `<a href="${esc(item.source.url)}" target="_blank" rel="noopener noreferrer">Rujukan</a>` : '';
+    return `<details class="entry license-entry"><summary><strong>${esc(item.title)}</strong> · ${esc(item.status)}</summary><p>${esc(item.license)}</p><p class="small muted">Affirmasi publik: ${item.publicAffirmation ? 'ya' : 'tidak'} · Komersial: ${esc(item.commercialUse)}</p>${sourceUrl}</details>`;
+  }).join('');
+}
+
+function renderLiteracy() {
+  const mode = state.literacyMode || 'full';
+  $('#literacyMode').value = mode;
+  const entries = literacyEntries.filter(entry => entry.reviewStatus === 'approved' && (mode !== 'universal' || entry.contentType === 'universal_original_reflection'));
+  $('#literacyList').innerHTML = entries.length ? entries.map(entry => `<article class="card affirmation-card"><div><span class="gold-label">${esc(entry.theme)}</span><h3 class="mt">${esc(mode === 'universal' ? 'Universal' : entry.tradition)}</h3><p>${esc(entry.summary)}</p><blockquote>“${esc(entry.affirmation)}”</blockquote>${sourceMarkup(entry, mode)}</div><button class="btn btn-soft btn-small" data-literacy-copy="${esc(entry.id)}">Salin affirmasi</button></article>`).join('') : '<div class="empty">Belum ada konten yang disetujui untuk mode ini.</div>';
+  renderLiteracyDrafts();
+  renderLicenseVault();
+}
+
+function renderLiteracyDrafts() {
+  const drafts = literacyEntries.filter(entry => entry.reviewStatus !== 'approved');
+  $('#literacyDraftList').innerHTML = drafts.length ? drafts.map(entry => {
+    const url = /^https:\/\//.test(entry.source?.url || '') ? entry.source.url : '#';
+    return `<article class="card affirmation-card draft-card"><div><span class="gold-label">DRAFT INTERNAL · ${esc(entry.tradition)}</span><h3 class="mt">${esc(entry.theme)}</h3><p>${esc(entry.summary)}</p><p class="small muted">Status: ${esc(entry.reviewStatus)} · read-only · bukan affirmasi publik</p><p class="small"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Lihat rujukan</a></p></div></article>`;
+  }).join('') : '<div class="empty">Tidak ada draft.</div>';
+}
+
+$('#literacyMode').addEventListener('change', event => { state.literacyMode = event.target.value; save(); renderLiteracy(); });
+$('#literacyList').addEventListener('click', event => {
+  const button = event.target.closest('[data-literacy-copy]');
+  if (!button) return;
+  const entry = literacyEntries.find(item => item.id === button.dataset.literacyCopy);
+  if (entry?.affirmation) copyText(entry.affirmation);
+});
+
+function renderGarden() {
+  const reflections = Math.min(state.journal.length, 12);
+  const completed = Math.min(state.affirmations.length, 12);
+  const items = [];
+  for (let index = 0; index < reflections; index += 1) items.push(`<span class="garden-item" title="Refleksi ${index + 1}">🌼</span>`);
+  for (let index = 0; index < completed; index += 1) items.push(`<span class="garden-item garden-star" title="Afirmasi ${index + 1}">✦</span>`);
+  $('#memoryGarden').innerHTML = items.length ? items.join('') : '<span class="muted">Belum ada refleksi. Mulai dari satu check-in hari ini.</span>';
+  $('#gardenSummary').textContent = `${state.journal.length} refleksi · ${state.affirmations.length} afirmasi dilakukan`;
+}
+
+function renderStats() {
+  $('#statSessions').textContent = state.sessions || 0;
+  $('#statCheckins').textContent = state.journal.length || 0;
+  $('#statAffirmations').textContent = state.affirmations.length || 0;
+  $('#goalDisplay').textContent = state.goal ? `Niatmu: “${state.goal}”` : '';
+  $('#goalInput').value = state.goal || '';
+  $('#memoryChip').textContent = `Memori SwarA: ${state.memoryEnabled ? 'aktif' : 'nonaktif'}`;
+  $('#memoryToggle').checked = state.memoryEnabled;
+  $('#storageModeLabel').textContent = authSession ? 'Mode akun: data lokal dan sinkronisasi opsional.' : runtimeConfig.mode === 'supabase' ? 'Mode lokal siap · akun opsional.' : 'Mode lokal: data tersimpan di browser ini.';
+  renderGarden(); renderResetCount();
+}
+
+$('#saveGoal').addEventListener('click', async () => {
+  const title = $('#goalInput').value.trim().slice(0, 140);
+  state.goal = title;
+  save(); renderStats();
+  if (authSession && title) {
+    try {
+      const result = await apiRequest(state.goalId ? `/api/goals/${state.goalId}` : '/api/goals', { method: state.goalId ? 'PATCH' : 'POST', body: state.goalId ? { title } : { title } });
+      const goal = result.goal || result.goals?.[0];
+      if (goal?.id) state.goalId = goal.id;
+      save();
+    } catch (error) { toast('Niat tersimpan lokal; sinkronisasi akan dicoba lagi.', true); }
+  }
+  toast(title ? 'Niat tersimpan.' : 'Niat dihapus.');
+});
+
+const daily = affirmations[[...new Date().toISOString().slice(0, 10)].reduce((sum, character) => sum + character.charCodeAt(0), 0) % affirmations.length];
+$('#dailyAffirmation').textContent = `“${daily.text}”`;
+
+function renderJournal() {
+  $('#journalSummary').textContent = state.journal.length ? `${state.journal.length} catatan refleksi tersimpan ${authSession ? 'lokal dan dapat disinkronkan' : 'lokal'}.` : 'Belum ada catatan.';
+  $('#journalList').innerHTML = state.journal.length ? [...state.journal].reverse().map(entry => `<div class="entry"><div class="entry-meta"><span>${esc(entry.date)}</span><span>${esc(entry.mood)}${entry.sleep ? ` · tidur ${esc(entry.sleep)} jam` : ''}</span></div><p>${esc(entry.note) || 'Tanpa catatan tertulis.'}</p>${entry.id ? `<button class="btn btn-danger btn-small entry-delete" data-delete-journal="${esc(entry.id)}">Hapus catatan ini</button>` : ''}</div>`).join('') : '<div class="empty">Catatan pertamamu akan muncul di sini.</div>';
+}
+
+$('#journalForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const note = $('#journalNote').value.trim();
+  const sleep = $('#sleep').value;
+  if (!note && !sleep) { toast('Tulis sedikit refleksi atau isi durasi tidur.', true); return; }
+  const entry = { id: `local-${Date.now()}`, date: new Date().toLocaleString('id-ID'), mood: $('#mood').value, sleep, note };
+  state.journal.push(entry); save(); event.target.reset(); renderJournal(); renderStats();
+  if (authSession) {
+    try {
+      const result = await apiRequest('/api/journal', { method: 'POST', body: { mood: entry.mood, note: entry.note || null, sleep_hours: sleep === '' ? null : Number(sleep) } });
+      if (result.entry?.id) { entry.remoteId = result.entry.id; entry.id = result.entry.id; save(); renderJournal(); }
+    } catch (error) { toast('Refleksi tersimpan lokal; sinkronisasi akan dicoba lagi.', true); }
+  }
+  toast('Refleksi tersimpan.');
+});
+
+$('#journalList').addEventListener('click', async event => {
+  const button = event.target.closest('[data-delete-journal]');
+  if (!button || !confirm('Hapus catatan refleksi ini?')) return;
+  const id = button.dataset.deleteJournal;
+  state.journal = state.journal.filter(entry => String(entry.id) !== id && String(entry.remoteId) !== id);
+  save(); renderJournal(); renderStats();
+  if (authSession) {
+    const remoteId = button.dataset.remoteId || id;
+    if (remoteId && !String(remoteId).startsWith('local-')) {
+      try { await apiRequest(`/api/journal/${remoteId}`, { method: 'DELETE' }); }
+      catch (error) { toast('Catatan dihapus lokal; penghapusan server gagal.', true); }
+    }
+  }
+  toast('Catatan dihapus dari browser.');
+});
+
+// Original, low-volume Web Audio synthesis. No external recording or melody is used.
+let audioContext = null;
+let masterGain = null;
+let oscillators = [];
+let audioOn = false;
+let currentSession = '';
+let audioTimer = null;
+const volume = $('#volume');
+const audioPresets = {
+  relaksasi: { frequencies: [174.61, 220, 261.63], frequency: 174.61, label: 'Relaksasi' },
+  fokus: { frequencies: [196, 246.94, 293.66], frequency: 256, label: 'Fokus' },
+  istirahat: { frequencies: [130.81, 164.81, 196], frequency: 110, label: 'Istirahat' },
+  netral: { frequencies: [196, 246.94, 329.63], frequency: 196, label: 'Netral' },
+  nusantara: { frequencies: [220, 261.63, 293.66, 329.63, 392], frequency: 220, label: 'Nusantara reflektif original' },
+};
+
+function updateVolumeLabel() {
+  $('#volumeValue').textContent = `${volume.value}%`;
+  if (masterGain && audioContext) masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.08, audioContext.currentTime, 0.08);
+}
+volume.addEventListener('input', updateVolumeLabel);
+
+function updateAudioButtons() {
+  $$('[data-session]').forEach(button => { button.textContent = audioOn && button.dataset.session === currentSession ? 'Hentikan' : 'Putar ambient'; });
+  $('#playAudio').textContent = audioOn ? 'Hentikan audio' : 'Putar audio';
+}
+
+function stopAudio() {
+  clearTimeout(audioTimer); audioTimer = null;
+  if (audioContext && masterGain) masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.08);
+  const oldOscillators = oscillators; oscillators = [];
+  setTimeout(() => oldOscillators.forEach(oscillator => { try { oscillator.stop(); } catch (error) { /* already stopped */ } }), 260);
+  audioOn = false; currentSession = '';
+  updateAudioButtons();
+  $('#audioStatus').textContent = 'Audio dihentikan.';
+}
+
+async function playAudio(kind) {
+  if (audioOn) { stopAudio(); return; }
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) { toast('Browser ini tidak mendukung audio Web Audio.', true); return; }
+  try {
+    if (!audioContext) audioContext = new AudioContext();
+    await audioContext.resume();
+    masterGain = audioContext.createGain(); masterGain.gain.value = 0; masterGain.connect(audioContext.destination);
+    const filter = audioContext.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1000; filter.Q.value = 0.4; filter.connect(masterGain);
+    const style = $('#audioStyle').value || state.audioStyle;
+    const musicPreset = $('#musicPreset').value || state.musicPreset;
+    const selectedFrequency = audioPresets[$('#frequencyPreset').value] || audioPresets[kind] || audioPresets.relaksasi;
+    const ambientPreset = musicPreset === 'nusantara' ? audioPresets.nusantara : (audioPresets[kind] || selectedFrequency);
+    const preset = style === 'frequency' ? selectedFrequency : ambientPreset;
+    const frequencies = style === 'frequency' ? [preset.frequency] : preset.frequencies;
+    frequencies.forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
+      oscillator.type = index % 2 ? 'triangle' : 'sine'; oscillator.frequency.value = frequency;
+      gain.gain.value = (style === 'frequency' ? 0.12 : 0.18) / (index + 1);
+      oscillator.connect(gain); gain.connect(filter); oscillator.start(); oscillators.push(oscillator);
+    });
+    if (style === 'both') {
+      const frequencyOscillator = audioContext.createOscillator(); const frequencyGain = audioContext.createGain();
+      frequencyOscillator.type = 'sine'; frequencyOscillator.frequency.value = selectedFrequency.frequency; frequencyGain.gain.value = 0.06;
+      frequencyOscillator.connect(frequencyGain); frequencyGain.connect(masterGain); frequencyOscillator.start(); oscillators.push(frequencyOscillator);
+    }
+    masterGain.gain.linearRampToValueAtTime((Number(volume.value) / 100) * 0.08, audioContext.currentTime + 1.2);
+    audioOn = true; currentSession = kind; state.audioStyle = style; state.musicPreset = musicPreset; state.frequencyPreset = $('#frequencyPreset').value; state.audioDuration = Number($('#audioDuration').value); state.sessions += 1;
+    state.sessionRecords.push({ id: `local-${Date.now()}`, kind, started_at: new Date().toISOString() }); state.sessionRecords = state.sessionRecords.slice(-100);
+    save(); renderStats(); updateAudioButtons();
+    $('#audioStatus').textContent = `Audio original ${preset.label.toLowerCase()} diputar dengan volume rendah. Bukan terapi medis.`;
+    const duration = Number($('#audioDuration').value);
+    if (duration > 0) audioTimer = setTimeout(stopAudio, duration * 1000);
+    if (authSession) {
+      try { const result = await apiRequest('/api/sessions', { method: 'POST', body: { kind, duration_seconds: duration || null } }); if (result.session?.id) { const record = state.sessionRecords.at(-1); if (record) record.remoteId = result.session.id; save(); } }
+      catch (error) { /* Local audio and progress remain available offline. */ }
+    }
+  } catch (error) { toast('Audio tidak dapat diputar. Coba lagi setelah interaksi pengguna.', true); stopAudio(); }
+}
+
+$$('[data-session]').forEach(button => button.addEventListener('click', () => playAudio(button.dataset.session)));
+$('#playAudio').addEventListener('click', () => playAudio($('#frequencyPreset').value));
+$('#stopAudio').addEventListener('click', stopAudio);
+['audioStyle', 'musicPreset', 'frequencyPreset', 'audioDuration'].forEach(id => $(`#${id}`).addEventListener('change', () => { if (audioOn) stopAudio(); state.audioStyle = $('#audioStyle').value; state.musicPreset = $('#musicPreset').value; state.frequencyPreset = $('#frequencyPreset').value; state.audioDuration = Number($('#audioDuration').value); save(); }));
+document.addEventListener('visibilitychange', () => { if (document.hidden && audioOn) stopAudio(); });
+
+let breathTimer = null;
+let breathIndex = 0;
+let breathRunning = false;
+const phases = [['Tarik napas', 4000, 'inhale'], ['Tahan', 4000, 'hold'], ['Hembuskan', 6000, 'exhale']];
+function stopBreathing() {
+  clearTimeout(breathTimer); breathTimer = null; breathRunning = false; breathIndex = 0;
+  const circle = $('#breathCircle'); circle.className = 'breath-circle'; circle.textContent = 'Siap?'; $('#startBreathing').textContent = 'Mulai latihan napas';
+}
+function breathStep() {
+  if (!breathRunning) return;
+  const [label, duration, className] = phases[breathIndex % phases.length];
+  const circle = $('#breathCircle'); circle.className = `breath-circle ${className}`; circle.textContent = label;
+  breathTimer = setTimeout(() => { breathIndex += 1; breathStep(); }, duration);
+}
+function startBreathing() { stopBreathing(); breathRunning = true; $('#startBreathing').textContent = 'Hentikan latihan'; breathStep(); }
+function renderResetCount() { $('#resetCount').textContent = state.resets ? `• ${state.resets} ritual selesai` : ''; }
+
+let lastFocusedElement = null;
+function openModal(id) {
+  lastFocusedElement = document.activeElement; const modal = $(id); modal.hidden = false; document.body.style.overflow = 'hidden'; $('.close-btn', modal)?.focus();
+}
+function closeModal(id) {
+  const modal = $(id); modal.hidden = true; document.body.style.overflow = ''; stopBreathing(); lastFocusedElement?.focus?.();
+}
+$('#openReset').addEventListener('click', () => openModal('#resetModal'));
+$('#closeReset').addEventListener('click', () => closeModal('#resetModal'));
+$('#resetModal').addEventListener('click', event => { if (event.target === $('#resetModal')) closeModal('#resetModal'); });
+$('#finishReset').addEventListener('click', () => { state.resets += 1; save(); renderResetCount(); closeModal('#resetModal'); toast('Ritual reset tersimpan. Satu langkah nyata sudah Anda lakukan.'); });
+$$('[data-open-ritual]').forEach(button => button.addEventListener('click', () => openModal('#ritualModal')));
+$('#closeRitual').addEventListener('click', () => closeModal('#ritualModal'));
+$('#ritualModal').addEventListener('click', event => { if (event.target === $('#ritualModal')) closeModal('#ritualModal'); });
+$('#startBreathing').addEventListener('click', () => { if (breathRunning) stopBreathing(); else startBreathing(); });
+$('#finishRitual').addEventListener('click', () => { closeModal('#ritualModal'); showView('journal'); toast('Luangkan waktu untuk menulis satu refleksi.'); });
+function activeModal() {
+  return [$('#ritualModal'), $('#resetModal')].find(modal => modal && !modal.hidden) || null;
+}
+function modalFocusableElements(modal) {
+  return [...modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter(element => element.getClientRects().length);
+}
+document.addEventListener('keydown', event => {
+  const modal = activeModal();
+  if (!modal) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeModal(modal.id === 'ritualModal' ? '#ritualModal' : '#resetModal');
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const focusable = modalFocusableElements(modal);
+  if (!focusable.length) { event.preventDefault(); return; }
+  const first = focusable[0]; const last = focusable.at(-1);
+  if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+    event.preventDefault(); last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+    event.preventDefault(); first.focus();
+  }
+});
+
+function offlineCompanionReply(text) {
+  const t = text.toLowerCase();
+  if (/bunuh diri|menyakiti diri|self[- ]?harm|ingin mati/.test(t)) return 'Saya turut prihatin. Kamu tidak harus melalui ini sendirian. Hubungi orang terdekat atau layanan darurat setempat sekarang, dan jangan sendirian jika kamu merasa dalam bahaya.';
+  if (/cemas|takut|panik|gugup/.test(t)) return 'Saya mendengar bahwa ini terasa berat. Coba hentikan sejenak dan bernapas normal. Apa satu hal yang sedang kamu butuhkan: didengarkan, dirapikan, atau diarahkan?';
+  if (/fokus|belajar|kerja|pekerjaan/.test(t)) return 'Mari pilih satu tugas paling penting, lalu kerjakan selama lima menit tanpa multitasking. Apa tugas itu?';
+  if (/tidur|lelah|istirahat/.test(t)) return 'Istirahat juga bagian dari progres. Apakah kamu bisa menurunkan volume, meredupkan layar, dan memberi diri waktu tenang?';
+  if (/usaha|bisnis|uang|keuangan/.test(t)) return 'Kita bisa memecahnya menjadi satu tindakan nyata dan terukur. Bagian usaha apa yang ingin kamu evaluasi hari ini?';
+  if (/rumah|bersih|energi/.test(t)) return 'Kita bisa menjadikannya ritual reset yang praktis: rapikan satu area, bersihkan, lalu tetapkan niat baik. Pilih satu tindakan yang bisa kamu lakukan.';
+  if (/syukur|terima kasih/.test(t)) return 'Syukur itu layak dicatat. Apa satu hal kecil hari ini yang membuatmu bersyukur?';
+  return 'Terima kasih sudah berbagi. Apa satu hal yang ingin kamu rasakan lebih ringan atau lebih terarah hari ini?';
+}
+
+function addMessage(role, text) {
+  if (role === 'bot') lastBotReply = text;
+  const div = document.createElement('div'); div.className = `message ${role}`; div.textContent = text; $('#chatLog').appendChild(div); $('#chatLog').scrollTop = $('#chatLog').scrollHeight;
+}
+function renderChat() {
+  $('#chatLog').innerHTML = '';
+  if (!chatMessages.length) addMessage('bot', authSession ? 'Halo, saya SwarA. Saya siap membantu refleksi Anda. Mode AI mengikuti konfigurasi backend.' : 'Halo, saya SwarA. Saya companion refleksi dalam mode demo offline. Apa yang ingin kamu bicarakan hari ini?');
+  else chatMessages.forEach(message => addMessage(message.role, message.text));
+  $('#companionMode').textContent = authSession ? (runtimeConfig.aiMode === 'configured' ? 'Companion · AI terkonfigurasi' : 'Companion · demo backend') : 'Companion · demo offline rule-based';
+  $('#companionNotice').innerHTML = authSession ? '<strong>Mode terhubung:</strong> pesan dikirim ke backend hanya saat Anda mengirim. Memori digunakan hanya dengan consent; chat mentah tidak disimpan.' : '<strong>Mode lokal:</strong> jawaban disusun dari aturan sederhana. Hubungkan akun untuk sinkronisasi dan backend opsional. Jangan gunakan sebagai diagnosis atau terapi.';
+}
+
+async function sendCompanion(text) {
+  const message = text.trim();
+  if (!message) return;
+  addMessage('user', message); chatMessages.push({ role: 'user', text: message }); $('#companionInput').value = ''; $('#chatStatus').textContent = 'SwarA sedang menyiapkan jawaban…';
+  const submit = $('#chatForm button[type="submit"]'); submit.disabled = true;
+  let reply; let mode = 'demo';
+  if (authSession) {
+    try {
+      const result = await apiRequest('/api/companion/chat', { method: 'POST', body: { message, includeMemory: state.memoryEnabled, agentMode: runtimeConfig.aiMode === 'configured' ? 'multi' : 'single' } });
+      reply = result.reply; mode = result.mode;
+    } catch (error) { reply = offlineCompanionReply(message); toast('Backend/AI tidak tersedia; jawaban demo offline digunakan.', true); }
+  } else reply = offlineCompanionReply(message);
+  if (state.memoryEnabled && mode === 'demo' && !authSession) reply += ` Saya dapat menggunakan ${state.journal.length} refleksi lokal sebagai konteks hanya dengan izinmu.`;
+  addMessage('bot', reply); chatMessages.push({ role: 'bot', text: reply }); chatMessages = chatMessages.slice(-30);
+  $('#chatStatus').textContent = mode === 'ai' ? 'Jawaban AI · bukan diagnosis atau terapi.' : 'Jawaban demo · bukan diagnosis atau terapi.';
+  submit.disabled = false; renderChatStatusOnly();
+}
+function renderChatStatusOnly() { $('#companionMode').textContent = authSession ? (runtimeConfig.aiMode === 'configured' ? 'Companion · AI terkonfigurasi' : 'Companion · demo backend') : 'Companion · demo offline rule-based'; }
+$('#chatForm').addEventListener('submit', event => { event.preventDefault(); sendCompanion($('#companionInput').value); });
+$$('.quick-prompt').forEach(button => button.addEventListener('click', () => { $('#companionInput').value = button.textContent; sendCompanion(button.textContent); }));
+
+function populateVoiceOptions() {
+  const select = $('#voiceSelect');
+  const speak = $('#speakCompanion');
+  const stop = $('#stopSpeaking');
+  if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+    select.disabled = true; speak.disabled = true; stop.disabled = true;
+    $('#voiceStatus').textContent = 'Web Speech API tidak tersedia di browser ini; jawaban tetap dapat dibaca.';
+    return;
+  }
+  availableVoices = window.speechSynthesis.getVoices();
+  const indonesian = availableVoices.filter(voice => voice.lang.toLowerCase().startsWith('id'));
+  const choices = indonesian.length ? indonesian : availableVoices;
+  select.innerHTML = `<option value="">Suara sistem default${indonesian.length ? '' : ' (tidak ada suara Indonesia terdeteksi)'}</option>` + choices.map((voice, index) => `<option value="${index}">${esc(voice.name)} · ${esc(voice.lang)}</option>`).join('');
+  select.disabled = false; speak.disabled = false; stop.disabled = false;
+  $('#voiceStatus').textContent = indonesian.length ? 'Suara Indonesia tersedia dan diprioritaskan.' : 'Suara Indonesia tidak terdeteksi; gunakan suara sistem atau pilih suara yang tersedia.';
+}
+
+function speakLastReply() {
+  if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') { toast('Suara tidak didukung browser ini.', true); return; }
+  if (!lastBotReply) { toast('Kirim pesan ke SwarA terlebih dahulu.', true); return; }
+  window.speechSynthesis.cancel();
+  const utterance = new window.SpeechSynthesisUtterance(lastBotReply);
+  utterance.lang = 'id-ID'; utterance.rate = 0.92; utterance.pitch = 1;
+  const rawVoiceIndex = $('#voiceSelect').value;
+  const index = rawVoiceIndex === '' ? null : Number(rawVoiceIndex);
+  const indonesian = availableVoices.filter(voice => voice.lang.toLowerCase().startsWith('id'));
+  const choices = indonesian.length ? indonesian : availableVoices;
+  if (index !== null && Number.isInteger(index) && choices[index]) utterance.voice = choices[index];
+  utterance.onstart = () => { $('#voiceStatus').textContent = 'SwarA sedang berbicara…'; };
+  utterance.onend = () => { $('#voiceStatus').textContent = 'Pembacaan selesai.'; };
+  utterance.onerror = () => { $('#voiceStatus').textContent = 'Pembacaan tidak dapat dimulai; gunakan teks jawaban.'; };
+  window.speechSynthesis.speak(utterance);
+}
+
+$('#speakCompanion').addEventListener('click', speakLastReply);
+$('#stopSpeaking').addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); $('#voiceStatus').textContent = 'Pembacaan suara dihentikan.'; });
+if ('speechSynthesis' in window) window.speechSynthesis.addEventListener?.('voiceschanged', populateVoiceOptions);
+
+// Supabase Auth REST is used only when the backend publishes its public config.
+// Tokens stay in sessionStorage, never in the persistent local data store.
+async function supabaseAuthRequest(path, body) {
+  if (!runtimeConfig.supabaseUrl || !runtimeConfig.supabasePublishableKey) throw new Error('Backend Supabase belum dikonfigurasi.');
+  const result = await fetch(`${runtimeConfig.supabaseUrl}/auth/v1/${path}`, { method: 'POST', headers: { apikey: runtimeConfig.supabasePublishableKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await result.json().catch(() => ({}));
+  if (!result.ok) throw new Error(data.error_description || data.msg || data.message || 'Autentikasi gagal.');
+  return data;
+}
+
+function sessionFromAuth(data) {
+  if (!data.access_token || !data.user) return null;
+  return { accessToken: data.access_token, refreshToken: data.refresh_token || '', user: data.user, expiresAt: Date.now() + Number(data.expires_in || 3600) * 1000 };
+}
+
+async function validAuthSession() {
+  if (!authSession) return null;
+  if (authSession.expiresAt && authSession.expiresAt - Date.now() < 60_000 && authSession.refreshToken) {
+    const data = await supabaseAuthRequest('token?grant_type=refresh_token', { refresh_token: authSession.refreshToken });
+    const refreshed = sessionFromAuth(data); if (refreshed) saveAuthSession(refreshed); else saveAuthSession(null);
+  }
+  return authSession;
+}
+
+async function apiRequest(path, { method = 'GET', body } = {}, canRefresh = true) {
+  const session = await validAuthSession();
+  if (!session) throw new Error('Silakan masuk terlebih dahulu.');
+  // Accept `/api/me` and `/me` without producing `/api/api/me`.
+  const normalizedPath = path.startsWith('/api/') ? path : `/api${path.startsWith('/') ? path : `/${path}`}`;
+  const result = await fetch(`${API_BASE}${normalizedPath}`, { method, credentials: 'same-origin', headers: { Accept: 'application/json', Authorization: `Bearer ${session.accessToken}`, ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) }, body: body !== undefined ? JSON.stringify(body) : undefined });
+  if (result.status === 401 && canRefresh && session.refreshToken) {
+    try {
+      const refreshedData = await supabaseAuthRequest('token?grant_type=refresh_token', { refresh_token: session.refreshToken });
+      const refreshed = sessionFromAuth(refreshedData);
+      if (refreshed) {
+        saveAuthSession(refreshed);
+        return apiRequest(path, { method, body }, false);
+      }
+    } catch (error) {
+      saveAuthSession(null);
+    }
+  }
+  if (result.status === 204) return null;
+  const data = await result.json().catch(() => null);
+  if (!result.ok) { const error = new Error(data?.error || `Permintaan gagal (${result.status})`); error.status = result.status; throw error; }
+  return data;
+}
+
+async function loadRuntimeConfig() {
+  try {
+    const result = await fetch(`${API_BASE}/api/config`, { credentials: 'same-origin' });
+    if (!result.ok) throw new Error('Config unavailable');
+    const data = await result.json();
+    runtimeConfig = { mode: data.mode === 'supabase' ? 'supabase' : 'local', supabaseUrl: data.supabaseUrl || null, supabasePublishableKey: data.supabasePublishableKey || null, aiMode: data.aiMode || 'demo' };
+  } catch (error) { runtimeConfig = { mode: 'local', supabaseUrl: null, supabasePublishableKey: null, aiMode: 'demo' }; }
+}
+
+function mergeRemoteData(remote) {
+  if (remote.profile) state.memoryEnabled = remote.profile.ai_memory_consent === true;
+  if (Array.isArray(remote.goals) && remote.goals.length) { const goal = remote.goals.find(item => item.active) || remote.goals[0]; state.goal = goal.title; state.goalId = goal.id; }
+  const journalMap = new Map();
+  state.journal.forEach(entry => journalMap.set(entry.remoteId || entry.id, entry));
+  (remote.entries || []).forEach(entry => journalMap.set(entry.id, { id: entry.id, remoteId: entry.id, date: new Date(entry.reflected_at).toLocaleString('id-ID'), mood: entry.mood || 'Biasa saja', sleep: entry.sleep_hours ?? '', note: entry.note || '' }));
+  state.journal = [...journalMap.values()].slice(-100);
+  state.sessionRecords = [...state.sessionRecords, ...(remote.sessions || [])].slice(-100);
+  state.sessions = Math.max(state.sessions, (remote.sessions || []).length);
+  state.affirmations = [...new Set([...state.affirmations, ...(remote.completions || []).map(item => item.affirmation_key)])];
+  save();
+}
+
+async function loadRemoteData() {
+  if (!authSession) return;
+  try {
+    const [profile, goals, journal, sessions, affirmationsRemote] = await Promise.all([apiRequest('/api/me'), apiRequest('/api/goals'), apiRequest('/api/journal'), apiRequest('/api/sessions'), apiRequest('/api/affirmations')]);
+    mergeRemoteData({ profile: profile.profile, goals: goals.goals, entries: journal.entries, sessions: sessions.sessions, completions: affirmationsRemote.completions });
+    renderStats(); renderJournal(); renderAffirmations();
+  } catch (error) { toast('Data lokal tetap tersedia; sinkronisasi akun gagal.', true); }
+}
+
+function renderAuth() {
+  const status = $('#authStatus');
+  if (authSession) {
+    status.textContent = `Akun terhubung${authSession.user.email ? ` sebagai ${authSession.user.email}` : ''}. Token hanya disimpan untuk tab ini.`;
+    $('#authForm').hidden = true; $('#logoutAuth').hidden = false;
+  } else {
+    status.textContent = runtimeConfig.mode === 'supabase' ? 'Backend Supabase tersedia. Masuk untuk sinkronisasi opsional; mode lokal tetap tersedia.' : 'Backend Supabase belum dikonfigurasi. Semua fitur inti tetap dapat dipakai dalam mode lokal.';
+    $('#authForm').hidden = runtimeConfig.mode !== 'supabase'; $('#logoutAuth').hidden = true;
+  }
+  $('#privacyModeNote').textContent = runtimeConfig.aiMode === 'configured' ? 'Provider AI dikonfigurasi di server; kunci tidak pernah dikirim ke browser.' : 'AI belum dikonfigurasi; companion menggunakan fallback demo.';
+  renderStats(); renderChat();
+}
+
+$('#authForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const email = $('#authEmail').value.trim(); const password = $('#authPassword').value;
+  if (!email || !password) { toast('Isi email dan kata sandi.', true); return; }
+  $('#authSubmit').disabled = true;
+  try {
+    const data = await supabaseAuthRequest('token?grant_type=password', { email, password }); const session = sessionFromAuth(data);
+    if (!session) throw new Error('Sesi tidak diterima.'); saveAuthSession(session); event.target.reset(); await loadRemoteData(); renderAuth(); toast('Akun terhubung. Data lokal tetap tersedia.');
+  } catch (error) { toast(error.message, true); } finally { $('#authSubmit').disabled = false; }
+});
+$('#authSignup').addEventListener('click', async () => {
+  const email = $('#authEmail').value.trim(); const password = $('#authPassword').value;
+  if (!email || password.length < 6) { toast('Gunakan email dan kata sandi minimal 6 karakter.', true); return; }
+  $('#authSignup').disabled = true;
+  try {
+    const data = await supabaseAuthRequest('signup', { email, password }); const session = sessionFromAuth(data);
+    if (session) { saveAuthSession(session); await loadRemoteData(); renderAuth(); toast('Akun dibuat dan terhubung.'); }
+    else toast('Pendaftaran diterima. Periksa email untuk konfirmasi.');
+  } catch (error) { toast(error.message, true); } finally { $('#authSignup').disabled = false; }
+});
+$('#logoutAuth').addEventListener('click', () => { saveAuthSession(null); chatMessages = []; renderAuth(); renderChat(); toast('Sesi dilepas. Data lokal tetap tersimpan di browser.'); });
+
+$('#memoryToggle').addEventListener('change', async event => {
+  const enabled = event.target.checked; const previous = state.memoryEnabled; state.memoryEnabled = enabled; save(); renderStats();
+  if (authSession) {
+    try { await apiRequest('/api/me/consent', { method: 'PATCH', body: { ai_memory_consent: enabled } }); }
+    catch (error) { state.memoryEnabled = previous; event.target.checked = previous; save(); renderStats(); toast('Consent server gagal diperbarui.', true); return; }
+  }
+  if (!enabled) { chatMessages = []; renderChat(); }
+  toast(enabled ? 'SwarA dapat menggunakan ringkasan refleksi dengan izinmu.' : 'Memori SwarA dinonaktifkan.');
+});
+
+function downloadJson(data, filename) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const anchor = document.createElement('a'); anchor.href = url; anchor.download = filename; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('#exportData').addEventListener('click', async () => {
+  try { if (authSession) { const data = await apiRequest('/api/me/export'); downloadJson(data, 'swara-kesadaran-export.json'); } else downloadJson({ exported_at: new Date().toISOString(), data: state }, 'swara-kesadaran-data.json'); toast('Data diekspor.'); }
+  catch (error) { toast('Ekspor server gagal; ekspor data lokal dapat dicoba.', true); }
+});
+$('#deleteData').addEventListener('click', async () => {
+  if (!confirm('Hapus seluruh data Swara Kesadaran dari browser ini? Jika akun terhubung, data server juga akan dihapus.')) return;
+  try { if (authSession) await apiRequest('/api/me/data', { method: 'DELETE' }); }
+  catch (error) { toast('Penghapusan server gagal; data lokal tidak dihapus.', true); return; }
+  localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEGACY_STORAGE_KEY); state = normalizeState({}); chatMessages = []; save(); renderStats(); renderJournal(); renderAffirmations(); renderChat(); renderLiteracy(); stopAudio(); toast('Data telah dihapus.');
+});
+
+async function initialize() {
+  renderFilters(); renderAffirmations(); renderLiteracy(); renderJournal(); renderStats(); renderChat(); renderAuth(); updateVolumeLabel(); updateAudioButtons(); populateVoiceOptions();
+  $('#audioStyle').value = state.audioStyle; $('#musicPreset').value = state.musicPreset; $('#frequencyPreset').value = state.frequencyPreset; $('#audioDuration').value = String(state.audioDuration);
+  await loadRuntimeConfig(); renderAuth();
+  if (authSession) await loadRemoteData();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => { /* Offline prototype still works without SW. */ });
+}
+
+initialize();
+
+</script>
+</body>
+</html>
