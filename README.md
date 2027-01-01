@@ -35,7 +35,7 @@ Buka `http://localhost:3000`. Prototipe tidak memerlukan dependensi eksternal.
 
 ## Status pengerjaan
 
-- Prototipe web sudah tersedia dan dapat dicoba secara lokal.
+- Prototipe web sudah tersedia dan dapat dicoba secara lokal, termasuk fitur **Kebun Ingatan** untuk visual progres refleksi.
 - SwarA companion saat ini adalah demo offline rule-based, belum terhubung ke model AI.
 - Audio adalah ambient original melalui Web Audio API, bukan klaim hipnoterapi atau penyembuhan.
 - Data prototipe disimpan di `localStorage` browser.
