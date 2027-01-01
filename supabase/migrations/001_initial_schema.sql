@@ -164,4 +164,8 @@ grant select, insert, update, delete on table public.profiles, public.goals,
   public.journal_entries, public.sessions, public.companion_memory,
   public.affirmation_completions to authenticated;
 
+revoke truncate, references, trigger on table public.profiles, public.goals,
+  public.journal_entries, public.sessions, public.companion_memory,
+  public.affirmation_completions from authenticated;
+
 commit;

@@ -32,7 +32,7 @@ Buka `http://localhost:3000`. Prototipe tidak memerlukan dependensi eksternal.
 - SwarA companion saat ini adalah demo offline rule-based, belum terhubung ke model AI.
 - Audio adalah ambient original melalui Web Audio API, bukan klaim hipnoterapi atau penyembuhan.
 - Data prototipe disimpan di `localStorage` browser.
-- SQL Supabase **belum diterapkan** ke proyek. Tinjau SQL sebelum menjalankannya sebagai migrasi.
+- SQL Supabase sudah dicoba diterapkan. Migration melaporkan error karena trigger sudah ada, tetapi verifikasi menunjukkan tabel, policy, trigger, dan RLS sudah terbuat. Migration history masih kosong; tinjau sebelum menjalankan ulang.
 - Backend produksi dan integrasi model AI belum diimplementasikan.
 
 ## Unggah manual ke GitHub
