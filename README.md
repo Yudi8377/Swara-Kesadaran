@@ -6,6 +6,8 @@ Paket hasil kerja untuk diunggah secara manual ke repository GitHub `Swara-Kesad
 
 ```text
 apps/web/index.html                         # Prototipe web mandiri
+apps/web/api-client.js                      # Referensi API client untuk integrasi masa depan
+apps/web/README.md                          # Panduan prototipe web
 apps/api/server.js                          # Skeleton backend Express + Supabase
 apps/api/package.json                       # Dependensi backend
 apps/api/.env.example                       # Template konfigurasi tanpa kredensial
@@ -17,6 +19,7 @@ docs/architecture.md                       # Rancangan integrasi backend
 docs/privacy.md                            # Kebijakan data dan memori
 docs/safety.md                             # Batas keamanan aplikasi
 docs/content-licensing.md                  # Aturan penggunaan konten eksternal
+docs/runtime-testing.md                    # Status dan panduan uji runtime
 .gitignore
 ```
 
@@ -38,6 +41,7 @@ Buka `http://localhost:3000`. Prototipe tidak memerlukan dependensi eksternal.
 - Data prototipe disimpan di `localStorage` browser.
 - SQL Supabase sudah dicoba diterapkan. Migration melaporkan error karena trigger sudah ada, tetapi verifikasi menunjukkan tabel, policy, trigger, dan RLS sudah terbuat. Migration history masih kosong; tinjau sebelum menjalankan ulang.
 - Skeleton backend Express/Supabase sudah disertakan; integrasi model AI masih belum diimplementasikan.
+- Pemeriksaan sintaks dan ZIP berhasil; uji runtime API masih menunggu dependensi/npm di lingkungan lokal. Lihat `docs/runtime-testing.md`.
 - SQL telah dilengkapi guard untuk trigger dan policy agar lebih aman saat dijalankan ulang; tetap tinjau objek yang sudah ada.
 
 ## Menjalankan skeleton backend
