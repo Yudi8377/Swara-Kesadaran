@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Swara Kesadaran - Literasi Lintas Tradisi",
+  "type": "object",
+  "required": ["id", "tradition", "theme", "contentType", "summary", "affirmation", "reviewStatus"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "tradition": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "reference": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "license": { "type": "string" },
+        "permission": { "type": "string" }
+      },
+      "required": ["title", "reference"]
+    },
+    "contentType": {
+      "enum": ["paraphrase_with_source", "direct_quote_with_permission", "universal_original_reflection"]
+    },
+    "theme": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "affirmation": { "type": "string", "minLength": 1 },
+    "attribution": {
+      "type": "object",
+      "properties": {
+        "alwaysShow": { "type": "boolean" },
+        "showInAffirmation": { "type": "boolean" },
+        "showInLiteracy": { "type": "boolean" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "style": { "type": "string" },
+        "originalOrLicense": { "type": "string" },
+        "frequencyPreset": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "reviewStatus": {
+      "enum": ["draft", "needs_source_review", "needs_cultural_review", "approved"]
+    },
+    "notes": { "type": "string" }
+  }
+}
