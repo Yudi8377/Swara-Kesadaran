@@ -46,7 +46,7 @@ Buka `http://localhost:3000`. Prototipe tidak memerlukan dependensi eksternal.
 - Skeleton backend Express/Supabase sudah disertakan; integrasi model AI masih belum diimplementasikan.
 - Pemeriksaan sintaks dan ZIP berhasil; uji runtime API masih menunggu dependensi/npm di lingkungan lokal. Lihat `docs/runtime-testing.md`.
 - SQL telah dilengkapi guard untuk trigger dan policy agar lebih aman saat dijalankan ulang; tetap tinjau objek yang sudah ada.
-- Fondasi **Literasi Lintas Tradisi** sudah disiapkan; konten tradisi spesifik belum diaktifkan sebelum verifikasi sumber, konteks, dan review.
+- Modul **Literasi Lintas Tradisi** sudah tersedia dengan refleksi universal original dan tiga mode tampilan; konten tradisi spesifik belum diaktifkan sebelum verifikasi sumber, konteks, dan review.
 
 ## Menjalankan skeleton backend
 
