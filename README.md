@@ -2,6 +2,8 @@
 
 Paket kerja untuk integrasi manual ke repository GitHub `Swara-Kesadaran`. Nama companion: **SwarA**. Tagline: *Suara, afirmasi, dan refleksi untuk kesadaran harian.*
 
+**Scope fase ini: Web App/PWA.** APK/Android/Play Store ditunda untuk rilis awal dan bukan bagian dari deliverable web saat ini; lihat `docs/release-scope.md`.
+
 ## Isi paket utama
 
 ```text

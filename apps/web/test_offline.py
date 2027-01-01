@@ -17,10 +17,26 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(BASE_URL + "/", wait_until="networkidle")
+    manifest_response = page.request.get(BASE_URL + "/manifest.webmanifest")
+    assert manifest_response.ok
+    manifest = manifest_response.json()
+    assert manifest["name"] == "Swara Kesadaran"
+    assert manifest["display"] == "standalone"
+    assert manifest["start_url"] == "./index.html"
+    assert manifest["lang"] == "id"
+    assert manifest["icons"], manifest
+    icon_response = page.request.get(BASE_URL + "/" + manifest["icons"][0]["src"])
+    assert icon_response.ok
     page.evaluate("navigator.serviceWorker.ready")
     page.wait_for_function("!!navigator.serviceWorker.controller")
     # Let the install cache finish before switching the browser context offline.
     page.wait_for_timeout(750)
+    cached_api = page.evaluate("""async () => {
+      const keys = await caches.keys();
+      const requests = await Promise.all(keys.map(key => caches.open(key).then(cache => cache.keys())));
+      return requests.flat().map(request => request.url).filter(url => new URL(url).pathname.includes('/api/'));
+    }""")
+    assert not cached_api, cached_api
     context.set_offline(True)
     page.reload(wait_until="domcontentloaded")
     assert page.locator("#view-home.active").count() == 1

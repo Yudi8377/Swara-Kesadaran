@@ -91,6 +91,11 @@ with sync_playwright() as playwright:
 
     page.locator('.sidebar [data-view="privacy"]').click()
     assert page.locator("#authForm").is_hidden()
+    terms_response = page.request.get(BASE_URL + "/terms.html")
+    privacy_response = page.request.get(BASE_URL + "/privacy.html")
+    assert terms_response.ok and privacy_response.ok
+    assert "needs_source_review" in terms_response.text()
+    assert "retensi provider" in privacy_response.text()
     assert not errors, errors
     browser.close()
 

@@ -33,3 +33,5 @@ Backend mendukung provider kompatibel Chat Completions melalui environment varia
 ## Deployment
 
 `scripts/build_deploy.py` menghasilkan `deploy/` dengan frontend statis, fungsi catch-all `api/[...path].js`, dependensi root, dan konfigurasi header. Bundle tidak memuat biner, `.env`, atau service-role key. Deployment produksi memerlukan konfigurasi environment di Vercel dan persetujuan rilis.
+
+Fase rilis saat ini adalah Web App/PWA; APK/Android/Play Store ditunda sesuai `docs/release-scope.md` dan tidak menjadi gate untuk bundle web.

@@ -60,7 +60,7 @@ with sync_playwright() as playwright:
     assert page.locator("#ritualModal").is_hidden()
     assert page.evaluate("document.activeElement === document.querySelector('#view-home [data-open-ritual]')"), "focus was not restored"
 
-    # Check the mobile layout and all navigation destinations for horizontal overflow.
+    # Check every mobile destination for labels, navigation state, and overflow.
     page.set_viewport_size({"width": 390, "height": 844})
     for view in ("home", "sessions", "affirmations", "literasi", "journal", "companion", "privacy"):
         page.locator(f'.mobile-nav [data-view="{view}"]').click()
@@ -68,6 +68,14 @@ with sync_playwright() as playwright:
         assert page.locator(f"#view-{view}").is_visible(), view
         widths = page.evaluate("({scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth})")
         assert widths["scroll"] <= widths["client"] + 1, (view, widths)
+        current = page.evaluate("[...document.querySelectorAll('.mobile-nav [aria-current=page]')].map(e => e.dataset.view)")
+        assert current == [view], (view, current)
+        unnamed = page.evaluate("""() => [...document.querySelectorAll('input, select, textarea')].filter(e => {
+          if (!e.getClientRects().length || e.closest('[hidden]')) return false;
+          const labels = [...(e.labels || [])].map(l => l.textContent.trim()).join(' ');
+          return !(labels || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.getAttribute('title'));
+        }).map(e => e.id || e.name || e.type)""")
+        assert not unnamed, (view, unnamed)
 
     assert not errors, errors
     browser.close()

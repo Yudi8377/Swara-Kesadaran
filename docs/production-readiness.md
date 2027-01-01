@@ -4,6 +4,8 @@
 
 Proyek telah memiliki paket terintegrasi dan lulus tes lokal, tetapi **belum layak dinyatakan siap live komersial**. Deployment produksi belum dilakukan. Scope yang dipilih adalah visi penuh dengan target project Vercel baru; konten yang bersifat rahasia tidak boleh dipublikasikan tanpa persetujuan rilis yang eksplisit.
 
+**Scope fase ini adalah Web App/PWA. APK/Android/Play Store ditunda untuk rilis awal** dan bukan gate untuk bundle web saat ini. Detail keputusan tersedia di `docs/release-scope.md`; penundaan native tidak menghapus gate produksi web.
+
 ## Gate teknis
 
 - [x] Instal dependensi npm dan jalankan backend secara lokal.

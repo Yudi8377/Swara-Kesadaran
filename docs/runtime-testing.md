@@ -6,8 +6,8 @@
 - `npm test`: **9/9 tes API lulus** dengan Supabase/AI mock. Tes mencakup health/config, penolakan service-role-looking key, token wajib, fallback demo, consent memori, multi-agent safety→guide, eskalasi krisis lokal pada mode single, validasi JSON, dan larangan mengirim jurnal mentah ke AI.
 - Playwright/Chromium smoke test lulus pada server sumber (port 4000) dan bundle deploy (port 4001), tanpa console/page error. Cakupan: navigasi, modal `hidden`, jurnal, companion, Web Audio, ritual/reset, literasi, dan mode privasi lokal.
 - Integrasi frontend–backend mock lulus untuk Auth REST, consent, chat multi-agent, jurnal, tujuan, afirmasi, audio, dan penghapusan data. Tes juga menangkap dan mencegah regresi URL `/api/api/...`; token mock hanya ada di `sessionStorage`.
-- Audit aksesibilitas terarah lulus: nama field, landmark, dialog, focus trap, pengembalian fokus, navigasi mobile, dan overflow. Ini bukan sertifikasi WCAG penuh.
-- PWA offline test lulus: shell dapat dimuat saat browser offline, sementara request API tidak dilayani dari cache.
+- Audit aksesibilitas terarah lulus: nama field pada semua view mobile, landmark, dialog, focus trap, pengembalian fokus, state navigasi, dan overflow. Ini bukan sertifikasi WCAG penuh.
+- PWA offline test lulus: manifest/icon valid, shell dapat dimuat saat browser offline, cache tidak berisi request API, dan request API tidak dilayani dari cache.
 - Entry point root ikut diuji dengan server statis sementara: manifest, icon, service worker, privacy, dan terms tersedia; PWA offline root juga lulus.
 - Static checks lulus untuk HTML ID/referensi di root, `apps/web`, dan `deploy`, JavaScript syntax, JSON, SVG, manifest, dan sintaks fungsi Vercel.
 - Supabase diperiksa hanya dengan query read-only: 6 tabel, 24 policies, 3 triggers, RLS aktif. Migration history kosong; tidak ada migration baru yang diterapkan.
