@@ -1,6 +1,6 @@
 # Lisensi dan konten eksternal
 
-Paket ini tidak menyertakan video atau musik YouTube eksternal.
+Paket ini tidak menyertakan video atau musik YouTube eksternal. Musik dan lapisan binaural dalam aplikasi digeneratif original dengan Web Audio; tidak ada rekaman musik pihak ketiga.
 
 Sebelum menambahkan konten pihak ketiga:
 

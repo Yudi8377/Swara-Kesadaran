@@ -1,5 +1,5 @@
 /* Swara Kesadaran offline shell. API responses and user data are never cached. */
-const CACHE_NAME = 'swara-kesadaran-shell-v1';
+const CACHE_NAME = 'swara-kesadaran-shell-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './privacy.html', './terms.html'];
 
 self.addEventListener('install', event => {

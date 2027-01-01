@@ -48,8 +48,34 @@ with sync_playwright() as playwright:
     page.locator("#frequencyPreset").select_option("fokus")
     page.locator("#playAudio").click()
     page.wait_for_function("document.querySelector('#audioStatus').textContent.includes('diputar')")
+    layers = page.evaluate("audioLayers.map(layer => layer.name)")
+    assert "music" in layers and "binaural" in layers, layers
     page.locator("#stopAudio").click()
+    assert page.evaluate("audioLayers.length") == 0
     assert "dihentikan" in page.locator("#audioStatus").inner_text()
+    page.locator("#audioStyle").select_option("ambient")
+    page.locator("#playAudio").click()
+    page.wait_for_function("document.querySelector('#audioStatus').textContent.includes('diputar')")
+    ambient_layers = page.evaluate("audioLayers.map(layer => layer.name)")
+    assert "music" in ambient_layers and "binaural" in ambient_layers, ambient_layers
+    page.locator("#stopAudio").click()
+    page.locator("#audioStyle").select_option("frequency")
+    page.locator("#playAudio").click()
+    page.wait_for_function("document.querySelector('#audioStatus').textContent.includes('diputar')")
+    assert page.evaluate("audioLayers.map(layer => layer.name)") == ["binaural"]
+    page.locator("#stopAudio").click()
+    page.locator("#audioStyle").select_option("both")
+    assert page.locator("#audioLibraryList .audio-preset-card").count() == 12
+    assert page.locator("#musicPreset option").count() == 12
+    for kind in ["relaksasi", "fokus", "istirahat"]:
+        assert page.locator(f'[data-session-select="{kind}"] option').count() == 12
+        assert page.locator(f"[data-session={kind}]").is_visible()
+    page.locator('[data-audio-category="fokus"]').click()
+    assert page.locator("#audioLibraryList .audio-preset-card").count() == 12
+    page.locator("#audioLibraryList [data-audio-preset]").first.click()
+    page.wait_for_function("document.querySelector('#audioStatus').textContent.includes('diputar')")
+    page.locator("#stopAudio").click()
+    page.locator('[data-audio-category="Semua"]').click()
     for _ in range(2):
         page.locator("#playAudio").click()
         page.wait_for_function("document.querySelector('#audioStatus').textContent.includes('diputar')")
@@ -65,9 +91,22 @@ with sync_playwright() as playwright:
     done_button.click()
     assert "Dilakukan" in done_button.inner_text()
     done_button.click()
+    assert page.locator("#affirmationList .affirmation-card").count() == 300
+    assert page.locator("#affirmationList [data-speak-id]").count() == 300
+    for category in ["Kesehatan", "Pemulihan", "Keuangan", "Usaha", "Relasi", "Spiritual", "Rumah", "Pembelajaran", "Keberanian", "Cinta diri", "Digital", "Kontribusi"]:
+        page.locator(f'[data-category="{category}"]').click()
+        assert page.locator("#affirmationList .affirmation-card").count() == 25, category
     page.locator('[data-category="Kesehatan"]').click()
-    assert page.locator("#affirmationList .affirmation-card").count() == 1
+    page.locator('[data-speak-id="health"]').click()
+    page.locator("#stopAffirmationVoice").click()
     page.locator('[data-category="Semua"]').click()
+    assert "25" in page.locator("#affirmationCount").inner_text() or "300" in page.locator("#affirmationCount").inner_text()
+    page.locator('.sidebar [data-view="home"]').click()
+    assert page.locator("#surpriseCard").is_visible()
+    surprise_before = page.locator("#surpriseAffirmation").inner_text()
+    page.locator("#surpriseNext").click()
+    assert page.locator("#surpriseAffirmation").inner_text() != surprise_before
+    page.locator('.sidebar [data-view="affirmations"]').click()
     page.locator("#openReset").click()
     assert page.locator("#resetModal").is_visible()
     page.locator("#finishReset").click()

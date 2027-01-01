@@ -333,7 +333,7 @@ export function createApp(options = {}) {
   }));
 
   app.post('/api/sessions', asyncRoute(async (req, res) => {
-    const allowedKinds = new Set(['relaksasi', 'fokus', 'istirahat']);
+    const allowedKinds = new Set(['relaksasi', 'fokus', 'istirahat', 'netral']);
     const kind = req.body.kind;
     const durationSeconds = optionalNumber(req.body.duration_seconds, { integer: true, max: 86400 });
     if (!allowedKinds.has(kind)) return res.status(400).json({ error: 'Invalid session kind' });
@@ -369,7 +369,7 @@ export function createApp(options = {}) {
   }));
 
   app.get('/api/affirmations', asyncRoute(async (req, res) => {
-    const { data, error } = await req.supabase.from('affirmation_completions').select('*').eq('user_id', req.user.id).order('completed_on', { ascending: false }).limit(100);
+    const { data, error } = await req.supabase.from('affirmation_completions').select('*').eq('user_id', req.user.id).order('completed_on', { ascending: false }).limit(500);
     if (error) return dbError(res, error);
     res.json({ completions: data });
   }));

@@ -4,7 +4,7 @@
 
 Proyek telah memiliki paket terintegrasi dan lulus tes lokal, tetapi **belum layak dinyatakan siap live komersial**. Deployment produksi belum dilakukan. Scope yang dipilih adalah visi penuh dengan target project Vercel baru; konten yang bersifat rahasia tidak boleh dipublikasikan tanpa persetujuan rilis yang eksplisit.
 
-**Scope fase ini adalah Web App/PWA. APK/Android/Play Store ditunda untuk rilis awal** dan bukan gate untuk bundle web saat ini. Detail keputusan tersedia di `docs/release-scope.md`; penundaan native tidak menghapus gate produksi web.
+**Scope fase web adalah Web App/PWA. Play Store ditunda untuk rilis awal.** Wrapper WebView Android untuk GitHub Releases disiapkan sebagai artefak native terpisah setelah keputusan pengguna; build/upload-nya tidak otomatis menyetujui publikasi. Detail keputusan tersedia di `docs/release-scope.md`; penundaan Play Store tidak menghapus gate produksi web.
 
 ## Gate teknis
 

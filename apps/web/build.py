@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the self-contained web preview from maintainable source files."""
 from pathlib import Path
+from collections import Counter
 import json
 
 WEB = Path(__file__).resolve().parent
@@ -12,6 +13,29 @@ content = WEB.parent.parent / "content"
 universal = json.loads((content / "universal.json").read_text(encoding="utf-8"))
 drafts = json.loads((content / "drafts.json").read_text(encoding="utf-8"))
 entries = universal + drafts
+audio_catalog = json.loads((content / "audio_catalog.json").read_text(encoding="utf-8"))
+affirmation_seed = json.loads((content / "affirmations.json").read_text(encoding="utf-8"))
+assert len(audio_catalog) >= 10
+assert len({item["id"] for item in audio_catalog}) == len(audio_catalog)
+for category in ("relaksasi", "fokus", "istirahat"):
+    assert sum(category in item.get("categories", []) for item in audio_catalog) >= 10, category
+assert len(affirmation_seed) >= 300
+assert len({item["id"] for item in affirmation_seed}) == len(affirmation_seed)
+assert len({item["text"] for item in affirmation_seed}) == len(affirmation_seed)
+category_counts = Counter(item["category"] for item in affirmation_seed)
+required_categories = {
+    "Kesehatan", "Pemulihan", "Keuangan", "Usaha", "Relasi", "Spiritual",
+    "Rumah", "Pembelajaran", "Keberanian", "Cinta diri", "Digital", "Kontribusi",
+}
+assert required_categories <= set(category_counts)
+assert all(category_counts[category] >= 25 for category in required_categories), category_counts
+original_ids = {"health", "recovery", "finance", "business", "relations", "spiritual", "home", "growth", "courage", "self", "digital", "contribution"}
+assert original_ids <= {item["id"] for item in affirmation_seed}
+assert len(audio_catalog) >= 10
+assert all(item.get("contentType") == "original_synthesized_ambient" for item in audio_catalog)
+script = script.replace("/* AUDIO_CATALOG */ []", json.dumps(audio_catalog, ensure_ascii=False, separators=(",", ":")))
+script = script.replace("/* AFFIRMATION_SEED */ []", json.dumps(affirmation_seed, ensure_ascii=False, separators=(",", ":")))
+assert "/* AUDIO_CATALOG */" not in script and "/* AFFIRMATION_SEED */" not in script
 script = script.replace("/* LITERACY_ENTRIES */ []", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
 assert "/* LITERACY_ENTRIES */" not in script
 vault_path = content / "license_vault.json"

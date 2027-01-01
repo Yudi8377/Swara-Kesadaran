@@ -36,3 +36,18 @@
     .modal-backdrop[hidden]{display:none!important}
     @media(max-width:720px){.app-footer{display:grid}.curation-queue>summary{display:block}.curation-queue>summary span{display:block;margin-top:5px}.mobile-nav .nav-btn{min-width:54px}.voice-controls{grid-template-columns:1fr}.voice-controls .button-row{justify-content:flex-start}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .surprise-card{background:linear-gradient(145deg,#fffdf7,#f4f0e5);border-color:#e6d7a7}
+    .surprise-quote{margin:12px 0;color:var(--navy);font-size:18px;line-height:1.5;font-weight:700}
+    .audio-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .audio-preset-card{display:flex;flex-direction:column;gap:9px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fdfcf9}
+    .audio-preset-card h4{margin:0;color:var(--navy);font-size:14px}
+    .audio-preset-card p{flex:1;margin:0;font-size:12px}
+    .audio-preset-card .btn{align-self:flex-start}
+    .guidance-details{margin-top:10px;color:var(--muted);font-size:12px}
+    .guidance-details summary{cursor:pointer;color:var(--navy);font-weight:700}
+    .guidance-details ol{display:grid;gap:6px;margin:8px 0 0;padding-left:20px}
+    .affirmation-footer{flex-wrap:wrap;align-items:flex-start}
+    .affirmation-footer .btn{white-space:normal}
+    .affirmation-voice-controls{margin:0 0 12px}
+    @media(max-width:1000px){.audio-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:720px){.audio-library-grid{grid-template-columns:1fr}.affirmation-footer .btn{flex:1 1 140px}.surprise-quote{font-size:16px}}

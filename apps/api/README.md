@@ -32,8 +32,8 @@ Frontend opsional menggunakan Supabase Auth REST dan menyimpan sesi hanya di `se
 - `PATCH /api/me/consent` — mengatur `ai_memory_consent`.
 - `GET|POST /api/goals`; `PATCH|DELETE /api/goals/:id`.
 - `GET|POST /api/journal`; `PATCH|DELETE /api/journal/:id`.
-- `GET|POST /api/sessions`; `PATCH|DELETE /api/sessions/:id`.
-- `GET|POST /api/affirmations`; `DELETE /api/affirmations/:key`.
+- `GET|POST /api/sessions`; `PATCH|DELETE /api/sessions/:id`. Kind yang kompatibel: `relaksasi`, `fokus`, `istirahat`, dan `netral`.
+- `GET|POST /api/affirmations`; `DELETE /api/affirmations/:key`. Riwayat completion diambil dengan limit 500 agar lebih dari 200 item tetap tersedia.
 - `GET|POST /api/companion/memory`; `DELETE /api/companion/memory/:id` — wajib `ai_memory_consent = true`.
 - `POST /api/companion/chat` — companion dengan fallback demo.
 - `GET /api/me/export` — ekspor data pengguna.
@@ -49,7 +49,7 @@ Memori hanya dikirim ketika request memiliki `includeMemory: true` dan pengguna 
 
 - Validasi input, body limit 32 kB, security headers, CORS allowlist opsional, dan rate limit sederhana.
 - Error database/provider tidak mengembalikan detail internal atau kredensial.
-- `npm test` menjalankan **13 tes runtime** dengan Supabase/AI mock, termasuk multi-agent, eskalasi krisis lokal, validasi `sleep_hours`, aktivasi goal, dan penghapusan goal/affirmasi yang ter-scope user; tes tidak membuat pengguna, mengubah database, atau memanggil provider sungguhan.
+- `npm test` menjalankan **14 tes runtime** dengan Supabase/AI mock, termasuk multi-agent, eskalasi krisis lokal, validasi `sleep_hours`, aktivasi goal, dan penghapusan goal/affirmasi yang ter-scope user; tes tidak membuat pengguna, mengubah database, atau memanggil provider sungguhan.
 - Uji browser dapat dijalankan dengan Playwright setelah server lokal berjalan; lihat `docs/runtime-testing.md`.
 
 ## Deployment Vercel

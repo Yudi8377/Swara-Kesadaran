@@ -1,0 +1,232 @@
+[
+  {
+    "id": "original",
+    "name": "Ambient Reflektif",
+    "description": "Paduan sine hangat untuk menemani refleksi ringan.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      174.61,
+      220,
+      261.63
+    ],
+    "wave": "sine",
+    "filter": 1000,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "nusantara",
+    "name": "Pentatonik Nusantara original",
+    "description": "Inspirasi pentatonik original, bukan rekaman atau musik adat.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      220,
+      261.63,
+      293.66,
+      329.63,
+      392
+    ],
+    "wave": "triangle",
+    "filter": 1200,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "hujan-tenang",
+    "name": "Hujan Tenang",
+    "description": "Nada rendah berlapis untuk suasana yang tenang.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      146.83,
+      196,
+      246.94
+    ],
+    "wave": "triangle",
+    "filter": 700,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "angin-lembut",
+    "name": "Angin Lembut",
+    "description": "Lapisan udara sintetis yang pelan dan tidak mengganggu.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      164.81,
+      220,
+      277.18
+    ],
+    "wave": "sine",
+    "filter": 850,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "api-kecil",
+    "name": "Api Kecil",
+    "description": "Hangat rendah untuk menemani momen yang lambat.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      130.81,
+      164.81,
+      196
+    ],
+    "wave": "triangle",
+    "filter": 600,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "fokus-berirama",
+    "name": "Fokus Berirama",
+    "description": "Irama stabil untuk menemani satu tugas pada satu waktu.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      196,
+      246.94,
+      293.66
+    ],
+    "wave": "sine",
+    "filter": 1100,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "kota-tenang",
+    "name": "Kota Tenang",
+    "description": "Latar kota yang dibayangkan dengan sintesis original.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      174.61,
+      233.08,
+      349.23
+    ],
+    "wave": "triangle",
+    "filter": 950,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "hutan-dalam",
+    "name": "Hutan Dalam",
+    "description": "Nada tanah dan kayu yang dibayangkan, bukan rekaman alam.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      146.83,
+      185,
+      220
+    ],
+    "wave": "sine",
+    "filter": 750,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "bintang-malam",
+    "name": "Bintang Malam",
+    "description": "Nada sangat rendah untuk menemani malam yang pelan.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      110,
+      164.81,
+      220
+    ],
+    "wave": "sine",
+    "filter": 550,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "ombak-pelan",
+    "name": "Ombak Pelan",
+    "description": "Gelombang nada yang bergerak lembut tanpa rekaman.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      130.81,
+      196,
+      261.63
+    ],
+    "wave": "triangle",
+    "filter": 800,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "napas-jernih",
+    "name": "Napas Jernih",
+    "description": "Lapisan terang namun tetap rendah untuk fokus ringan.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      196,
+      261.63,
+      329.63
+    ],
+    "wave": "sine",
+    "filter": 1050,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  },
+  {
+    "id": "selimut-malam",
+    "name": "Selimut Malam",
+    "description": "Paduan paling rendah untuk sesi istirahat yang nyaman.",
+    "categories": [
+      "relaksasi",
+      "fokus",
+      "istirahat"
+    ],
+    "frequencies": [
+      98,
+      146.83,
+      196
+    ],
+    "wave": "sine",
+    "filter": 500,
+    "contentType": "original_synthesized_ambient",
+    "source": "Original Web Audio synthesis; no third-party recording"
+  }
+]

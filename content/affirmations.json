@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "health",
+    "category": "Kesehatan",
+    "text": "Saya merawat tubuh saya dengan istirahat, nutrisi, dan perawatan yang tepat.",
+    "action": "Minum air dan beristirahat sejenak.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-02",
+    "category": "Kesehatan",
+    "text": "Saya merawat tubuh saya dengan sabar. Saya melakukannya sedikit demi sedikit.",
+    "action": "Minum air dan beristirahat sejenak.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-03",
+    "category": "Kesehatan",
+    "text": "Saya merawat tubuh saya dengan sabar. Saya memberi ruang untuk pemulihan yang wajar.",
+    "action": "Atur satu jeda singkat untuk tubuh Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-04",
+    "category": "Kesehatan",
+    "text": "Saya merawat tubuh saya dengan sabar. Saya tidak perlu terburu-buru.",
+    "action": "Pilih satu makanan atau minuman yang mendukung tubuh.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-05",
+    "category": "Kesehatan",
+    "text": "Saya merawat tubuh saya dengan sabar. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tuliskan satu sinyal tubuh yang Anda butuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-06",
+    "category": "Kesehatan",
+    "text": "Saya merawat tubuh saya dengan sabar. Saya merayakan satu langkah kecil.",
+    "action": "Lakukan satu peregangan ringan jika nyaman.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-07",
+    "category": "Kesehatan",
+    "text": "Saya memberi tubuh saya waktu untuk beristirahat. Saya melakukannya sedikit demi sedikit.",
+    "action": "Minum air dan beristirahat sejenak.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-08",
+    "category": "Kesehatan",
+    "text": "Saya memberi tubuh saya waktu untuk beristirahat. Saya memberi ruang untuk pemulihan yang wajar.",
+    "action": "Atur satu jeda singkat untuk tubuh Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-09",
+    "category": "Kesehatan",
+    "text": "Saya memberi tubuh saya waktu untuk beristirahat. Saya tidak perlu terburu-buru.",
+    "action": "Pilih satu makanan atau minuman yang mendukung tubuh.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-10",
+    "category": "Kesehatan",
+    "text": "Saya memberi tubuh saya waktu untuk beristirahat. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tuliskan satu sinyal tubuh yang Anda butuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-11",
+    "category": "Kesehatan",
+    "text": "Saya memberi tubuh saya waktu untuk beristirahat. Saya merayakan satu langkah kecil.",
+    "action": "Lakukan satu peregangan ringan jika nyaman.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-12",
+    "category": "Kesehatan",
+    "text": "Saya mendengarkan sinyal tubuh tanpa menghakimi. Saya melakukannya sedikit demi sedikit.",
+    "action": "Minum air dan beristirahat sejenak.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-13",
+    "category": "Kesehatan",
+    "text": "Saya mendengarkan sinyal tubuh tanpa menghakimi. Saya memberi ruang untuk pemulihan yang wajar.",
+    "action": "Atur satu jeda singkat untuk tubuh Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-14",
+    "category": "Kesehatan",
+    "text": "Saya mendengarkan sinyal tubuh tanpa menghakimi. Saya tidak perlu terburu-buru.",
+    "action": "Pilih satu makanan atau minuman yang mendukung tubuh.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-15",
+    "category": "Kesehatan",
+    "text": "Saya mendengarkan sinyal tubuh tanpa menghakimi. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tuliskan satu sinyal tubuh yang Anda butuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-16",
+    "category": "Kesehatan",
+    "text": "Saya mendengarkan sinyal tubuh tanpa menghakimi. Saya merayakan satu langkah kecil.",
+    "action": "Lakukan satu peregangan ringan jika nyaman.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-17",
+    "category": "Kesehatan",
+    "text": "Saya memilih perawatan diri yang sederhana dan aman. Saya melakukannya sedikit demi sedikit.",
+    "action": "Minum air dan beristirahat sejenak.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-18",
+    "category": "Kesehatan",
+    "text": "Saya memilih perawatan diri yang sederhana dan aman. Saya memberi ruang untuk pemulihan yang wajar.",
+    "action": "Atur satu jeda singkat untuk tubuh Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-19",
+    "category": "Kesehatan",
+    "text": "Saya memilih perawatan diri yang sederhana dan aman. Saya tidak perlu terburu-buru.",
+    "action": "Pilih satu makanan atau minuman yang mendukung tubuh.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-20",
+    "category": "Kesehatan",
+    "text": "Saya memilih perawatan diri yang sederhana dan aman. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tuliskan satu sinyal tubuh yang Anda butuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-21",
+    "category": "Kesehatan",
+    "text": "Saya memilih perawatan diri yang sederhana dan aman. Saya merayakan satu langkah kecil.",
+    "action": "Lakukan satu peregangan ringan jika nyaman.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-22",
+    "category": "Kesehatan",
+    "text": "Saya menghargai batas energi saya hari ini. Saya melakukannya sedikit demi sedikit.",
+    "action": "Minum air dan beristirahat sejenak.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-23",
+    "category": "Kesehatan",
+    "text": "Saya menghargai batas energi saya hari ini. Saya memberi ruang untuk pemulihan yang wajar.",
+    "action": "Atur satu jeda singkat untuk tubuh Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-24",
+    "category": "Kesehatan",
+    "text": "Saya menghargai batas energi saya hari ini. Saya tidak perlu terburu-buru.",
+    "action": "Pilih satu makanan atau minuman yang mendukung tubuh.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "health-25",
+    "category": "Kesehatan",
+    "text": "Saya menghargai batas energi saya hari ini. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tuliskan satu sinyal tubuh yang Anda butuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery",
+    "category": "Pemulihan",
+    "text": "Saya memberi ruang bagi proses pemulihan saya dan meminta bantuan ketika diperlukan.",
+    "action": "Hubungi tenaga profesional jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-02",
+    "category": "Pemulihan",
+    "text": "Saya memberi ruang bagi proses pemulihan saya. Saya tidak membandingkan perjalanan saya dengan orang lain.",
+    "action": "Hubungi tenaga profesional jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-03",
+    "category": "Pemulihan",
+    "text": "Saya memberi ruang bagi proses pemulihan saya. Saya melangkah sesuai kemampuan hari ini.",
+    "action": "Tuliskan satu hal yang membantu pemulihan Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-04",
+    "category": "Pemulihan",
+    "text": "Saya memberi ruang bagi proses pemulihan saya. Saya tetap sabar terhadap diri sendiri.",
+    "action": "Atur satu waktu untuk beristirahat tanpa rasa bersalah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-05",
+    "category": "Pemulihan",
+    "text": "Saya memberi ruang bagi proses pemulihan saya. Saya terbuka untuk belajar dari pengalaman.",
+    "action": "Minta dukungan dari orang yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-06",
+    "category": "Pemulihan",
+    "text": "Saya memberi ruang bagi proses pemulihan saya. Saya merayakan keberanian untuk memulai.",
+    "action": "Catat satu kemajuan kecil hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-07",
+    "category": "Pemulihan",
+    "text": "Saya menerima bahwa pemulihan memiliki ritmenya sendiri. Saya tidak membandingkan perjalanan saya dengan orang lain.",
+    "action": "Hubungi tenaga profesional jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-08",
+    "category": "Pemulihan",
+    "text": "Saya menerima bahwa pemulihan memiliki ritmenya sendiri. Saya melangkah sesuai kemampuan hari ini.",
+    "action": "Tuliskan satu hal yang membantu pemulihan Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-09",
+    "category": "Pemulihan",
+    "text": "Saya menerima bahwa pemulihan memiliki ritmenya sendiri. Saya tetap sabar terhadap diri sendiri.",
+    "action": "Atur satu waktu untuk beristirahat tanpa rasa bersalah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-10",
+    "category": "Pemulihan",
+    "text": "Saya menerima bahwa pemulihan memiliki ritmenya sendiri. Saya terbuka untuk belajar dari pengalaman.",
+    "action": "Minta dukungan dari orang yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-11",
+    "category": "Pemulihan",
+    "text": "Saya menerima bahwa pemulihan memiliki ritmenya sendiri. Saya merayakan keberanian untuk memulai.",
+    "action": "Catat satu kemajuan kecil hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-12",
+    "category": "Pemulihan",
+    "text": "Saya berani meminta bantuan ketika diperlukan. Saya tidak membandingkan perjalanan saya dengan orang lain.",
+    "action": "Hubungi tenaga profesional jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-13",
+    "category": "Pemulihan",
+    "text": "Saya berani meminta bantuan ketika diperlukan. Saya melangkah sesuai kemampuan hari ini.",
+    "action": "Tuliskan satu hal yang membantu pemulihan Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-14",
+    "category": "Pemulihan",
+    "text": "Saya berani meminta bantuan ketika diperlukan. Saya tetap sabar terhadap diri sendiri.",
+    "action": "Atur satu waktu untuk beristirahat tanpa rasa bersalah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-15",
+    "category": "Pemulihan",
+    "text": "Saya berani meminta bantuan ketika diperlukan. Saya terbuka untuk belajar dari pengalaman.",
+    "action": "Minta dukungan dari orang yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-16",
+    "category": "Pemulihan",
+    "text": "Saya berani meminta bantuan ketika diperlukan. Saya merayakan keberanian untuk memulai.",
+    "action": "Catat satu kemajuan kecil hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-17",
+    "category": "Pemulihan",
+    "text": "Saya menghargai kemajuan kecil yang saya buat. Saya tidak membandingkan perjalanan saya dengan orang lain.",
+    "action": "Hubungi tenaga profesional jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-18",
+    "category": "Pemulihan",
+    "text": "Saya menghargai kemajuan kecil yang saya buat. Saya melangkah sesuai kemampuan hari ini.",
+    "action": "Tuliskan satu hal yang membantu pemulihan Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-19",
+    "category": "Pemulihan",
+    "text": "Saya menghargai kemajuan kecil yang saya buat. Saya tetap sabar terhadap diri sendiri.",
+    "action": "Atur satu waktu untuk beristirahat tanpa rasa bersalah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-20",
+    "category": "Pemulihan",
+    "text": "Saya menghargai kemajuan kecil yang saya buat. Saya terbuka untuk belajar dari pengalaman.",
+    "action": "Minta dukungan dari orang yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-21",
+    "category": "Pemulihan",
+    "text": "Saya menghargai kemajuan kecil yang saya buat. Saya merayakan keberanian untuk memulai.",
+    "action": "Catat satu kemajuan kecil hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-22",
+    "category": "Pemulihan",
+    "text": "Saya memilih dukungan yang aman dan tepat. Saya tidak membandingkan perjalanan saya dengan orang lain.",
+    "action": "Hubungi tenaga profesional jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-23",
+    "category": "Pemulihan",
+    "text": "Saya memilih dukungan yang aman dan tepat. Saya melangkah sesuai kemampuan hari ini.",
+    "action": "Tuliskan satu hal yang membantu pemulihan Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-24",
+    "category": "Pemulihan",
+    "text": "Saya memilih dukungan yang aman dan tepat. Saya tetap sabar terhadap diri sendiri.",
+    "action": "Atur satu waktu untuk beristirahat tanpa rasa bersalah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "recovery-25",
+    "category": "Pemulihan",
+    "text": "Saya memilih dukungan yang aman dan tepat. Saya terbuka untuk belajar dari pengalaman.",
+    "action": "Minta dukungan dari orang yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance",
+    "category": "Keuangan",
+    "text": "Saya mengelola keuangan dengan bijak dan jujur, satu keputusan pada satu waktu.",
+    "action": "Tinjau satu pengeluaran hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-02",
+    "category": "Keuangan",
+    "text": "Saya mengelola keuangan dengan jujur dan bijak. Saya tidak terburu-buru membuat keputusan.",
+    "action": "Tinjau satu pengeluaran hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-03",
+    "category": "Keuangan",
+    "text": "Saya mengelola keuangan dengan jujur dan bijak. Saya belajar dari setiap pilihan kecil.",
+    "action": "Catat satu pemasukan atau pengeluaran yang perlu dicatat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-04",
+    "category": "Keuangan",
+    "text": "Saya mengelola keuangan dengan jujur dan bijak. Saya memberi ruang untuk rencana yang realistis.",
+    "action": "Buat satu batas pengeluaran yang realistis.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-05",
+    "category": "Keuangan",
+    "text": "Saya mengelola keuangan dengan jujur dan bijak. Saya menghargai usaha saya dalam mengelola uang.",
+    "action": "Tinjau satu tagihan yang akan jatuh tempo.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-06",
+    "category": "Keuangan",
+    "text": "Saya mengelola keuangan dengan jujur dan bijak. Saya melangkah dengan kesadaran dan tanggung jawab.",
+    "action": "Tuliskan satu tujuan keuangan kecil untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-07",
+    "category": "Keuangan",
+    "text": "Saya memberi perhatian pada satu keputusan keuangan pada satu waktu. Saya tidak terburu-buru membuat keputusan.",
+    "action": "Tinjau satu pengeluaran hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-08",
+    "category": "Keuangan",
+    "text": "Saya memberi perhatian pada satu keputusan keuangan pada satu waktu. Saya belajar dari setiap pilihan kecil.",
+    "action": "Catat satu pemasukan atau pengeluaran yang perlu dicatat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-09",
+    "category": "Keuangan",
+    "text": "Saya memberi perhatian pada satu keputusan keuangan pada satu waktu. Saya memberi ruang untuk rencana yang realistis.",
+    "action": "Buat satu batas pengeluaran yang realistis.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-10",
+    "category": "Keuangan",
+    "text": "Saya memberi perhatian pada satu keputusan keuangan pada satu waktu. Saya menghargai usaha saya dalam mengelola uang.",
+    "action": "Tinjau satu tagihan yang akan jatuh tempo.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-11",
+    "category": "Keuangan",
+    "text": "Saya memberi perhatian pada satu keputusan keuangan pada satu waktu. Saya melangkah dengan kesadaran dan tanggung jawab.",
+    "action": "Tuliskan satu tujuan keuangan kecil untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-12",
+    "category": "Keuangan",
+    "text": "Saya membangun kebiasaan keuangan yang sehat. Saya tidak terburu-buru membuat keputusan.",
+    "action": "Tinjau satu pengeluaran hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-13",
+    "category": "Keuangan",
+    "text": "Saya membangun kebiasaan keuangan yang sehat. Saya belajar dari setiap pilihan kecil.",
+    "action": "Catat satu pemasukan atau pengeluaran yang perlu dicatat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-14",
+    "category": "Keuangan",
+    "text": "Saya membangun kebiasaan keuangan yang sehat. Saya memberi ruang untuk rencana yang realistis.",
+    "action": "Buat satu batas pengeluaran yang realistis.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-15",
+    "category": "Keuangan",
+    "text": "Saya membangun kebiasaan keuangan yang sehat. Saya menghargai usaha saya dalam mengelola uang.",
+    "action": "Tinjau satu tagihan yang akan jatuh tempo.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-16",
+    "category": "Keuangan",
+    "text": "Saya membangun kebiasaan keuangan yang sehat. Saya melangkah dengan kesadaran dan tanggung jawab.",
+    "action": "Tuliskan satu tujuan keuangan kecil untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-17",
+    "category": "Keuangan",
+    "text": "Saya berani melihat kondisi keuangan saya apa adanya. Saya tidak terburu-buru membuat keputusan.",
+    "action": "Tinjau satu pengeluaran hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-18",
+    "category": "Keuangan",
+    "text": "Saya berani melihat kondisi keuangan saya apa adanya. Saya belajar dari setiap pilihan kecil.",
+    "action": "Catat satu pemasukan atau pengeluaran yang perlu dicatat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-19",
+    "category": "Keuangan",
+    "text": "Saya berani melihat kondisi keuangan saya apa adanya. Saya memberi ruang untuk rencana yang realistis.",
+    "action": "Buat satu batas pengeluaran yang realistis.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-20",
+    "category": "Keuangan",
+    "text": "Saya berani melihat kondisi keuangan saya apa adanya. Saya menghargai usaha saya dalam mengelola uang.",
+    "action": "Tinjau satu tagihan yang akan jatuh tempo.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-21",
+    "category": "Keuangan",
+    "text": "Saya berani melihat kondisi keuangan saya apa adanya. Saya melangkah dengan kesadaran dan tanggung jawab.",
+    "action": "Tuliskan satu tujuan keuangan kecil untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-22",
+    "category": "Keuangan",
+    "text": "Saya memilih pengeluaran yang sesuai dengan kebutuhan. Saya tidak terburu-buru membuat keputusan.",
+    "action": "Tinjau satu pengeluaran hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-23",
+    "category": "Keuangan",
+    "text": "Saya memilih pengeluaran yang sesuai dengan kebutuhan. Saya belajar dari setiap pilihan kecil.",
+    "action": "Catat satu pemasukan atau pengeluaran yang perlu dicatat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-24",
+    "category": "Keuangan",
+    "text": "Saya memilih pengeluaran yang sesuai dengan kebutuhan. Saya memberi ruang untuk rencana yang realistis.",
+    "action": "Buat satu batas pengeluaran yang realistis.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "finance-25",
+    "category": "Keuangan",
+    "text": "Saya memilih pengeluaran yang sesuai dengan kebutuhan. Saya menghargai usaha saya dalam mengelola uang.",
+    "action": "Tinjau satu tagihan yang akan jatuh tempo.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business",
+    "category": "Usaha",
+    "text": "Saya menjalankan usaha dengan tanggung jawab dan manfaat bagi orang lain.",
+    "action": "Perbaiki satu proses kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-02",
+    "category": "Usaha",
+    "text": "Saya menjalankan usaha dengan tanggung jawab. Saya memilih satu perbaikan yang paling berdampak.",
+    "action": "Perbaiki satu proses kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-03",
+    "category": "Usaha",
+    "text": "Saya menjalankan usaha dengan tanggung jawab. Saya belajar dari umpan balik dengan terbuka.",
+    "action": "Pilih satu pelanggan atau mitra untuk didengarkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-04",
+    "category": "Usaha",
+    "text": "Saya menjalankan usaha dengan tanggung jawab. Saya memberi waktu untuk tumbuh secara sehat.",
+    "action": "Tinjau satu biaya yang bisa diefisienkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-05",
+    "category": "Usaha",
+    "text": "Saya menjalankan usaha dengan tanggung jawab. Saya menghargai setiap langkah kecil.",
+    "action": "Tuliskan satu tujuan usaha untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-06",
+    "category": "Usaha",
+    "text": "Saya menjalankan usaha dengan tanggung jawab. Saya menjaga keseimbangan antara usaha dan diri sendiri.",
+    "action": "Minta satu masukan yang membangun.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-07",
+    "category": "Usaha",
+    "text": "Saya memberi nilai yang bermanfaat bagi orang lain. Saya memilih satu perbaikan yang paling berdampak.",
+    "action": "Perbaiki satu proses kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-08",
+    "category": "Usaha",
+    "text": "Saya memberi nilai yang bermanfaat bagi orang lain. Saya belajar dari umpan balik dengan terbuka.",
+    "action": "Pilih satu pelanggan atau mitra untuk didengarkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-09",
+    "category": "Usaha",
+    "text": "Saya memberi nilai yang bermanfaat bagi orang lain. Saya memberi waktu untuk tumbuh secara sehat.",
+    "action": "Tinjau satu biaya yang bisa diefisienkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-10",
+    "category": "Usaha",
+    "text": "Saya memberi nilai yang bermanfaat bagi orang lain. Saya menghargai setiap langkah kecil.",
+    "action": "Tuliskan satu tujuan usaha untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-11",
+    "category": "Usaha",
+    "text": "Saya memberi nilai yang bermanfaat bagi orang lain. Saya menjaga keseimbangan antara usaha dan diri sendiri.",
+    "action": "Minta satu masukan yang membangun.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-12",
+    "category": "Usaha",
+    "text": "Saya membangun usaha secara bertahap dan konsisten. Saya memilih satu perbaikan yang paling berdampak.",
+    "action": "Perbaiki satu proses kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-13",
+    "category": "Usaha",
+    "text": "Saya membangun usaha secara bertahap dan konsisten. Saya belajar dari umpan balik dengan terbuka.",
+    "action": "Pilih satu pelanggan atau mitra untuk didengarkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-14",
+    "category": "Usaha",
+    "text": "Saya membangun usaha secara bertahap dan konsisten. Saya memberi waktu untuk tumbuh secara sehat.",
+    "action": "Tinjau satu biaya yang bisa diefisienkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-15",
+    "category": "Usaha",
+    "text": "Saya membangun usaha secara bertahap dan konsisten. Saya menghargai setiap langkah kecil.",
+    "action": "Tuliskan satu tujuan usaha untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-16",
+    "category": "Usaha",
+    "text": "Saya membangun usaha secara bertahap dan konsisten. Saya menjaga keseimbangan antara usaha dan diri sendiri.",
+    "action": "Minta satu masukan yang membangun.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-17",
+    "category": "Usaha",
+    "text": "Saya berani mengevaluasi proses tanpa menyalahkan diri. Saya memilih satu perbaikan yang paling berdampak.",
+    "action": "Perbaiki satu proses kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-18",
+    "category": "Usaha",
+    "text": "Saya berani mengevaluasi proses tanpa menyalahkan diri. Saya belajar dari umpan balik dengan terbuka.",
+    "action": "Pilih satu pelanggan atau mitra untuk didengarkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-19",
+    "category": "Usaha",
+    "text": "Saya berani mengevaluasi proses tanpa menyalahkan diri. Saya memberi waktu untuk tumbuh secara sehat.",
+    "action": "Tinjau satu biaya yang bisa diefisienkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-20",
+    "category": "Usaha",
+    "text": "Saya berani mengevaluasi proses tanpa menyalahkan diri. Saya menghargai setiap langkah kecil.",
+    "action": "Tuliskan satu tujuan usaha untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-21",
+    "category": "Usaha",
+    "text": "Saya berani mengevaluasi proses tanpa menyalahkan diri. Saya menjaga keseimbangan antara usaha dan diri sendiri.",
+    "action": "Minta satu masukan yang membangun.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-22",
+    "category": "Usaha",
+    "text": "Saya menjaga kualitas dan kejujuran dalam usaha saya. Saya memilih satu perbaikan yang paling berdampak.",
+    "action": "Perbaiki satu proses kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-23",
+    "category": "Usaha",
+    "text": "Saya menjaga kualitas dan kejujuran dalam usaha saya. Saya belajar dari umpan balik dengan terbuka.",
+    "action": "Pilih satu pelanggan atau mitra untuk didengarkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-24",
+    "category": "Usaha",
+    "text": "Saya menjaga kualitas dan kejujuran dalam usaha saya. Saya memberi waktu untuk tumbuh secara sehat.",
+    "action": "Tinjau satu biaya yang bisa diefisienkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "business-25",
+    "category": "Usaha",
+    "text": "Saya menjaga kualitas dan kejujuran dalam usaha saya. Saya menghargai setiap langkah kecil.",
+    "action": "Tuliskan satu tujuan usaha untuk minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations",
+    "category": "Relasi",
+    "text": "Saya berkomunikasi dengan jujur, empati, dan batasan yang sehat.",
+    "action": "Dengarkan tanpa menyela.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-02",
+    "category": "Relasi",
+    "text": "Saya berkomunikasi dengan jujur dan empati. Saya tidak perlu selalu benar untuk dipahami.",
+    "action": "Dengarkan tanpa menyela.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-03",
+    "category": "Relasi",
+    "text": "Saya berkomunikasi dengan jujur dan empati. Saya memberi ruang bagi perbedaan pendapat.",
+    "action": "Tanyakan satu hal yang ingin dipahami dari lawan bicara.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-04",
+    "category": "Relasi",
+    "text": "Saya berkomunikasi dengan jujur dan empati. Saya menjaga kata-kata yang membangun.",
+    "action": "Sampaikan satu perasaan dengan kalimat yang tenang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-05",
+    "category": "Relasi",
+    "text": "Saya berkomunikasi dengan jujur dan empati. Saya menghargai waktu untuk saling memahami.",
+    "action": "Atur satu batasan yang sehat jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-06",
+    "category": "Relasi",
+    "text": "Saya berkomunikasi dengan jujur dan empati. Saya memilih kedamaian tanpa mengorbankan kejujuran.",
+    "action": "Luangkan waktu untuk mendengarkan orang terdekat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-07",
+    "category": "Relasi",
+    "text": "Saya menghormati batas diri sendiri dan orang lain. Saya tidak perlu selalu benar untuk dipahami.",
+    "action": "Dengarkan tanpa menyela.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-08",
+    "category": "Relasi",
+    "text": "Saya menghormati batas diri sendiri dan orang lain. Saya memberi ruang bagi perbedaan pendapat.",
+    "action": "Tanyakan satu hal yang ingin dipahami dari lawan bicara.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-09",
+    "category": "Relasi",
+    "text": "Saya menghormati batas diri sendiri dan orang lain. Saya menjaga kata-kata yang membangun.",
+    "action": "Sampaikan satu perasaan dengan kalimat yang tenang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-10",
+    "category": "Relasi",
+    "text": "Saya menghormati batas diri sendiri dan orang lain. Saya menghargai waktu untuk saling memahami.",
+    "action": "Atur satu batasan yang sehat jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-11",
+    "category": "Relasi",
+    "text": "Saya menghormati batas diri sendiri dan orang lain. Saya memilih kedamaian tanpa mengorbankan kejujuran.",
+    "action": "Luangkan waktu untuk mendengarkan orang terdekat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-12",
+    "category": "Relasi",
+    "text": "Saya mendengarkan sebelum merespons. Saya tidak perlu selalu benar untuk dipahami.",
+    "action": "Dengarkan tanpa menyela.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-13",
+    "category": "Relasi",
+    "text": "Saya mendengarkan sebelum merespons. Saya memberi ruang bagi perbedaan pendapat.",
+    "action": "Tanyakan satu hal yang ingin dipahami dari lawan bicara.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-14",
+    "category": "Relasi",
+    "text": "Saya mendengarkan sebelum merespons. Saya menjaga kata-kata yang membangun.",
+    "action": "Sampaikan satu perasaan dengan kalimat yang tenang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-15",
+    "category": "Relasi",
+    "text": "Saya mendengarkan sebelum merespons. Saya menghargai waktu untuk saling memahami.",
+    "action": "Atur satu batasan yang sehat jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-16",
+    "category": "Relasi",
+    "text": "Saya mendengarkan sebelum merespons. Saya memilih kedamaian tanpa mengorbankan kejujuran.",
+    "action": "Luangkan waktu untuk mendengarkan orang terdekat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-17",
+    "category": "Relasi",
+    "text": "Saya membangun relasi yang saling menghargai. Saya tidak perlu selalu benar untuk dipahami.",
+    "action": "Dengarkan tanpa menyela.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-18",
+    "category": "Relasi",
+    "text": "Saya membangun relasi yang saling menghargai. Saya memberi ruang bagi perbedaan pendapat.",
+    "action": "Tanyakan satu hal yang ingin dipahami dari lawan bicara.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-19",
+    "category": "Relasi",
+    "text": "Saya membangun relasi yang saling menghargai. Saya menjaga kata-kata yang membangun.",
+    "action": "Sampaikan satu perasaan dengan kalimat yang tenang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-20",
+    "category": "Relasi",
+    "text": "Saya membangun relasi yang saling menghargai. Saya menghargai waktu untuk saling memahami.",
+    "action": "Atur satu batasan yang sehat jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-21",
+    "category": "Relasi",
+    "text": "Saya membangun relasi yang saling menghargai. Saya memilih kedamaian tanpa mengorbankan kejujuran.",
+    "action": "Luangkan waktu untuk mendengarkan orang terdekat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-22",
+    "category": "Relasi",
+    "text": "Saya berani menyampaikan perasaan dengan tenang. Saya tidak perlu selalu benar untuk dipahami.",
+    "action": "Dengarkan tanpa menyela.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-23",
+    "category": "Relasi",
+    "text": "Saya berani menyampaikan perasaan dengan tenang. Saya memberi ruang bagi perbedaan pendapat.",
+    "action": "Tanyakan satu hal yang ingin dipahami dari lawan bicara.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-24",
+    "category": "Relasi",
+    "text": "Saya berani menyampaikan perasaan dengan tenang. Saya menjaga kata-kata yang membangun.",
+    "action": "Sampaikan satu perasaan dengan kalimat yang tenang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "relations-25",
+    "category": "Relasi",
+    "text": "Saya berani menyampaikan perasaan dengan tenang. Saya menghargai waktu untuk saling memahami.",
+    "action": "Atur satu batasan yang sehat jika perlu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual",
+    "category": "Spiritual",
+    "text": "Saya membuka ruang untuk doa, syukur, dan keyakinan saya dengan tenang.",
+    "action": "Luangkan waktu untuk doa atau diam.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-02",
+    "category": "Spiritual",
+    "text": "Saya membuka ruang untuk doa dan syukur. Saya tidak memaksakan makna pada setiap keadaan.",
+    "action": "Luangkan waktu untuk doa atau diam.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-03",
+    "category": "Spiritual",
+    "text": "Saya membuka ruang untuk doa dan syukur. Saya menjaga ketenangan dalam keyakinan saya.",
+    "action": "Tuliskan satu hal yang membuat Anda bersyukur.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-04",
+    "category": "Spiritual",
+    "text": "Saya membuka ruang untuk doa dan syukur. Saya menghargai perjalanan batin setiap orang.",
+    "action": "Baca satu kutipan yang menenangkan dari sumber yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-05",
+    "category": "Spiritual",
+    "text": "Saya membuka ruang untuk doa dan syukur. Saya memilih satu tindakan yang bermakna.",
+    "action": "Luangkan satu menit untuk merenung tanpa gawai.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-06",
+    "category": "Spiritual",
+    "text": "Saya membuka ruang untuk doa dan syukur. Saya bersyukur atas ruang untuk bernapas.",
+    "action": "Pilih satu tindakan kebaikan yang sesuai dengan nilai Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-07",
+    "category": "Spiritual",
+    "text": "Saya menghormati keyakinan dan nilai yang saya pilih. Saya tidak memaksakan makna pada setiap keadaan.",
+    "action": "Luangkan waktu untuk doa atau diam.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-08",
+    "category": "Spiritual",
+    "text": "Saya menghormati keyakinan dan nilai yang saya pilih. Saya menjaga ketenangan dalam keyakinan saya.",
+    "action": "Tuliskan satu hal yang membuat Anda bersyukur.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-09",
+    "category": "Spiritual",
+    "text": "Saya menghormati keyakinan dan nilai yang saya pilih. Saya menghargai perjalanan batin setiap orang.",
+    "action": "Baca satu kutipan yang menenangkan dari sumber yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-10",
+    "category": "Spiritual",
+    "text": "Saya menghormati keyakinan dan nilai yang saya pilih. Saya memilih satu tindakan yang bermakna.",
+    "action": "Luangkan satu menit untuk merenung tanpa gawai.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-11",
+    "category": "Spiritual",
+    "text": "Saya menghormati keyakinan dan nilai yang saya pilih. Saya bersyukur atas ruang untuk bernapas.",
+    "action": "Pilih satu tindakan kebaikan yang sesuai dengan nilai Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-12",
+    "category": "Spiritual",
+    "text": "Saya memberi diri waktu untuk diam dan merenung. Saya tidak memaksakan makna pada setiap keadaan.",
+    "action": "Luangkan waktu untuk doa atau diam.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-13",
+    "category": "Spiritual",
+    "text": "Saya memberi diri waktu untuk diam dan merenung. Saya menjaga ketenangan dalam keyakinan saya.",
+    "action": "Tuliskan satu hal yang membuat Anda bersyukur.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-14",
+    "category": "Spiritual",
+    "text": "Saya memberi diri waktu untuk diam dan merenung. Saya menghargai perjalanan batin setiap orang.",
+    "action": "Baca satu kutipan yang menenangkan dari sumber yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-15",
+    "category": "Spiritual",
+    "text": "Saya memberi diri waktu untuk diam dan merenung. Saya memilih satu tindakan yang bermakna.",
+    "action": "Luangkan satu menit untuk merenung tanpa gawai.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-16",
+    "category": "Spiritual",
+    "text": "Saya memberi diri waktu untuk diam dan merenung. Saya bersyukur atas ruang untuk bernapas.",
+    "action": "Pilih satu tindakan kebaikan yang sesuai dengan nilai Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-17",
+    "category": "Spiritual",
+    "text": "Saya menjalani spiritualitas dengan rendah hati. Saya tidak memaksakan makna pada setiap keadaan.",
+    "action": "Luangkan waktu untuk doa atau diam.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-18",
+    "category": "Spiritual",
+    "text": "Saya menjalani spiritualitas dengan rendah hati. Saya menjaga ketenangan dalam keyakinan saya.",
+    "action": "Tuliskan satu hal yang membuat Anda bersyukur.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-19",
+    "category": "Spiritual",
+    "text": "Saya menjalani spiritualitas dengan rendah hati. Saya menghargai perjalanan batin setiap orang.",
+    "action": "Baca satu kutipan yang menenangkan dari sumber yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-20",
+    "category": "Spiritual",
+    "text": "Saya menjalani spiritualitas dengan rendah hati. Saya memilih satu tindakan yang bermakna.",
+    "action": "Luangkan satu menit untuk merenung tanpa gawai.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-21",
+    "category": "Spiritual",
+    "text": "Saya menjalani spiritualitas dengan rendah hati. Saya bersyukur atas ruang untuk bernapas.",
+    "action": "Pilih satu tindakan kebaikan yang sesuai dengan nilai Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-22",
+    "category": "Spiritual",
+    "text": "Saya membuka hati untuk kebaikan dan harapan. Saya tidak memaksakan makna pada setiap keadaan.",
+    "action": "Luangkan waktu untuk doa atau diam.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-23",
+    "category": "Spiritual",
+    "text": "Saya membuka hati untuk kebaikan dan harapan. Saya menjaga ketenangan dalam keyakinan saya.",
+    "action": "Tuliskan satu hal yang membuat Anda bersyukur.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-24",
+    "category": "Spiritual",
+    "text": "Saya membuka hati untuk kebaikan dan harapan. Saya menghargai perjalanan batin setiap orang.",
+    "action": "Baca satu kutipan yang menenangkan dari sumber yang dipercaya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "spiritual-25",
+    "category": "Spiritual",
+    "text": "Saya membuka hati untuk kebaikan dan harapan. Saya memilih satu tindakan yang bermakna.",
+    "action": "Luangkan satu menit untuk merenung tanpa gawai.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home",
+    "category": "Rumah",
+    "text": "Saya menciptakan rumah yang bersih, tertata, dan nyaman untuk ditinggali.",
+    "action": "Rapikan satu sudut.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-02",
+    "category": "Rumah",
+    "text": "Saya menciptakan rumah yang tertata dan nyaman. Saya tidak perlu merapikan semuanya sekaligus.",
+    "action": "Rapikan satu sudut.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-03",
+    "category": "Rumah",
+    "text": "Saya menciptakan rumah yang tertata dan nyaman. Saya memulai dari bagian yang paling mudah.",
+    "action": "Pilih satu sampah atau barang yang bisa disingkirkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-04",
+    "category": "Rumah",
+    "text": "Saya menciptakan rumah yang tertata dan nyaman. Saya memberi ruang untuk istirahat dan kenyamanan.",
+    "action": "Atur satu barang ke tempatnya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-05",
+    "category": "Rumah",
+    "text": "Saya menciptakan rumah yang tertata dan nyaman. Saya merayakan satu sudut yang lebih tertata.",
+    "action": "Bersihkan satu permukaan kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-06",
+    "category": "Rumah",
+    "text": "Saya menciptakan rumah yang tertata dan nyaman. Saya menjaga keseimbangan antara rumah dan diri sendiri.",
+    "action": "Tuliskan satu area yang ingin Anda rawat minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-07",
+    "category": "Rumah",
+    "text": "Saya memberi perhatian pada satu area kecil. Saya tidak perlu merapikan semuanya sekaligus.",
+    "action": "Rapikan satu sudut.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-08",
+    "category": "Rumah",
+    "text": "Saya memberi perhatian pada satu area kecil. Saya memulai dari bagian yang paling mudah.",
+    "action": "Pilih satu sampah atau barang yang bisa disingkirkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-09",
+    "category": "Rumah",
+    "text": "Saya memberi perhatian pada satu area kecil. Saya memberi ruang untuk istirahat dan kenyamanan.",
+    "action": "Atur satu barang ke tempatnya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-10",
+    "category": "Rumah",
+    "text": "Saya memberi perhatian pada satu area kecil. Saya merayakan satu sudut yang lebih tertata.",
+    "action": "Bersihkan satu permukaan kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-11",
+    "category": "Rumah",
+    "text": "Saya memberi perhatian pada satu area kecil. Saya menjaga keseimbangan antara rumah dan diri sendiri.",
+    "action": "Tuliskan satu area yang ingin Anda rawat minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-12",
+    "category": "Rumah",
+    "text": "Saya menjaga rumah sebagai ruang yang mendukung. Saya tidak perlu merapikan semuanya sekaligus.",
+    "action": "Rapikan satu sudut.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-13",
+    "category": "Rumah",
+    "text": "Saya menjaga rumah sebagai ruang yang mendukung. Saya memulai dari bagian yang paling mudah.",
+    "action": "Pilih satu sampah atau barang yang bisa disingkirkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-14",
+    "category": "Rumah",
+    "text": "Saya menjaga rumah sebagai ruang yang mendukung. Saya memberi ruang untuk istirahat dan kenyamanan.",
+    "action": "Atur satu barang ke tempatnya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-15",
+    "category": "Rumah",
+    "text": "Saya menjaga rumah sebagai ruang yang mendukung. Saya merayakan satu sudut yang lebih tertata.",
+    "action": "Bersihkan satu permukaan kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-16",
+    "category": "Rumah",
+    "text": "Saya menjaga rumah sebagai ruang yang mendukung. Saya menjaga keseimbangan antara rumah dan diri sendiri.",
+    "action": "Tuliskan satu area yang ingin Anda rawat minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-17",
+    "category": "Rumah",
+    "text": "Saya memilih kerapian yang realistis untuk diri saya. Saya tidak perlu merapikan semuanya sekaligus.",
+    "action": "Rapikan satu sudut.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-18",
+    "category": "Rumah",
+    "text": "Saya memilih kerapian yang realistis untuk diri saya. Saya memulai dari bagian yang paling mudah.",
+    "action": "Pilih satu sampah atau barang yang bisa disingkirkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-19",
+    "category": "Rumah",
+    "text": "Saya memilih kerapian yang realistis untuk diri saya. Saya memberi ruang untuk istirahat dan kenyamanan.",
+    "action": "Atur satu barang ke tempatnya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-20",
+    "category": "Rumah",
+    "text": "Saya memilih kerapian yang realistis untuk diri saya. Saya merayakan satu sudut yang lebih tertata.",
+    "action": "Bersihkan satu permukaan kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-21",
+    "category": "Rumah",
+    "text": "Saya memilih kerapian yang realistis untuk diri saya. Saya menjaga keseimbangan antara rumah dan diri sendiri.",
+    "action": "Tuliskan satu area yang ingin Anda rawat minggu ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-22",
+    "category": "Rumah",
+    "text": "Saya menghargai setiap ruang yang saya rawat. Saya tidak perlu merapikan semuanya sekaligus.",
+    "action": "Rapikan satu sudut.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-23",
+    "category": "Rumah",
+    "text": "Saya menghargai setiap ruang yang saya rawat. Saya memulai dari bagian yang paling mudah.",
+    "action": "Pilih satu sampah atau barang yang bisa disingkirkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-24",
+    "category": "Rumah",
+    "text": "Saya menghargai setiap ruang yang saya rawat. Saya memberi ruang untuk istirahat dan kenyamanan.",
+    "action": "Atur satu barang ke tempatnya.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "home-25",
+    "category": "Rumah",
+    "text": "Saya menghargai setiap ruang yang saya rawat. Saya merayakan satu sudut yang lebih tertata.",
+    "action": "Bersihkan satu permukaan kecil.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth",
+    "category": "Pembelajaran",
+    "text": "Saya terbuka untuk belajar dan berkembang setiap hari.",
+    "action": "Pelajari satu hal baru.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-02",
+    "category": "Pembelajaran",
+    "text": "Saya terbuka untuk belajar dan berkembang. Saya tidak perlu mengetahui semuanya sekaligus.",
+    "action": "Pelajari satu hal baru.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-03",
+    "category": "Pembelajaran",
+    "text": "Saya terbuka untuk belajar dan berkembang. Saya memberi diri waktu untuk berlatih.",
+    "action": "Baca satu halaman atau tonton satu video singkat yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-04",
+    "category": "Pembelajaran",
+    "text": "Saya terbuka untuk belajar dan berkembang. Saya menerima kesalahan sebagai bagian dari belajar.",
+    "action": "Tuliskan satu pertanyaan yang ingin Anda jawab.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-05",
+    "category": "Pembelajaran",
+    "text": "Saya terbuka untuk belajar dan berkembang. Saya merayakan satu pemahaman baru.",
+    "action": "Latih satu keterampilan selama lima menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-06",
+    "category": "Pembelajaran",
+    "text": "Saya terbuka untuk belajar dan berkembang. Saya melangkah dengan rasa ingin tahu.",
+    "action": "Minta satu masukan untuk membantu belajar.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-07",
+    "category": "Pembelajaran",
+    "text": "Saya melihat setiap hari sebagai kesempatan untuk belajar. Saya tidak perlu mengetahui semuanya sekaligus.",
+    "action": "Pelajari satu hal baru.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-08",
+    "category": "Pembelajaran",
+    "text": "Saya melihat setiap hari sebagai kesempatan untuk belajar. Saya memberi diri waktu untuk berlatih.",
+    "action": "Baca satu halaman atau tonton satu video singkat yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-09",
+    "category": "Pembelajaran",
+    "text": "Saya melihat setiap hari sebagai kesempatan untuk belajar. Saya menerima kesalahan sebagai bagian dari belajar.",
+    "action": "Tuliskan satu pertanyaan yang ingin Anda jawab.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-10",
+    "category": "Pembelajaran",
+    "text": "Saya melihat setiap hari sebagai kesempatan untuk belajar. Saya merayakan satu pemahaman baru.",
+    "action": "Latih satu keterampilan selama lima menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-11",
+    "category": "Pembelajaran",
+    "text": "Saya melihat setiap hari sebagai kesempatan untuk belajar. Saya melangkah dengan rasa ingin tahu.",
+    "action": "Minta satu masukan untuk membantu belajar.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-12",
+    "category": "Pembelajaran",
+    "text": "Saya menghargai proses, bukan hanya hasil. Saya tidak perlu mengetahui semuanya sekaligus.",
+    "action": "Pelajari satu hal baru.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-13",
+    "category": "Pembelajaran",
+    "text": "Saya menghargai proses, bukan hanya hasil. Saya memberi diri waktu untuk berlatih.",
+    "action": "Baca satu halaman atau tonton satu video singkat yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-14",
+    "category": "Pembelajaran",
+    "text": "Saya menghargai proses, bukan hanya hasil. Saya menerima kesalahan sebagai bagian dari belajar.",
+    "action": "Tuliskan satu pertanyaan yang ingin Anda jawab.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-15",
+    "category": "Pembelajaran",
+    "text": "Saya menghargai proses, bukan hanya hasil. Saya merayakan satu pemahaman baru.",
+    "action": "Latih satu keterampilan selama lima menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-16",
+    "category": "Pembelajaran",
+    "text": "Saya menghargai proses, bukan hanya hasil. Saya melangkah dengan rasa ingin tahu.",
+    "action": "Minta satu masukan untuk membantu belajar.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-17",
+    "category": "Pembelajaran",
+    "text": "Saya berani mencoba hal baru dengan aman. Saya tidak perlu mengetahui semuanya sekaligus.",
+    "action": "Pelajari satu hal baru.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-18",
+    "category": "Pembelajaran",
+    "text": "Saya berani mencoba hal baru dengan aman. Saya memberi diri waktu untuk berlatih.",
+    "action": "Baca satu halaman atau tonton satu video singkat yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-19",
+    "category": "Pembelajaran",
+    "text": "Saya berani mencoba hal baru dengan aman. Saya menerima kesalahan sebagai bagian dari belajar.",
+    "action": "Tuliskan satu pertanyaan yang ingin Anda jawab.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-20",
+    "category": "Pembelajaran",
+    "text": "Saya berani mencoba hal baru dengan aman. Saya merayakan satu pemahaman baru.",
+    "action": "Latih satu keterampilan selama lima menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-21",
+    "category": "Pembelajaran",
+    "text": "Saya berani mencoba hal baru dengan aman. Saya melangkah dengan rasa ingin tahu.",
+    "action": "Minta satu masukan untuk membantu belajar.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-22",
+    "category": "Pembelajaran",
+    "text": "Saya membangun kebiasaan yang mendukung pertumbuhan. Saya tidak perlu mengetahui semuanya sekaligus.",
+    "action": "Pelajari satu hal baru.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-23",
+    "category": "Pembelajaran",
+    "text": "Saya membangun kebiasaan yang mendukung pertumbuhan. Saya memberi diri waktu untuk berlatih.",
+    "action": "Baca satu halaman atau tonton satu video singkat yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-24",
+    "category": "Pembelajaran",
+    "text": "Saya membangun kebiasaan yang mendukung pertumbuhan. Saya menerima kesalahan sebagai bagian dari belajar.",
+    "action": "Tuliskan satu pertanyaan yang ingin Anda jawab.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "growth-25",
+    "category": "Pembelajaran",
+    "text": "Saya membangun kebiasaan yang mendukung pertumbuhan. Saya merayakan satu pemahaman baru.",
+    "action": "Latih satu keterampilan selama lima menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage",
+    "category": "Keberanian",
+    "text": "Saya berani mengambil langkah kecil yang benar dan perlu.",
+    "action": "Ambil satu langkah konkret.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-02",
+    "category": "Keberanian",
+    "text": "Saya berani mengambil langkah kecil yang benar. Saya tidak perlu sempurna untuk berani.",
+    "action": "Ambil satu langkah konkret.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-03",
+    "category": "Keberanian",
+    "text": "Saya berani mengambil langkah kecil yang benar. Saya dapat meminta dukungan ketika diperlukan.",
+    "action": "Tuliskan satu hal yang selama ini Anda tunda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-04",
+    "category": "Keberanian",
+    "text": "Saya berani mengambil langkah kecil yang benar. Saya belajar dari setiap langkah.",
+    "action": "Minta satu pendapat atau dukungan yang dibutuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-05",
+    "category": "Keberanian",
+    "text": "Saya berani mengambil langkah kecil yang benar. Saya memilih keselamatan dan kejujuran.",
+    "action": "Pisahkan satu tugas besar menjadi dua langkah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-06",
+    "category": "Keberanian",
+    "text": "Saya berani mengambil langkah kecil yang benar. Saya merayakan satu keberanian kecil.",
+    "action": "Berikan satu jeda sebelum mengambil keputusan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-07",
+    "category": "Keberanian",
+    "text": "Saya mengakui ketakutan tanpa membiarkannya menguasai. Saya tidak perlu sempurna untuk berani.",
+    "action": "Ambil satu langkah konkret.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-08",
+    "category": "Keberanian",
+    "text": "Saya mengakui ketakutan tanpa membiarkannya menguasai. Saya dapat meminta dukungan ketika diperlukan.",
+    "action": "Tuliskan satu hal yang selama ini Anda tunda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-09",
+    "category": "Keberanian",
+    "text": "Saya mengakui ketakutan tanpa membiarkannya menguasai. Saya belajar dari setiap langkah.",
+    "action": "Minta satu pendapat atau dukungan yang dibutuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-10",
+    "category": "Keberanian",
+    "text": "Saya mengakui ketakutan tanpa membiarkannya menguasai. Saya memilih keselamatan dan kejujuran.",
+    "action": "Pisahkan satu tugas besar menjadi dua langkah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-11",
+    "category": "Keberanian",
+    "text": "Saya mengakui ketakutan tanpa membiarkannya menguasai. Saya merayakan satu keberanian kecil.",
+    "action": "Berikan satu jeda sebelum mengambil keputusan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-12",
+    "category": "Keberanian",
+    "text": "Saya memilih tindakan yang selaras dengan nilai saya. Saya tidak perlu sempurna untuk berani.",
+    "action": "Ambil satu langkah konkret.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-13",
+    "category": "Keberanian",
+    "text": "Saya memilih tindakan yang selaras dengan nilai saya. Saya dapat meminta dukungan ketika diperlukan.",
+    "action": "Tuliskan satu hal yang selama ini Anda tunda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-14",
+    "category": "Keberanian",
+    "text": "Saya memilih tindakan yang selaras dengan nilai saya. Saya belajar dari setiap langkah.",
+    "action": "Minta satu pendapat atau dukungan yang dibutuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-15",
+    "category": "Keberanian",
+    "text": "Saya memilih tindakan yang selaras dengan nilai saya. Saya memilih keselamatan dan kejujuran.",
+    "action": "Pisahkan satu tugas besar menjadi dua langkah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-16",
+    "category": "Keberanian",
+    "text": "Saya memilih tindakan yang selaras dengan nilai saya. Saya merayakan satu keberanian kecil.",
+    "action": "Berikan satu jeda sebelum mengambil keputusan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-17",
+    "category": "Keberanian",
+    "text": "Saya memberi diri izin untuk memulai secara perlahan. Saya tidak perlu sempurna untuk berani.",
+    "action": "Ambil satu langkah konkret.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-18",
+    "category": "Keberanian",
+    "text": "Saya memberi diri izin untuk memulai secara perlahan. Saya dapat meminta dukungan ketika diperlukan.",
+    "action": "Tuliskan satu hal yang selama ini Anda tunda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-19",
+    "category": "Keberanian",
+    "text": "Saya memberi diri izin untuk memulai secara perlahan. Saya belajar dari setiap langkah.",
+    "action": "Minta satu pendapat atau dukungan yang dibutuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-20",
+    "category": "Keberanian",
+    "text": "Saya memberi diri izin untuk memulai secara perlahan. Saya memilih keselamatan dan kejujuran.",
+    "action": "Pisahkan satu tugas besar menjadi dua langkah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-21",
+    "category": "Keberanian",
+    "text": "Saya memberi diri izin untuk memulai secara perlahan. Saya merayakan satu keberanian kecil.",
+    "action": "Berikan satu jeda sebelum mengambil keputusan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-22",
+    "category": "Keberanian",
+    "text": "Saya menghargai keberanian yang saya tunjukkan hari ini. Saya tidak perlu sempurna untuk berani.",
+    "action": "Ambil satu langkah konkret.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-23",
+    "category": "Keberanian",
+    "text": "Saya menghargai keberanian yang saya tunjukkan hari ini. Saya dapat meminta dukungan ketika diperlukan.",
+    "action": "Tuliskan satu hal yang selama ini Anda tunda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-24",
+    "category": "Keberanian",
+    "text": "Saya menghargai keberanian yang saya tunjukkan hari ini. Saya belajar dari setiap langkah.",
+    "action": "Minta satu pendapat atau dukungan yang dibutuhkan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "courage-25",
+    "category": "Keberanian",
+    "text": "Saya menghargai keberanian yang saya tunjukkan hari ini. Saya memilih keselamatan dan kejujuran.",
+    "action": "Pisahkan satu tugas besar menjadi dua langkah.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self",
+    "category": "Cinta diri",
+    "text": "Saya memperlakukan diri dengan sabar dan menjaga batas yang sehat.",
+    "action": "Katakan “tidak” pada satu hal yang menguras.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-02",
+    "category": "Cinta diri",
+    "text": "Saya memperlakukan diri dengan sabar. Saya boleh mengatakan tidak pada hal yang menguras.",
+    "action": "Katakan “tidak” pada satu hal yang menguras.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-03",
+    "category": "Cinta diri",
+    "text": "Saya memperlakukan diri dengan sabar. Saya memilih kebaikan tanpa mengabaikan diri.",
+    "action": "Tuliskan satu kebutuhan diri yang perlu dipenuhi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-04",
+    "category": "Cinta diri",
+    "text": "Saya memperlakukan diri dengan sabar. Saya belajar menerima kekurangan dengan bijak.",
+    "action": "Luangkan waktu untuk satu aktivitas yang Anda nikmati.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-05",
+    "category": "Cinta diri",
+    "text": "Saya memperlakukan diri dengan sabar. Saya merayakan usaha saya, bukan hanya hasil.",
+    "action": "Hapus satu standar yang tidak realistis dari pikiran Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-06",
+    "category": "Cinta diri",
+    "text": "Saya memperlakukan diri dengan sabar. Saya menjaga diri dengan penuh hormat.",
+    "action": "Pilih satu kalimat baik untuk diri Anda hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-07",
+    "category": "Cinta diri",
+    "text": "Saya menjaga batas yang sehat untuk diri saya. Saya boleh mengatakan tidak pada hal yang menguras.",
+    "action": "Katakan “tidak” pada satu hal yang menguras.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-08",
+    "category": "Cinta diri",
+    "text": "Saya menjaga batas yang sehat untuk diri saya. Saya memilih kebaikan tanpa mengabaikan diri.",
+    "action": "Tuliskan satu kebutuhan diri yang perlu dipenuhi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-09",
+    "category": "Cinta diri",
+    "text": "Saya menjaga batas yang sehat untuk diri saya. Saya belajar menerima kekurangan dengan bijak.",
+    "action": "Luangkan waktu untuk satu aktivitas yang Anda nikmati.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-10",
+    "category": "Cinta diri",
+    "text": "Saya menjaga batas yang sehat untuk diri saya. Saya merayakan usaha saya, bukan hanya hasil.",
+    "action": "Hapus satu standar yang tidak realistis dari pikiran Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-11",
+    "category": "Cinta diri",
+    "text": "Saya menjaga batas yang sehat untuk diri saya. Saya menjaga diri dengan penuh hormat.",
+    "action": "Pilih satu kalimat baik untuk diri Anda hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-12",
+    "category": "Cinta diri",
+    "text": "Saya menghargai nilai dan kebutuhan saya. Saya boleh mengatakan tidak pada hal yang menguras.",
+    "action": "Katakan “tidak” pada satu hal yang menguras.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-13",
+    "category": "Cinta diri",
+    "text": "Saya menghargai nilai dan kebutuhan saya. Saya memilih kebaikan tanpa mengabaikan diri.",
+    "action": "Tuliskan satu kebutuhan diri yang perlu dipenuhi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-14",
+    "category": "Cinta diri",
+    "text": "Saya menghargai nilai dan kebutuhan saya. Saya belajar menerima kekurangan dengan bijak.",
+    "action": "Luangkan waktu untuk satu aktivitas yang Anda nikmati.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-15",
+    "category": "Cinta diri",
+    "text": "Saya menghargai nilai dan kebutuhan saya. Saya merayakan usaha saya, bukan hanya hasil.",
+    "action": "Hapus satu standar yang tidak realistis dari pikiran Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-16",
+    "category": "Cinta diri",
+    "text": "Saya menghargai nilai dan kebutuhan saya. Saya menjaga diri dengan penuh hormat.",
+    "action": "Pilih satu kalimat baik untuk diri Anda hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-17",
+    "category": "Cinta diri",
+    "text": "Saya tidak membandingkan diri dengan standar orang lain. Saya boleh mengatakan tidak pada hal yang menguras.",
+    "action": "Katakan “tidak” pada satu hal yang menguras.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-18",
+    "category": "Cinta diri",
+    "text": "Saya tidak membandingkan diri dengan standar orang lain. Saya memilih kebaikan tanpa mengabaikan diri.",
+    "action": "Tuliskan satu kebutuhan diri yang perlu dipenuhi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-19",
+    "category": "Cinta diri",
+    "text": "Saya tidak membandingkan diri dengan standar orang lain. Saya belajar menerima kekurangan dengan bijak.",
+    "action": "Luangkan waktu untuk satu aktivitas yang Anda nikmati.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-20",
+    "category": "Cinta diri",
+    "text": "Saya tidak membandingkan diri dengan standar orang lain. Saya merayakan usaha saya, bukan hanya hasil.",
+    "action": "Hapus satu standar yang tidak realistis dari pikiran Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-21",
+    "category": "Cinta diri",
+    "text": "Saya tidak membandingkan diri dengan standar orang lain. Saya menjaga diri dengan penuh hormat.",
+    "action": "Pilih satu kalimat baik untuk diri Anda hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-22",
+    "category": "Cinta diri",
+    "text": "Saya memberi diri ruang untuk merasa dan tumbuh. Saya boleh mengatakan tidak pada hal yang menguras.",
+    "action": "Katakan “tidak” pada satu hal yang menguras.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-23",
+    "category": "Cinta diri",
+    "text": "Saya memberi diri ruang untuk merasa dan tumbuh. Saya memilih kebaikan tanpa mengabaikan diri.",
+    "action": "Tuliskan satu kebutuhan diri yang perlu dipenuhi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-24",
+    "category": "Cinta diri",
+    "text": "Saya memberi diri ruang untuk merasa dan tumbuh. Saya belajar menerima kekurangan dengan bijak.",
+    "action": "Luangkan waktu untuk satu aktivitas yang Anda nikmati.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "self-25",
+    "category": "Cinta diri",
+    "text": "Saya memberi diri ruang untuk merasa dan tumbuh. Saya merayakan usaha saya, bukan hanya hasil.",
+    "action": "Hapus satu standar yang tidak realistis dari pikiran Anda.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital",
+    "category": "Digital",
+    "text": "Saya menggunakan teknologi dengan sadar dan seimbang.",
+    "action": "Batasi layar selama 15 menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-02",
+    "category": "Digital",
+    "text": "Saya menggunakan teknologi dengan sadar dan seimbang. Saya tidak perlu selalu tersedia.",
+    "action": "Batasi layar selama 15 menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-03",
+    "category": "Digital",
+    "text": "Saya menggunakan teknologi dengan sadar dan seimbang. Saya memberi diri waktu tanpa notifikasi.",
+    "action": "Simpan gawai selama satu jeda makan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-04",
+    "category": "Digital",
+    "text": "Saya menggunakan teknologi dengan sadar dan seimbang. Saya memilih koneksi yang bermakna.",
+    "action": "Matikan satu notifikasi yang tidak penting.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-05",
+    "category": "Digital",
+    "text": "Saya menggunakan teknologi dengan sadar dan seimbang. Saya merayakan satu jeda dari layar.",
+    "action": "Pilih satu aktivitas offline hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-06",
+    "category": "Digital",
+    "text": "Saya menggunakan teknologi dengan sadar dan seimbang. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tinjau satu aplikasi yang paling menguras waktu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-07",
+    "category": "Digital",
+    "text": "Saya memberi perhatian pada waktu layar saya. Saya tidak perlu selalu tersedia.",
+    "action": "Batasi layar selama 15 menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-08",
+    "category": "Digital",
+    "text": "Saya memberi perhatian pada waktu layar saya. Saya memberi diri waktu tanpa notifikasi.",
+    "action": "Simpan gawai selama satu jeda makan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-09",
+    "category": "Digital",
+    "text": "Saya memberi perhatian pada waktu layar saya. Saya memilih koneksi yang bermakna.",
+    "action": "Matikan satu notifikasi yang tidak penting.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-10",
+    "category": "Digital",
+    "text": "Saya memberi perhatian pada waktu layar saya. Saya merayakan satu jeda dari layar.",
+    "action": "Pilih satu aktivitas offline hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-11",
+    "category": "Digital",
+    "text": "Saya memberi perhatian pada waktu layar saya. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tinjau satu aplikasi yang paling menguras waktu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-12",
+    "category": "Digital",
+    "text": "Saya memilih konten yang mendukung ketenangan. Saya tidak perlu selalu tersedia.",
+    "action": "Batasi layar selama 15 menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-13",
+    "category": "Digital",
+    "text": "Saya memilih konten yang mendukung ketenangan. Saya memberi diri waktu tanpa notifikasi.",
+    "action": "Simpan gawai selama satu jeda makan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-14",
+    "category": "Digital",
+    "text": "Saya memilih konten yang mendukung ketenangan. Saya memilih koneksi yang bermakna.",
+    "action": "Matikan satu notifikasi yang tidak penting.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-15",
+    "category": "Digital",
+    "text": "Saya memilih konten yang mendukung ketenangan. Saya merayakan satu jeda dari layar.",
+    "action": "Pilih satu aktivitas offline hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-16",
+    "category": "Digital",
+    "text": "Saya memilih konten yang mendukung ketenangan. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tinjau satu aplikasi yang paling menguras waktu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-17",
+    "category": "Digital",
+    "text": "Saya menjaga batas antara dunia digital dan istirahat. Saya tidak perlu selalu tersedia.",
+    "action": "Batasi layar selama 15 menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-18",
+    "category": "Digital",
+    "text": "Saya menjaga batas antara dunia digital dan istirahat. Saya memberi diri waktu tanpa notifikasi.",
+    "action": "Simpan gawai selama satu jeda makan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-19",
+    "category": "Digital",
+    "text": "Saya menjaga batas antara dunia digital dan istirahat. Saya memilih koneksi yang bermakna.",
+    "action": "Matikan satu notifikasi yang tidak penting.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-20",
+    "category": "Digital",
+    "text": "Saya menjaga batas antara dunia digital dan istirahat. Saya merayakan satu jeda dari layar.",
+    "action": "Pilih satu aktivitas offline hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-21",
+    "category": "Digital",
+    "text": "Saya menjaga batas antara dunia digital dan istirahat. Saya menjaga keseimbangan dengan bijak.",
+    "action": "Tinjau satu aplikasi yang paling menguras waktu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-22",
+    "category": "Digital",
+    "text": "Saya menggunakan gawai sebagai alat, bukan beban. Saya tidak perlu selalu tersedia.",
+    "action": "Batasi layar selama 15 menit.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-23",
+    "category": "Digital",
+    "text": "Saya menggunakan gawai sebagai alat, bukan beban. Saya memberi diri waktu tanpa notifikasi.",
+    "action": "Simpan gawai selama satu jeda makan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-24",
+    "category": "Digital",
+    "text": "Saya menggunakan gawai sebagai alat, bukan beban. Saya memilih koneksi yang bermakna.",
+    "action": "Matikan satu notifikasi yang tidak penting.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "digital-25",
+    "category": "Digital",
+    "text": "Saya menggunakan gawai sebagai alat, bukan beban. Saya merayakan satu jeda dari layar.",
+    "action": "Pilih satu aktivitas offline hari ini.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution",
+    "category": "Kontribusi",
+    "text": "Saya bersyukur atas ilmu dan karya yang dapat bermanfaat bagi orang lain.",
+    "action": "Bantu satu orang dengan kebaikan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-02",
+    "category": "Kontribusi",
+    "text": "Saya bersyukur atas ilmu dan karya yang bermanfaat. Saya memulai dari sesuatu yang saya mampu.",
+    "action": "Bantu satu orang dengan kebaikan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-03",
+    "category": "Kontribusi",
+    "text": "Saya bersyukur atas ilmu dan karya yang bermanfaat. Saya menghargai waktu dan energi orang lain.",
+    "action": "Bagikan satu sumber yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-04",
+    "category": "Kontribusi",
+    "text": "Saya bersyukur atas ilmu dan karya yang bermanfaat. Saya belajar dari kebaikan yang saya terima.",
+    "action": "Luangkan waktu untuk mendengarkan seseorang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-05",
+    "category": "Kontribusi",
+    "text": "Saya bersyukur atas ilmu dan karya yang bermanfaat. Saya merayakan dampak kecil yang nyata.",
+    "action": "Tawarkan satu bantuan praktis yang Anda mampu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-06",
+    "category": "Kontribusi",
+    "text": "Saya bersyukur atas ilmu dan karya yang bermanfaat. Saya menjaga niat baik dalam setiap tindakan.",
+    "action": "Tuliskan satu nilai yang ingin Anda wujudkan melalui kontribusi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-07",
+    "category": "Kontribusi",
+    "text": "Saya memilih kebaikan yang dapat dibagikan. Saya memulai dari sesuatu yang saya mampu.",
+    "action": "Bantu satu orang dengan kebaikan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-08",
+    "category": "Kontribusi",
+    "text": "Saya memilih kebaikan yang dapat dibagikan. Saya menghargai waktu dan energi orang lain.",
+    "action": "Bagikan satu sumber yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-09",
+    "category": "Kontribusi",
+    "text": "Saya memilih kebaikan yang dapat dibagikan. Saya belajar dari kebaikan yang saya terima.",
+    "action": "Luangkan waktu untuk mendengarkan seseorang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-10",
+    "category": "Kontribusi",
+    "text": "Saya memilih kebaikan yang dapat dibagikan. Saya merayakan dampak kecil yang nyata.",
+    "action": "Tawarkan satu bantuan praktis yang Anda mampu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-11",
+    "category": "Kontribusi",
+    "text": "Saya memilih kebaikan yang dapat dibagikan. Saya menjaga niat baik dalam setiap tindakan.",
+    "action": "Tuliskan satu nilai yang ingin Anda wujudkan melalui kontribusi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-12",
+    "category": "Kontribusi",
+    "text": "Saya menggunakan kemampuan saya untuk menolong. Saya memulai dari sesuatu yang saya mampu.",
+    "action": "Bantu satu orang dengan kebaikan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-13",
+    "category": "Kontribusi",
+    "text": "Saya menggunakan kemampuan saya untuk menolong. Saya menghargai waktu dan energi orang lain.",
+    "action": "Bagikan satu sumber yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-14",
+    "category": "Kontribusi",
+    "text": "Saya menggunakan kemampuan saya untuk menolong. Saya belajar dari kebaikan yang saya terima.",
+    "action": "Luangkan waktu untuk mendengarkan seseorang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-15",
+    "category": "Kontribusi",
+    "text": "Saya menggunakan kemampuan saya untuk menolong. Saya merayakan dampak kecil yang nyata.",
+    "action": "Tawarkan satu bantuan praktis yang Anda mampu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-16",
+    "category": "Kontribusi",
+    "text": "Saya menggunakan kemampuan saya untuk menolong. Saya menjaga niat baik dalam setiap tindakan.",
+    "action": "Tuliskan satu nilai yang ingin Anda wujudkan melalui kontribusi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-17",
+    "category": "Kontribusi",
+    "text": "Saya menghargai setiap kontribusi kecil. Saya memulai dari sesuatu yang saya mampu.",
+    "action": "Bantu satu orang dengan kebaikan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-18",
+    "category": "Kontribusi",
+    "text": "Saya menghargai setiap kontribusi kecil. Saya menghargai waktu dan energi orang lain.",
+    "action": "Bagikan satu sumber yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-19",
+    "category": "Kontribusi",
+    "text": "Saya menghargai setiap kontribusi kecil. Saya belajar dari kebaikan yang saya terima.",
+    "action": "Luangkan waktu untuk mendengarkan seseorang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-20",
+    "category": "Kontribusi",
+    "text": "Saya menghargai setiap kontribusi kecil. Saya merayakan dampak kecil yang nyata.",
+    "action": "Tawarkan satu bantuan praktis yang Anda mampu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-21",
+    "category": "Kontribusi",
+    "text": "Saya menghargai setiap kontribusi kecil. Saya menjaga niat baik dalam setiap tindakan.",
+    "action": "Tuliskan satu nilai yang ingin Anda wujudkan melalui kontribusi.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-22",
+    "category": "Kontribusi",
+    "text": "Saya membantu tanpa mengharapkan balasan yang sama. Saya memulai dari sesuatu yang saya mampu.",
+    "action": "Bantu satu orang dengan kebaikan.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-23",
+    "category": "Kontribusi",
+    "text": "Saya membantu tanpa mengharapkan balasan yang sama. Saya menghargai waktu dan energi orang lain.",
+    "action": "Bagikan satu sumber yang bermanfaat.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-24",
+    "category": "Kontribusi",
+    "text": "Saya membantu tanpa mengharapkan balasan yang sama. Saya belajar dari kebaikan yang saya terima.",
+    "action": "Luangkan waktu untuk mendengarkan seseorang.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  },
+  {
+    "id": "contribution-25",
+    "category": "Kontribusi",
+    "text": "Saya membantu tanpa mengharapkan balasan yang sama. Saya merayakan dampak kecil yang nyata.",
+    "action": "Tawarkan satu bantuan praktis yang Anda mampu.",
+    "source": "Refleksi original Swara Kesadaran",
+    "reviewStatus": "approved",
+    "contentType": "universal_original_reflection"
+  }
+]

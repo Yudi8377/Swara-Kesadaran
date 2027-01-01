@@ -20,7 +20,7 @@ function fakeSupabase({ consent = true } = {}) {
       delete() { state.action = 'delete'; calls.push({ table, method: 'delete' }); return api; },
       eq(column, value) { state.filters.push([column, value]); calls.push({ table, method: 'eq', column, value }); return api; },
       order() { return api; },
-      limit() { return api; },
+      limit(value) { state.limit = value; calls.push({ table, method: 'limit', value }); return api; },
       maybeSingle: async () => {
         if (table === 'profiles') return { data: { id: USER_ID, ai_memory_consent: consent }, error: null };
         return { data: null, error: null };
@@ -29,6 +29,9 @@ function fakeSupabase({ consent = true } = {}) {
       then(resolve, reject) {
         let data = [];
         if (table === 'companion_memory' && state.action === 'select') data = [{ summary: 'Ringkasan yang disetujui' }];
+        if (table === 'affirmation_completions' && state.action === 'select') {
+          data = Array.from({ length: 300 }, (_, index) => ({ affirmation_key: `health-${String(index + 1).padStart(2, '0')}` }));
+        }
         return Promise.resolve({ data, error: null }).then(resolve, reject);
       },
     };
@@ -99,6 +102,26 @@ test('goal and affirmation deletion are scoped to the current user', async () =>
     assert.equal(invalid.status, 400);
     assert.equal(db.calls.some(call => call.table === 'goals' && call.method === 'eq' && call.column === 'user_id' && call.value === USER_ID), true);
     assert.equal(db.calls.some(call => call.table === 'affirmation_completions' && call.method === 'eq' && call.column === 'affirmation_key' && call.value === 'health'), true);
+  });
+});
+
+test('affirmation history returns more than 200 items and netral sessions are accepted', async () => {
+  const db = fakeSupabase();
+  const app = createApp({
+    supabaseUrl: 'https://db.example.test', supabaseKey: 'publishable-test', rateLimit: false,
+    authenticate(req, res, next) { req.user = { id: USER_ID }; req.supabase = db.client; next(); },
+  });
+  await withServer(app, async base => {
+    const history = await fetch(`${base}/api/affirmations`).then(result => result.json());
+    assert.equal(history.completions.length, 300);
+    assert.equal(db.calls.some(call => call.table === 'affirmation_completions' && call.method === 'limit' && call.value === 500), true);
+    const session = await fetch(`${base}/api/sessions`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'netral', duration_seconds: 600 }),
+    });
+    assert.equal(session.status, 201);
+    const insert = db.calls.find(call => call.table === 'sessions' && call.method === 'insert');
+    assert.equal(insert.payload.kind, 'netral');
+    assert.equal(insert.payload.duration_seconds, 600);
   });
 });
 
@@ -193,6 +216,7 @@ test('invalid scalar types and oversized JSON are rejected safely', async () => 
     assert.equal((await post('/api/journal', { mood: false, note: 'uji' })).status, 400);
     assert.equal((await post('/api/journal', { note: 'uji', sleep_hours: true })).status, 400);
     assert.equal((await post('/api/sessions', { kind: 'fokus', duration_seconds: true })).status, 400);
+    assert.equal((await post('/api/sessions', { kind: 'invalid', duration_seconds: 600 })).status, 400);
     assert.equal((await post('/api/companion/chat', { message: 'Halo', agentMode: false })).status, 400);
     const oversized = await post('/api/companion/chat', { message: 'x'.repeat(33 * 1024) });
     assert.equal(oversized.status, 413);

@@ -8,6 +8,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const API_BASE = String(window.SWARA_API_URL || '').replace(/\/+$/, '');
 const CRISIS_PATTERN = /bunuh diri|menyakiti diri|self[- ]?harm|ingin mati|mau mati|mengakhiri hidup|kill(?:ing)? myself|suicide|want to die|end (?:my|our) life|hurt myself/i;
+const audioCatalog = /* AUDIO_CATALOG */ [];
 
 const defaultState = {
   goal: '', goalId: null, journal: [], sessions: 0, sessionRecords: [],
@@ -32,13 +33,13 @@ function normalizeState(value) {
   })) : [];
   state.sessions = Number.isFinite(Number(state.sessions)) ? Math.max(0, Number(state.sessions)) : 0;
   state.sessionRecords = Array.isArray(state.sessionRecords) ? state.sessionRecords.slice(-100) : [];
-  state.affirmations = Array.isArray(state.affirmations) ? state.affirmations.filter(item => typeof item === 'string').slice(-200) : [];
+  state.affirmations = Array.isArray(state.affirmations) ? [...new Set(state.affirmations.filter(item => typeof item === 'string'))].slice(-500) : [];
   state.resets = Number.isFinite(Number(state.resets)) ? Math.max(0, Number(state.resets)) : 0;
   state.literacyMode = ['full', 'optional', 'universal'].includes(state.literacyMode) ? state.literacyMode : 'full';
   state.affirmationAttribution = ['full', 'optional', 'universal'].includes(state.affirmationAttribution) ? state.affirmationAttribution : 'full';
   state.memoryEnabled = state.memoryEnabled === true;
   state.audioStyle = ['ambient', 'frequency', 'both'].includes(state.audioStyle) ? state.audioStyle : 'ambient';
-  state.musicPreset = ['original', 'nusantara'].includes(state.musicPreset) ? state.musicPreset : 'original';
+  state.musicPreset = audioCatalog.some(item => item.id === state.musicPreset) ? state.musicPreset : 'original';
   state.frequencyPreset = ['relaksasi', 'fokus', 'istirahat', 'netral'].includes(state.frequencyPreset) ? state.frequencyPreset : 'relaksasi';
   state.audioDuration = [300, 600, 900, 1800, 0].includes(Number(state.audioDuration)) ? Number(state.audioDuration) : 600;
   // Raw companion messages are deliberately not restored or persisted.
@@ -120,20 +121,12 @@ document.addEventListener('click', event => {
   if (trigger) showView(trigger.dataset.view);
 });
 
-const affirmations = [
-  { id: 'health', category: 'Kesehatan', text: 'Saya merawat tubuh saya dengan istirahat, nutrisi, dan perawatan yang tepat.', action: 'Minum air dan beristirahat sejenak.' },
-  { id: 'recovery', category: 'Pemulihan', text: 'Saya memberi ruang bagi proses pemulihan saya dan meminta bantuan ketika diperlukan.', action: 'Hubungi tenaga profesional jika perlu.' },
-  { id: 'finance', category: 'Keuangan', text: 'Saya mengelola keuangan dengan bijak dan jujur, satu keputusan pada satu waktu.', action: 'Tinjau satu pengeluaran hari ini.' },
-  { id: 'business', category: 'Usaha', text: 'Saya menjalankan usaha dengan tanggung jawab dan manfaat bagi orang lain.', action: 'Perbaiki satu proses kecil.' },
-  { id: 'relations', category: 'Relasi', text: 'Saya berkomunikasi dengan jujur, empati, dan batasan yang sehat.', action: 'Dengarkan tanpa menyela.' },
-  { id: 'spiritual', category: 'Spiritual', text: 'Saya membuka ruang untuk doa, syukur, dan keyakinan saya dengan tenang.', action: 'Luangkan waktu untuk doa atau diam.' },
-  { id: 'home', category: 'Rumah', text: 'Saya menciptakan rumah yang bersih, tertata, dan nyaman untuk ditinggali.', action: 'Rapikan satu sudut.' },
-  { id: 'growth', category: 'Pembelajaran', text: 'Saya terbuka untuk belajar dan berkembang setiap hari.', action: 'Pelajari satu hal baru.' },
-  { id: 'courage', category: 'Keberanian', text: 'Saya berani mengambil langkah kecil yang benar dan perlu.', action: 'Ambil satu langkah konkret.' },
-  { id: 'self', category: 'Cinta diri', text: 'Saya memperlakukan diri dengan sabar dan menjaga batas yang sehat.', action: 'Katakan “tidak” pada satu hal yang menguras.' },
-  { id: 'digital', category: 'Digital', text: 'Saya menggunakan teknologi dengan sadar dan seimbang.', action: 'Batasi layar selama 15 menit.' },
-  { id: 'contribution', category: 'Kontribusi', text: 'Saya bersyukur atas ilmu dan karya yang dapat bermanfaat bagi orang lain.', action: 'Bantu satu orang dengan kebaikan.' },
-].map(item => ({ ...item, source: 'Refleksi original Swara Kesadaran', reviewStatus: 'approved', contentType: 'universal_original_reflection' }));
+const affirmations = /* AFFIRMATION_SEED */ [].map(item => ({
+  ...item,
+  source: item.source || 'Refleksi original Swara Kesadaran',
+  reviewStatus: item.reviewStatus || 'approved',
+  contentType: item.contentType || 'universal_original_reflection',
+}));
 
 const literacyEntries = /* LITERACY_ENTRIES */ [];
 
@@ -145,15 +138,56 @@ function sourceMarkup(entry, mode) {
 }
 
 function renderFilters() {
-  $('#affirmationFilters').innerHTML = ['Semua', ...new Set(affirmations.map(item => item.category))].map(category => `<button class="chip ${category === affirmationCategory ? 'active' : ''}" data-category="${esc(category)}">${esc(category)}</button>`).join('');
+  const categories = ['Semua', ...new Set(affirmations.map(item => item.category))];
+  $('#affirmationFilters').innerHTML = categories.map(category => {
+    const count = category === 'Semua' ? affirmations.length : affirmations.filter(item => item.category === category).length;
+    return `<button class="chip ${category === affirmationCategory ? 'active' : ''}" data-category="${esc(category)}">${esc(category)} (${count})</button>`;
+  }).join('');
+}
+
+function guidanceSteps(item) {
+  return [
+    'Duduk atau berdiri dengan nyaman. Tarik napas perlahan, lalu hembuskan tanpa dipaksakan.',
+    `Lakukan aksi kecil: ${item.action}`,
+    `Ulangi afirmasi dengan tenang: “${item.text}”`,
+  ];
+}
+
+function guidanceSegments(item) {
+  // Pause at meaningful phrases, not between every word. This keeps the
+  // delivery slow without making each individual word sound disconnected.
+  const action = item.action.replace(/[.]+$/, '');
+  const actionMatch = action.match(/^(.*?)\s+(dan|atau)\s+(.*)$/i);
+  const actionParts = actionMatch ? [actionMatch[1], actionMatch[2], actionMatch[3]] : [action];
+  const phrases = [
+    'Saya di sini untuk menemani Anda.',
+    'Duduk atau berdiri dengan nyaman.',
+    'Tarik napas perlahan, lalu hembuskan tanpa dipaksakan.',
+    'Lakukan aksi kecil.',
+    ...actionParts,
+    'Ulangi afirmasi dengan tenang.',
+    `“${item.text}”`,
+  ].flatMap(phrase => {
+    // Split at sentence and clause punctuation as well as at the action
+    // conjunctions above. This shortens long affirmations without pausing
+    // between individual words.
+    const clauses = phrase.match(/[^,;.!?]+[,;.!?]*[”"')\]]*/g) || [phrase];
+    return clauses.map(clause => clause.trim()).filter(Boolean);
+  });
+  return phrases.map((text, index) => ({
+    text,
+    pauseAfter: index === phrases.length - 1 ? 0 : 2500,
+  }));
 }
 
 function renderAffirmations() {
   $('#affirmationAttribution').value = state.affirmationAttribution;
   const list = affirmationCategory === 'Semua' ? affirmations : affirmations.filter(item => item.category === affirmationCategory);
+  $('#affirmationCount').textContent = `${list.length} afirmasi · ${new Set(affirmations.map(item => item.category)).size} kategori`;
   $('#affirmationList').innerHTML = list.map(item => {
     const done = state.affirmations.includes(item.id);
-    return `<article class="card affirmation-card"><div><span class="gold-label">${esc(item.category)}</span><blockquote class="mt">“${esc(item.text)}”</blockquote><p class="affirmation-action mt">Aksi: ${esc(item.action)}</p>${sourceMarkup(item, state.affirmationAttribution)}</div><div class="affirmation-footer"><button class="btn btn-soft btn-small" data-copy-id="${esc(item.id)}">Salin</button><button class="btn ${done ? 'btn-gold' : 'btn-ghost'} btn-small" data-done="${esc(item.id)}">${done ? '✓ Dilakukan' : 'Tandai dilakukan'}</button></div></article>`;
+    const steps = guidanceSteps(item);
+    return `<article class="card affirmation-card"><div><span class="gold-label">${esc(item.category)}</span><blockquote class="mt">“${esc(item.text)}”</blockquote><p class="affirmation-action mt">Aksi: ${esc(item.action)}</p><details class="guidance-details"><summary>Lihat langkah bimbingan</summary><ol>${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></details>${sourceMarkup(item, state.affirmationAttribution)}</div><div class="affirmation-footer"><button class="btn btn-soft btn-small" data-copy-id="${esc(item.id)}">Salin</button><button class="btn btn-ghost btn-small" data-speak-id="${esc(item.id)}">Dengarkan bimbingan</button><button class="btn ${done ? 'btn-gold' : 'btn-ghost'} btn-small" data-done="${esc(item.id)}">${done ? '✓ Dilakukan' : 'Tandai dilakukan'}</button></div></article>`;
   }).join('');
 }
 
@@ -174,8 +208,10 @@ $('#affirmationFilters').addEventListener('click', event => {
 $('#affirmationAttribution').addEventListener('change', event => { state.affirmationAttribution = event.target.value; save(); renderAffirmations(); });
 $('#affirmationList').addEventListener('click', async event => {
   const copy = event.target.closest('[data-copy-id]');
+  const speak = event.target.closest('[data-speak-id]');
   const done = event.target.closest('[data-done]');
   if (copy) { const item = affirmations.find(entry => entry.id === copy.dataset.copyId); if (item) copyText(item.text); }
+  if (speak) { const item = affirmations.find(entry => entry.id === speak.dataset.speakId); if (item) speakAffirmation(item.id); }
   if (done) {
     const id = done.dataset.done;
     const adding = !state.affirmations.includes(id);
@@ -292,6 +328,30 @@ $('#saveGoal').addEventListener('click', async () => {
 const daily = affirmations[[...new Date().toISOString().slice(0, 10)].reduce((sum, character) => sum + character.charCodeAt(0), 0) % affirmations.length];
 $('#dailyAffirmation').textContent = `“${daily.text}”`;
 
+let surpriseItem = daily;
+let surprisePreset = audioCatalog[0] || { id: 'original', name: 'Ambient Reflektif' };
+function renderSurprise() {
+  $('#surpriseCategory').textContent = surpriseItem.category;
+  $('#surpriseAffirmation').textContent = `“${surpriseItem.text}”`;
+  $('#surpriseAction').textContent = `Aksi kecil: ${surpriseItem.action}`;
+  $('#surpriseAudioName').textContent = surprisePreset.name;
+}
+function nextSurprise() {
+  let next = surpriseItem;
+  while (next.id === surpriseItem.id && affirmations.length > 1) next = affirmations[Math.floor(Math.random() * affirmations.length)];
+  surpriseItem = next;
+  surprisePreset = audioCatalog[Math.floor(Math.random() * audioCatalog.length)] || surprisePreset;
+  renderSurprise();
+}
+$('#surpriseNext').addEventListener('click', nextSurprise);
+$('#speakSurprise').addEventListener('click', () => speakAffirmation(surpriseItem.id, '#surpriseVoiceStatus'));
+$('#surpriseAudio').addEventListener('click', () => {
+  state.musicPreset = surprisePreset.id; state.audioStyle = 'ambient'; save();
+  $('#musicPreset').value = surprisePreset.id; $('#audioStyle').value = 'ambient';
+  audioLibraryCategory = 'Semua'; renderAudioLibrary(); showView('sessions');
+  toast(`${surprisePreset.name} siap Anda putar di Sound & Breath Studio.`);
+});
+
 function renderJournal() {
   $('#journalSummary').textContent = state.journal.length ? `${state.journal.length} catatan refleksi tersimpan ${authSession ? 'lokal dan dapat disinkronkan' : 'lokal'}.` : 'Belum ada catatan.';
   $('#journalList').innerHTML = state.journal.length ? [...state.journal].reverse().map(entry => `<div class="entry"><div class="entry-meta"><span>${esc(entry.date)}</span><span>${esc(entry.mood)}${entry.sleep ? ` · tidur ${esc(entry.sleep)} jam` : ''}</span></div><p>${esc(entry.note) || 'Tanpa catatan tertulis.'}</p>${entry.id ? `<button class="btn btn-danger btn-small entry-delete" data-delete-journal="${esc(entry.id)}">Hapus catatan ini</button>` : ''}</div>`).join('') : '<div class="empty">Catatan pertamamu akan muncul di sini.</div>';
@@ -329,82 +389,282 @@ $('#journalList').addEventListener('click', async event => {
   toast('Catatan dihapus dari browser.');
 });
 
-// Original, low-volume Web Audio synthesis. No external recording or melody is used.
+// Original, low-volume Web Audio synthesis: generative melody + subtle binaural layer.
 let audioContext = null;
 let masterGain = null;
 let audioFilter = null;
-let audioGainNodes = [];
-let oscillators = [];
 let audioOn = false;
 let currentSession = '';
+let currentAudioPreset = '';
 let audioTimer = null;
+let audioLayers = [];
+let narrationMusicStop = null;
+let narrationMusicGain = null;
+let audioLibraryCategory = 'Semua';
 const volume = $('#volume');
 const audioPresets = {
   relaksasi: { frequencies: [174.61, 220, 261.63], frequency: 174.61, label: 'Relaksasi' },
   fokus: { frequencies: [196, 246.94, 293.66], frequency: 256, label: 'Fokus' },
   istirahat: { frequencies: [130.81, 164.81, 196], frequency: 110, label: 'Istirahat' },
   netral: { frequencies: [196, 246.94, 329.63], frequency: 196, label: 'Netral' },
-  nusantara: { frequencies: [220, 261.63, 293.66, 329.63, 392], frequency: 220, label: 'Nusantara reflektif original' },
 };
+const musicPatterns = {
+  relaksasi: {
+    original: { notes: [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23], step: 0.72, wave: 'sine', gain: 0.12 },
+    nusantara: { notes: [220.00, 261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 261.63], step: 0.78, wave: 'triangle', gain: 0.10 },
+  },
+  fokus: {
+    original: { notes: [196.00, 246.94, 293.66, 246.94, 220.00, 261.63, 329.63, 261.63], step: 0.48, wave: 'triangle', gain: 0.09 },
+    nusantara: { notes: [196.00, 220.00, 261.63, 293.66, 329.63, 293.66, 261.63, 220.00], step: 0.52, wave: 'sine', gain: 0.09 },
+  },
+  istirahat: {
+    original: { notes: [130.81, 164.81, 196.00, 164.81, 146.83, 174.61, 220.00, 174.61], step: 0.90, wave: 'sine', gain: 0.11 },
+    nusantara: { notes: [146.83, 174.61, 220.00, 196.00, 164.81, 196.00, 246.94, 196.00], step: 0.96, wave: 'sine', gain: 0.09 },
+  },
+  netral: {
+    original: { notes: [196.00, 246.94, 329.63, 246.94, 220.00, 293.66, 349.23, 293.66], step: 0.66, wave: 'sine', gain: 0.10 },
+    nusantara: { notes: [220.00, 261.63, 329.63, 293.66, 261.63, 293.66, 392.00, 293.66], step: 0.70, wave: 'triangle', gain: 0.09 },
+  },
+};
+const affirmationMusicKinds = {
+  Kesehatan: 'istirahat', Pemulihan: 'istirahat', Keuangan: 'fokus', Usaha: 'fokus',
+  Relasi: 'relaksasi', Spiritual: 'relaksasi', Rumah: 'relaksasi', Pembelajaran: 'fokus',
+  Keberanian: 'fokus', 'Cinta diri': 'relaksasi', Digital: 'fokus', Kontribusi: 'relaksasi',
+};
+
+function ambientPreset(id) {
+  return audioCatalog.find(item => item.id === id) || audioCatalog[0] || {
+    id: 'original', name: 'Ambient Reflektif', frequencies: [174.61, 220, 261.63], wave: 'sine', filter: 1000,
+  };
+}
+
+function musicPattern(kind, preset) {
+  const group = musicPatterns[kind] || musicPatterns.relaksasi;
+  return group[preset] || group.original || Object.values(group)[0];
+}
+
+function musicKindForAffirmation(category) {
+  return affirmationMusicKinds[category] || 'relaksasi';
+}
+
+function renderAudioCatalog() {
+  const options = audioCatalog.map(item => `<option value="${esc(item.id)}">${esc(item.name)}</option>`).join('');
+  ['relaksasi', 'fokus', 'istirahat'].forEach(kind => {
+    const select = $(`[data-session-select="${kind}"]`);
+    if (select) select.innerHTML = options;
+    const count = $(`[data-session-count="${kind}"]`);
+    if (count) count.textContent = `${audioCatalog.filter(item => item.categories.includes(kind)).length} pilihan original`;
+  });
+  const studio = $('#musicPreset');
+  if (studio) studio.innerHTML = options;
+  renderAudioLibrary();
+}
+
+function renderAudioLibrary() {
+  const filters = ['Semua', 'relaksasi', 'fokus', 'istirahat'];
+  const labels = { Semua: 'Semua', relaksasi: 'Relaksasi', fokus: 'Fokus', istirahat: 'Istirahat' };
+  $('#audioLibraryFilters').innerHTML = filters.map(category => `<button class="chip ${audioLibraryCategory === category ? 'active' : ''}" data-audio-category="${category}">${labels[category]}</button>`).join('');
+  const list = audioLibraryCategory === 'Semua' ? audioCatalog : audioCatalog.filter(item => item.categories.includes(audioLibraryCategory));
+  $('#audioLibraryCount').textContent = `${list.length} preset`;
+  const kind = audioLibraryCategory === 'Semua' ? 'relaksasi' : audioLibraryCategory;
+  $('#audioLibraryList').innerHTML = list.map(item => `<article class="audio-preset-card"><span class="gold-label">${esc(item.categories.join(' · '))}</span><h4>${esc(item.name)}</h4><p>${esc(item.description)}</p><button class="btn btn-soft btn-small" data-audio-preset="${esc(item.id)}" data-audio-kind="${kind}">Putar musik</button></article>`).join('');
+  updateAudioButtons();
+}
 
 function updateVolumeLabel() {
   $('#volumeValue').textContent = `${volume.value}%`;
-  if (masterGain && audioContext) masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.08, audioContext.currentTime, 0.08);
+  if (masterGain && audioContext) masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.14, audioContext.currentTime, 0.08);
+  if (narrationMusicGain && audioContext) narrationMusicGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.04, audioContext.currentTime, 0.08);
 }
 volume.addEventListener('input', updateVolumeLabel);
 
 function updateAudioButtons() {
-  $$('[data-session]').forEach(button => { button.textContent = audioOn && button.dataset.session === currentSession ? 'Hentikan' : 'Putar ambient'; });
+  $$('[data-session]').forEach(button => {
+    const select = button.closest('.session-card')?.querySelector('[data-session-select]');
+    const active = audioOn && button.dataset.session === currentSession && (!select || select.value === currentAudioPreset);
+    button.textContent = active ? 'Hentikan' : 'Putar musik';
+  });
+  $$('[data-audio-preset]').forEach(button => {
+    button.textContent = audioOn && button.dataset.audioPreset === currentAudioPreset && button.dataset.audioKind === currentSession ? 'Hentikan' : 'Putar musik';
+  });
   $('#playAudio').textContent = audioOn ? 'Hentikan audio' : 'Putar audio';
+}
+
+function registerAudioLayer(name, stop) {
+  audioLayers.push({ name, stop });
 }
 
 function stopAudio() {
   clearTimeout(audioTimer); audioTimer = null;
-  const oldMaster = masterGain; const oldFilter = audioFilter; const oldGains = audioGainNodes; const oldOscillators = oscillators;
-  masterGain = null; audioFilter = null; audioGainNodes = []; oscillators = [];
+  stopNarrationMusic();
+  const layers = audioLayers; audioLayers = [];
+  layers.forEach(layer => { try { layer.stop(); } catch (error) { /* layer already stopped */ } });
+  const oldMaster = masterGain; const oldFilter = audioFilter;
+  masterGain = null; audioFilter = null;
   if (audioContext && oldMaster) oldMaster.gain.setTargetAtTime(0, audioContext.currentTime, 0.08);
   setTimeout(() => {
-    oldOscillators.forEach(oscillator => { try { oscillator.stop(); } catch (error) { /* already stopped */ } });
-    oldGains.forEach(node => { try { node.disconnect(); } catch (error) { /* already disconnected */ } });
     try { oldFilter?.disconnect(); } catch (error) { /* already disconnected */ }
     try { oldMaster?.disconnect(); } catch (error) { /* already disconnected */ }
   }, 260);
-  audioOn = false; currentSession = '';
+  audioOn = false; currentSession = ''; currentAudioPreset = '';
   updateAudioButtons();
   $('#audioStatus').textContent = 'Audio dihentikan.';
 }
 
-async function playAudio(kind) {
-  if (audioOn) { stopAudio(); return; }
+// Schedule an original, gentle melodic pattern. Each note has its own envelope;
+// the returned stop function also cancels future notes and disconnects the bus.
+function startMelody(kind, destination, preset = 'original', level = 1) {
+  if (!audioContext || !destination) return () => {};
+  const pattern = musicPattern(kind, preset);
+  const bus = audioContext.createGain();
+  bus.gain.value = 0.55 * level;
+  bus.connect(destination);
+  const nodes = new Set();
+  let stopped = false;
+  let step = 0;
+  let nextTime = audioContext.currentTime + 0.08;
+  let timer = null;
+
+  const scheduleNote = (frequency, start, duration, noteLevel, wave) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = wave;
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(Math.max(0.0002, pattern.gain * noteLevel), start + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    oscillator.connect(gain); gain.connect(bus);
+    oscillator.start(start); oscillator.stop(start + duration + 0.05);
+    nodes.add(oscillator); nodes.add(gain);
+    oscillator.onended = () => {
+      nodes.delete(oscillator); nodes.delete(gain);
+      try { oscillator.disconnect(); } catch (error) { /* already disconnected */ }
+      try { gain.disconnect(); } catch (error) { /* already disconnected */ }
+    };
+  };
+
+  const schedule = () => {
+    if (stopped) return;
+    while (nextTime < audioContext.currentTime + 1.4) {
+      const note = pattern.notes[step % pattern.notes.length];
+      if (step % 4 === 0) scheduleNote(note / 2, nextTime, pattern.step * 3.2, 0.42, 'sine');
+      scheduleNote(note, nextTime, pattern.step * 1.75, 1, pattern.wave);
+      nextTime += pattern.step;
+      step += 1;
+    }
+  };
+  schedule();
+  timer = setInterval(schedule, 300);
+  return () => {
+    if (stopped) return;
+    stopped = true;
+    clearInterval(timer);
+    [...nodes].forEach(node => {
+      try { node.stop?.(); } catch (error) { /* already stopped */ }
+      try { node.disconnect(); } catch (error) { /* already disconnected */ }
+    });
+    try { bus.disconnect(); } catch (error) { /* already disconnected */ }
+  };
+}
+
+// Two independently panned oscillators create a real stereo binaural layer.
+// Its gain is deliberately below the melody so it remains subtle but audible.
+function startBinaural(kind, destination, level = 1) {
+  if (!audioContext || !destination) return () => {};
+  const base = { relaksasi: 174.61, fokus: 196.00, istirahat: 160.00, netral: 196.00 }[kind] || 196.00;
+  const beat = { relaksasi: 4, fokus: 6, istirahat: 3, netral: 5 }[kind] || 4;
+  const left = audioContext.createOscillator(); const right = audioContext.createOscillator();
+  const gain = audioContext.createGain(); gain.gain.value = 0.04 * level;
+  const nodes = [left, right, gain];
+  left.type = 'sine'; right.type = 'sine';
+  left.frequency.value = base; right.frequency.value = base + beat;
+  const connectStereo = (oscillator, pan) => {
+    if (audioContext.createStereoPanner) {
+      const panner = audioContext.createStereoPanner(); panner.pan.value = pan;
+      oscillator.connect(panner); panner.connect(gain); nodes.push(panner);
+    } else {
+      const merger = audioContext.createChannelMerger(2);
+      oscillator.connect(merger, 0, pan < 0 ? 0 : 1); merger.connect(gain); nodes.push(merger);
+    }
+  };
+  connectStereo(left, -1); connectStereo(right, 1);
+  gain.connect(destination); left.start(); right.start();
+  return () => {
+    nodes.forEach(node => {
+      try { node.stop?.(); } catch (error) { /* already stopped */ }
+      try { node.disconnect(); } catch (error) { /* already disconnected */ }
+    });
+  };
+}
+
+function startTone(frequency, destination, level = 1) {
+  if (!audioContext || !destination) return () => {};
+  const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
+  oscillator.type = 'sine'; oscillator.frequency.value = frequency; gain.gain.value = 0.025 * level;
+  oscillator.connect(gain); gain.connect(destination); oscillator.start();
+  return () => {
+    try { oscillator.stop(); } catch (error) { /* already stopped */ }
+    try { oscillator.disconnect(); } catch (error) { /* already disconnected */ }
+    try { gain.disconnect(); } catch (error) { /* already disconnected */ }
+  };
+}
+
+function stopNarrationMusic() {
+  const stop = narrationMusicStop; narrationMusicStop = null; narrationMusicGain = null;
+  if (stop) { try { stop(); } catch (error) { /* already stopped */ } }
+}
+
+function startNarrationMusic(category) {
+  stopNarrationMusic();
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  try {
+    if (!audioContext) audioContext = new AudioContext();
+    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    const gain = audioContext.createGain();
+    gain.gain.value = (Number(volume.value) / 100) * 0.04;
+    gain.connect(audioContext.destination); narrationMusicGain = gain;
+    const stopMelody = startMelody(musicKindForAffirmation(category), gain, 'original', 0.55);
+    narrationMusicStop = () => {
+      stopMelody();
+      try { gain.disconnect(); } catch (error) { /* already disconnected */ }
+      if (narrationMusicGain === gain) narrationMusicGain = null;
+    };
+  } catch (error) { stopNarrationMusic(); }
+}
+
+async function playAudio(kind, presetId) {
+  kind = ['relaksasi', 'fokus', 'istirahat', 'netral'].includes(kind) ? kind : 'relaksasi';
+  const requestedPreset = presetId || $('#musicPreset').value || state.musicPreset;
+  if (audioOn && currentSession === kind && currentAudioPreset === requestedPreset) { stopAudio(); return; }
+  if (audioOn) stopAudio();
+  stopNarrationMusic();
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) { toast('Browser ini tidak mendukung audio Web Audio.', true); return; }
   try {
     if (!audioContext) audioContext = new AudioContext();
     await audioContext.resume();
     masterGain = audioContext.createGain(); masterGain.gain.value = 0; masterGain.connect(audioContext.destination);
-    audioFilter = audioContext.createBiquadFilter(); audioFilter.type = 'lowpass'; audioFilter.frequency.value = 1000; audioFilter.Q.value = 0.4; audioFilter.connect(masterGain);
+    audioFilter = audioContext.createBiquadFilter(); audioFilter.type = 'lowpass'; audioFilter.Q.value = 0.4; audioFilter.connect(masterGain);
     const style = $('#audioStyle').value || state.audioStyle;
-    const musicPreset = $('#musicPreset').value || state.musicPreset;
+    const musicPreset = requestedPreset;
     const selectedFrequency = audioPresets[$('#frequencyPreset').value] || audioPresets[kind] || audioPresets.relaksasi;
-    const ambientPreset = musicPreset === 'nusantara' ? audioPresets.nusantara : (audioPresets[kind] || selectedFrequency);
-    const preset = style === 'frequency' ? selectedFrequency : ambientPreset;
-    const frequencies = style === 'frequency' ? [preset.frequency] : preset.frequencies;
-    frequencies.forEach((frequency, index) => {
-      const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
-      oscillator.type = index % 2 ? 'triangle' : 'sine'; oscillator.frequency.value = frequency;
-      gain.gain.value = (style === 'frequency' ? 0.12 : 0.18) / (index + 1);
-      oscillator.connect(gain); gain.connect(audioFilter); oscillator.start(); oscillators.push(oscillator); audioGainNodes.push(gain);
-    });
-    if (style === 'both') {
-      const frequencyOscillator = audioContext.createOscillator(); const frequencyGain = audioContext.createGain();
-      frequencyOscillator.type = 'sine'; frequencyOscillator.frequency.value = selectedFrequency.frequency; frequencyGain.gain.value = 0.06;
-      frequencyOscillator.connect(frequencyGain); frequencyGain.connect(masterGain); frequencyOscillator.start(); oscillators.push(frequencyOscillator); audioGainNodes.push(frequencyGain);
+    const ambient = ambientPreset(musicPreset);
+    audioFilter.frequency.value = ambient.filter || 1000;
+    masterGain.gain.linearRampToValueAtTime((Number(volume.value) / 100) * 0.14, audioContext.currentTime + 1.2);
+    audioOn = true; currentSession = kind; currentAudioPreset = musicPreset;
+    if (style === 'frequency') {
+      registerAudioLayer('binaural', startBinaural(kind, masterGain, 1));
+    } else {
+      registerAudioLayer('music', startMelody(kind, audioFilter, musicPreset, 1));
+      registerAudioLayer('binaural', startBinaural(kind, masterGain, 0.65));
+      if (style === 'both') registerAudioLayer('frequency', startTone(selectedFrequency.frequency, masterGain, 0.6));
     }
-    masterGain.gain.linearRampToValueAtTime((Number(volume.value) / 100) * 0.08, audioContext.currentTime + 1.2);
-    audioOn = true; currentSession = kind; state.audioStyle = style; state.musicPreset = musicPreset; state.frequencyPreset = $('#frequencyPreset').value; state.audioDuration = Number($('#audioDuration').value); state.sessions += 1;
+    state.audioStyle = style; state.musicPreset = musicPreset; state.frequencyPreset = $('#frequencyPreset').value; state.audioDuration = Number($('#audioDuration').value); state.sessions += 1;
     state.sessionRecords.push({ id: `local-${Date.now()}`, kind, started_at: new Date().toISOString() }); state.sessionRecords = state.sessionRecords.slice(-100);
     save(); renderStats(); updateAudioButtons();
-    $('#audioStatus').textContent = `Audio original ${preset.label.toLowerCase()} diputar dengan volume rendah. Bukan terapi medis.`;
+    const label = style === 'frequency' ? `Binaural ${selectedFrequency.label.toLowerCase()}` : `${ambient.name} + musik original`;
+    $('#audioStatus').textContent = `${label} untuk ${kind} diputar dengan volume rendah; binaural disisipkan pelan. Bukan terapi medis.`;
     const duration = Number($('#audioDuration').value);
     if (duration > 0) audioTimer = setTimeout(stopAudio, duration * 1000);
     if (authSession) {
@@ -414,8 +674,23 @@ async function playAudio(kind) {
   } catch (error) { toast('Audio tidak dapat diputar. Coba lagi setelah interaksi pengguna.', true); stopAudio(); }
 }
 
-$$('[data-session]').forEach(button => button.addEventListener('click', () => playAudio(button.dataset.session)));
-$('#playAudio').addEventListener('click', () => playAudio($('#frequencyPreset').value));
+$$('[data-session]').forEach(button => button.addEventListener('click', () => {
+  const select = button.closest('.session-card')?.querySelector('[data-session-select]');
+  playAudio(button.dataset.session, select?.value || state.musicPreset);
+}));
+$$('[data-session-select]').forEach(select => select.addEventListener('change', () => {
+  if (audioOn) stopAudio(); state.musicPreset = select.value; save();
+}));
+$('#audioLibraryFilters').addEventListener('click', event => {
+  const button = event.target.closest('[data-audio-category]');
+  if (!button) return;
+  audioLibraryCategory = button.dataset.audioCategory; renderAudioLibrary();
+});
+$('#audioLibraryList').addEventListener('click', event => {
+  const button = event.target.closest('[data-audio-preset]');
+  if (button) playAudio(button.dataset.audioKind, button.dataset.audioPreset);
+});
+$('#playAudio').addEventListener('click', () => playAudio($('#frequencyPreset').value, $('#musicPreset').value));
 $('#stopAudio').addEventListener('click', stopAudio);
 ['audioStyle', 'musicPreset', 'frequencyPreset', 'audioDuration'].forEach(id => $(`#${id}`).addEventListener('change', () => { if (audioOn) stopAudio(); state.audioStyle = $('#audioStyle').value; state.musicPreset = $('#musicPreset').value; state.frequencyPreset = $('#frequencyPreset').value; state.audioDuration = Number($('#audioDuration').value); save(); }));
 document.addEventListener('visibilitychange', () => { if (document.hidden && audioOn) stopAudio(); });
@@ -541,42 +816,136 @@ function renderChatStatusOnly() { $('#companionMode').textContent = authSession 
 $('#chatForm').addEventListener('submit', event => { event.preventDefault(); sendCompanion($('#companionInput').value); });
 $$('.quick-prompt').forEach(button => button.addEventListener('click', () => { $('#companionInput').value = button.textContent; sendCompanion(button.textContent); }));
 
+let speechRunId = 0;
+let speechPauseTimer = null;
+
+function speechSupported() {
+  return 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+}
+
+function voiceRank(voice) {
+  // This is only a device-voice heuristic; it cannot certify a natural or whisper-like voice.
+  const name = String(voice.name || '').toLowerCase();
+  let rank = voice.localService ? 2 : 0;
+  if (/natural|neural|premium|enhanced|whisper|bisik|soft/.test(name)) rank += 1;
+  return rank;
+}
+
+function voiceChoices() {
+  const indonesian = availableVoices.filter(voice => (voice.lang || '').toLowerCase().startsWith('id'));
+  const pool = indonesian.length ? indonesian : availableVoices;
+  return [...pool].sort((a, b) => voiceRank(b) - voiceRank(a));
+}
+
+function selectedVoice(selector) {
+  const rawVoice = $(selector)?.value;
+  const choices = voiceChoices();
+  if (rawVoice === 'auto') return choices[0] || null;
+  const rawVoiceIndex = rawVoice || '';
+  const index = rawVoiceIndex === '' ? null : Number(rawVoiceIndex);
+  return index !== null && Number.isInteger(index) && choices[index] ? choices[index] : null;
+}
+
 function populateVoiceOptions() {
   const select = $('#voiceSelect');
+  const affirmationSelect = $('#affirmationVoiceSelect');
   const speak = $('#speakCompanion');
   const stop = $('#stopSpeaking');
-  if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
-    select.disabled = true; speak.disabled = true; stop.disabled = true;
-    $('#voiceStatus').textContent = 'Web Speech API tidak tersedia di browser ini; jawaban tetap dapat dibaca.';
+  if (!speechSupported()) {
+    [select, affirmationSelect, speak, stop, $('#stopAffirmationVoice'), $('#stopSurpriseVoice')].filter(Boolean).forEach(element => { element.disabled = true; });
+    $('#voiceStatus').textContent = 'Web Speech API tidak tersedia di browser ini; jawaban dan bimbingan tetap dapat dibaca.';
+    if ($('#affirmationVoiceStatus')) $('#affirmationVoiceStatus').textContent = 'Suara perangkat tidak tersedia; langkah bimbingan tetap dapat dibaca.';
     return;
   }
-  availableVoices = window.speechSynthesis.getVoices();
-  const indonesian = availableVoices.filter(voice => voice.lang.toLowerCase().startsWith('id'));
-  const choices = indonesian.length ? indonesian : availableVoices;
-  select.innerHTML = `<option value="">Suara sistem default${indonesian.length ? '' : ' (tidak ada suara Indonesia terdeteksi)'}</option>` + choices.map((voice, index) => `<option value="${index}">${esc(voice.name)} · ${esc(voice.lang)}</option>`).join('');
-  select.disabled = false; speak.disabled = false; stop.disabled = false;
-  $('#voiceStatus').textContent = indonesian.length ? 'Suara Indonesia tersedia dan diprioritaskan.' : 'Suara Indonesia tidak terdeteksi; gunakan suara sistem atau pilih suara yang tersedia.';
+  try { availableVoices = window.speechSynthesis.getVoices() || []; }
+  catch (error) { availableVoices = []; }
+  const indonesian = availableVoices.filter(voice => (voice.lang || '').toLowerCase().startsWith('id'));
+  const choices = voiceChoices();
+  const options = `<option value="auto">Suara perangkat rekomendasi</option><option value="">Suara sistem default${indonesian.length ? '' : ' (tidak ada suara Indonesia terdeteksi)'}</option>` + choices.map((voice, index) => `<option value="${index}">${esc(voice.name)} · ${esc(voice.lang)}</option>`).join('');
+  [select, affirmationSelect].filter(Boolean).forEach(element => {
+    const firstPopulation = !element.dataset.voiceInitialized;
+    const previous = element.value;
+    const previousIsValid = [...element.options].some(option => option.value === previous);
+    element.innerHTML = options;
+    element.value = firstPopulation && element === affirmationSelect ? 'auto' : (previousIsValid ? previous : 'auto');
+    element.dataset.voiceInitialized = 'true';
+    element.disabled = false;
+  });
+  [speak, stop, $('#stopAffirmationVoice'), $('#stopSurpriseVoice')].filter(Boolean).forEach(element => { element.disabled = false; });
+  $('#voiceStatus').textContent = indonesian.length ? 'Suara Indonesia tersedia; rekomendasi memakai suara lokal terbaik yang terdeteksi.' : 'Suara Indonesia tidak terdeteksi; pilih suara yang tersedia di perangkat.';
+  if ($('#affirmationVoiceStatus')) $('#affirmationVoiceStatus').textContent = 'Frasa dipecah menjadi klausa dengan jeda 2,5 detik. Rate, pitch, dan volume narasi diturunkan menjadi 0,72/0,78/0,55 untuk suara lebih lembut; musik latar juga diturunkan. Kualitas suara bergantung pada perangkat.';
+}
+
+function stopSpeech(statusSelector, message = 'Pembacaan dihentikan.') {
+  speechRunId += 1;
+  clearTimeout(speechPauseTimer); speechPauseTimer = null;
+  if (speechSupported()) window.speechSynthesis.cancel();
+  stopNarrationMusic();
+  const status = $(statusSelector);
+  if (status) status.textContent = message;
+}
+
+function speakSegments(segments, { rate = 0.82, pitch = 0.95, volume = 0.85, statusSelector = '#voiceStatus', voiceSelector = '#voiceSelect', label = 'SwarA', onStart = null, onComplete = null, onError = null } = {}) {
+  if (!speechSupported()) { toast('Suara tidak didukung browser ini; gunakan teks bimbingan.', true); return; }
+  if (!segments.length) return;
+  stopSpeech(statusSelector, `${label} disiapkan…`);
+  const runId = ++speechRunId;
+  const status = $(statusSelector);
+  let index = 0;
+  const finish = () => {
+    if (status) status.textContent = 'Pembacaan selesai.';
+    if (onComplete) onComplete();
+  };
+  const speakNext = () => {
+    if (runId !== speechRunId) return;
+    if (index >= segments.length) { finish(); return; }
+    const segment = segments[index++];
+    const utterance = new window.SpeechSynthesisUtterance(segment.text);
+    utterance.lang = 'id-ID'; utterance.rate = rate; utterance.pitch = pitch; utterance.volume = volume;
+    const voice = selectedVoice(voiceSelector); if (voice) utterance.voice = voice;
+    utterance.onstart = () => { if (runId === speechRunId && status) status.textContent = `${label} sedang berbicara…`; };
+    utterance.onend = () => {
+      if (runId !== speechRunId) return;
+      if (index < segments.length) {
+        if (status) status.textContent = 'Jeda panjang…';
+        speechPauseTimer = setTimeout(speakNext, segment.pauseAfter ?? 700);
+      } else finish();
+    };
+    utterance.onerror = () => {
+      if (runId !== speechRunId) return;
+      if (status) status.textContent = 'Pembacaan tidak dapat dimulai; gunakan teks bimbingan.';
+      if (onError) onError(); else if (onComplete) onComplete();
+    };
+    window.speechSynthesis.speak(utterance);
+  };
+  if (onStart) onStart();
+  speakNext();
 }
 
 function speakLastReply() {
-  if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') { toast('Suara tidak didukung browser ini.', true); return; }
   if (!lastBotReply) { toast('Kirim pesan ke SwarA terlebih dahulu.', true); return; }
-  window.speechSynthesis.cancel();
-  const utterance = new window.SpeechSynthesisUtterance(lastBotReply);
-  utterance.lang = 'id-ID'; utterance.rate = 0.92; utterance.pitch = 1;
-  const rawVoiceIndex = $('#voiceSelect').value;
-  const index = rawVoiceIndex === '' ? null : Number(rawVoiceIndex);
-  const indonesian = availableVoices.filter(voice => voice.lang.toLowerCase().startsWith('id'));
-  const choices = indonesian.length ? indonesian : availableVoices;
-  if (index !== null && Number.isInteger(index) && choices[index]) utterance.voice = choices[index];
-  utterance.onstart = () => { $('#voiceStatus').textContent = 'SwarA sedang berbicara…'; };
-  utterance.onend = () => { $('#voiceStatus').textContent = 'Pembacaan selesai.'; };
-  utterance.onerror = () => { $('#voiceStatus').textContent = 'Pembacaan tidak dapat dimulai; gunakan teks jawaban.'; };
-  window.speechSynthesis.speak(utterance);
+  speakSegments([{ text: lastBotReply, pauseAfter: 0 }], { rate: 0.88, pitch: 1, volume: 0.9, statusSelector: '#voiceStatus', voiceSelector: '#voiceSelect', label: 'SwarA' });
+}
+
+function speakAffirmation(id, statusSelector = '#affirmationVoiceStatus') {
+  const item = affirmations.find(entry => entry.id === id);
+  if (!item) { toast('Afirmasi tidak ditemukan.', true); return; }
+  // Practical guidance comes first; the affirmation is spoken at the end.
+  // Phrase-level pauses are defined in guidanceSegments().
+  const segments = guidanceSegments(item);
+  speakSegments(segments, {
+    rate: 0.72, pitch: 0.78, volume: 0.55, statusSelector,
+    voiceSelector: $('#affirmationVoiceSelect') ? '#affirmationVoiceSelect' : '#voiceSelect', label: 'Bimbingan SwarA',
+    onStart: () => startNarrationMusic(item.category),
+    onComplete: stopNarrationMusic,
+    onError: stopNarrationMusic,
+  });
 }
 
 $('#speakCompanion').addEventListener('click', speakLastReply);
-$('#stopSpeaking').addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); $('#voiceStatus').textContent = 'Pembacaan suara dihentikan.'; });
+$('#stopSpeaking').addEventListener('click', () => stopSpeech('#voiceStatus', 'Pembacaan suara dihentikan.'));
+$('#stopAffirmationVoice')?.addEventListener('click', () => stopSpeech('#affirmationVoiceStatus', 'Bimbingan afirmasi dihentikan.'));
+$('#stopSurpriseVoice')?.addEventListener('click', () => stopSpeech('#surpriseVoiceStatus', 'Bimbingan kejutan dihentikan.'));
 if ('speechSynthesis' in window) window.speechSynthesis.addEventListener?.('voiceschanged', populateVoiceOptions);
 
 // Supabase Auth REST is used only when the backend publishes its public config.
@@ -654,7 +1023,7 @@ function mergeRemoteData(remote) {
   state.journal = [...journalMap.values()].slice(-100);
   state.sessionRecords = [...state.sessionRecords, ...(remote.sessions || [])].slice(-100);
   state.sessions = Math.max(state.sessions, (remote.sessions || []).length);
-  state.affirmations = [...new Set([...state.affirmations, ...(remote.completions || []).map(item => item.affirmation_key)])];
+  state.affirmations = [...new Set([...state.affirmations, ...(remote.completions || []).map(item => item.affirmation_key)])].slice(-500);
   save();
 }
 
@@ -727,7 +1096,7 @@ $('#deleteData').addEventListener('click', async () => {
 });
 
 async function initialize() {
-  renderFilters(); renderAffirmations(); renderLiteracy(); renderJournal(); renderStats(); renderChat(); renderAuth(); updateVolumeLabel(); updateAudioButtons(); populateVoiceOptions();
+  renderAudioCatalog(); renderFilters(); renderAffirmations(); renderLiteracy(); renderJournal(); renderStats(); renderChat(); renderAuth(); renderSurprise(); updateVolumeLabel(); updateAudioButtons(); populateVoiceOptions();
   $('#audioStyle').value = state.audioStyle; $('#musicPreset').value = state.musicPreset; $('#frequencyPreset').value = state.frequencyPreset; $('#audioDuration').value = String(state.audioDuration);
   await loadRuntimeConfig(); renderAuth();
   if (authSession) await loadRemoteData();

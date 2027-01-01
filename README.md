@@ -2,7 +2,7 @@
 
 Paket kerja untuk integrasi manual ke repository GitHub `Swara-Kesadaran`. Nama companion: **SwarA**. Tagline: *Suara, afirmasi, dan refleksi untuk kesadaran harian.*
 
-**Scope fase ini: Web App/PWA.** APK/Android/Play Store ditunda untuk rilis awal dan bukan bagian dari deliverable web saat ini; lihat `docs/release-scope.md`.
+**Scope fase web: Web App/PWA.** Play Store ditunda; wrapper WebView Android untuk GitHub Releases disiapkan sebagai artefak native terpisah dan bukan bagian dari deliverable web. Lihat `docs/release-scope.md`.
 
 ## Isi paket utama
 
@@ -18,14 +18,19 @@ apps/web/privacy.html / terms.html          # Draf dokumen operasional
 apps/web/assets/                            # Kartu afirmasi HP/cetak
 apps/api/server.js                          # Backend Express + Supabase + companion AI
 apps/api/test/app.test.js                   # Tes runtime API dengan mock
+apps/web/test_ui.py                         # Smoke browser + katalog/kejutan
 apps/web/test_remote_ui.py                  # Integrasi browser Auth/API mock
 apps/web/test_accessibility.py              # Audit aksesibilitas terarah
 apps/web/test_offline.py                    # Uji PWA offline shell
+apps/web/test_narration.py                  # Uji jeda, intonasi, musik konteks, dan pembatalan suara mock
+apps/web/test_audio.py                      # Render offline musik original + binaural stereo
 apps/api/.env.example                       # Konfigurasi tanpa kredensial
 deploy/                                     # Bundle text-only untuk Vercel
 content/universal.json                      # Empat refleksi universal original disetujui
 content/drafts.json                         # Enam draft paraphrase read-only, termasuk Primbon Jawa
 content/literasi.schema.json                # Skema konten/atribusi/audio/review
+content/affirmations.json                   # 300 afirmasi original: 25 untuk 12 kategori
+content/audio_catalog.json                  # 12 ambient original Web Audio
 content/license_vault.json                  # Inventaris lisensi/review read-only
 supabase/migrations/001_initial_schema.sql  # Baseline SQL untuk ditinjau
 docs/                                       # Arsitektur, privasi, safety, lisensi, sumber, rilis
@@ -57,17 +62,21 @@ Buka `http://localhost:4000`. Mode lokal tetap tersedia tanpa akun. Mode akun op
 ## Fitur yang tersedia
 
 - Beranda, Memory Garden, niat harian, Ritual Reset Rumah & Usaha, dan latihan napas.
-- Afirmasi original universal dengan tiga mode atribusi dan aksi nyata.
+- Afirmasi original universal dengan tiga mode atribusi, aksi nyata, dan **25 afirmasi untuk setiap 12 kategori** (300 teks unik; ID lama tetap dipertahankan).
+- Bimbingan affirmasi SwarA dimulai dengan sapaan personal, lalu napas dan aksi kecil, serta mengulangi afirmasi di akhir dengan **jeda 2,5 detik di antara frasa/klausa dan langkah**. Rate, pitch, dan volume narasi diturunkan menjadi **0,72 / 0,78 / 0,55** untuk suara yang lebih pelan; musik original sesuai kategori juga dibuat lebih rendah. Rekomendasi default memakai suara lokal Indonesia terbaik yang terdeteksi. Kualitas natural/berbisik bergantung pada suara perangkat. Ini bukan rekaman atau konfigurasi AI/TTS baru; teks tetap tersedia jika suara tidak tersedia.
 - Literasi lintas tradisi: empat refleksi universal original disetujui; enam paraphrase tetap read-only—lima dengan `needs_cultural_review` dan satu Primbon Jawa dengan `needs_source_review`—tanpa affirmasi publik.
 - Jurnal refleksi lokal, ekspor, dan penghapusan data.
-- Sound & Breath Studio: ambient original buatan Web Audio, preset pentatonik Nusantara original (inspirasi, bukan rekaman adat), preset frekuensi, volume rendah, dan durasi otomatis. Ini bukan hipnoterapi/terapi medis dan tidak menjanjikan perubahan gelombang otak atau penyembuhan.
+- Sound & Breath Studio: **12 ambient original buatan Web Audio**, masing-masing tersedia untuk relaksasi, fokus, dan istirahat; melodi generative original dengan binaural stereo pelan di bawah musik, mode binaural saja, preset pentatonik Nusantara original (inspirasi, bukan rekaman adat), preset frekuensi, volume rendah, dan durasi otomatis. Katalog dapat difilter dan dipilih dari setiap kartu sesi. Ini bukan hipnoterapi/terapi medis dan tidak menjanjikan perubahan gelombang otak atau penyembuhan.
+- Kejutan SwarA di beranda: afirmasi dan ambient acak yang dapat diganti, dibimbing suaranya, atau dibuka di studio tanpa pemutaran otomatis.
 - SwarA companion: fallback offline rule-based; backend AI opsional melalui provider kompatibel Chat Completions. Mode multi-agent opsional menjalankan safety classifier lalu guide agent. Voice companion memakai Web Speech API dengan prioritas suara Indonesia perangkat. Memori hanya digunakan dengan consent dan hanya ringkasan `companion_memory`, bukan jurnal mentah.
 - Backend: autentikasi bearer, RLS, validasi, security headers, CORS allowlist opsional, rate limit, export/delete data.
 
 ## Pengujian yang sudah dilakukan
 
-- `npm test` di `apps/api` dan bundle `deploy/`: **13/13 lulus** dengan Supabase/AI mock, termasuk multi-agent safety→guide, eskalasi krisis lokal, validasi body, validasi `sleep_hours`, aktivasi goal, dan penghapusan goal/affirmasi yang ter-scope user.
-- Browser Playwright/Chromium: navigasi, modal, jurnal, companion, Web Audio, reset, literasi, dan privasi lulus tanpa error console.
+- `npm test` di `apps/api` dan bundle `deploy/`: **14/14 lulus** dengan Supabase/AI mock, termasuk 300 riwayat affirmasi (limit 500), sesi `netral`, multi-agent safety→guide, eskalasi krisis lokal, validasi body, validasi `sleep_hours`, aktivasi goal, dan penghapusan goal/affirmasi yang ter-scope user.
+- Browser Playwright/Chromium: navigasi, modal, jurnal, companion, Web Audio, 300 affirmasi/25 per kategori, 12 preset audio, filter, reset, kejutan, literasi, dan privasi lulus tanpa error console.
+- `test_narration.py`: rate/volume/pitch, bahasa `id-ID`, urutan langkah, jeda 2,5 detik, musik konteks, dan pembatalan callback suara lulus dengan speech engine mock.
+- `test_audio.py`: render offline membuktikan melodi original non-senyap dan binaural stereo memiliki perbedaan kanal; pemetaan musik kategori juga lulus.
 - Integrasi browser dengan Auth/API mock lulus untuk consent, chat multi-agent, jurnal, tujuan, afirmasi, audio, dan penghapusan data; pengosongan niat dan pembatalan affirmasi ikut diverifikasi.
 - Audit aksesibilitas terarah lulus untuk nama field, dialog, focus trap, pengembalian fokus, navigasi mobile, dan overflow; PWA offline shell lulus tanpa cache API.
 - Static checks: HTML ID/referensi, JavaScript syntax, JSON, SVG, dan bundle deploy.
