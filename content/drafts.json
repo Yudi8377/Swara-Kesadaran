@@ -110,5 +110,33 @@
     },
     "reviewStatus": "needs_cultural_review",
     "notes": "Paraphrase, bukan kutipan dari terjemahan USCCB. Perlu review oleh praktisi atau pakar Kristen."
+  },
+  {
+    "id": "tao-te-ching-8",
+    "tradition": "Taoisme / Tiongkok",
+    "contentType": "paraphrase_with_source",
+    "theme": "Kebaikan seperti air dan kerendahan hati",
+    "source": {
+      "title": "Tao Teh King",
+      "reference": "Tao Te Ching 8",
+      "url": "https://www.gutenberg.org/files/216/216-h/216-h.htm",
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Project Gutenberg license applies to source text; review before direct quotation"
+    },
+    "summary": "Bagian ini membandingkan kebajikan tertinggi dengan air: memberi manfaat tanpa berusaha mendominasi dan memilih tempat rendah.",
+    "affirmation": "Saya memilih kebaikan yang rendah hati, sabar, dan bermanfaat.",
+    "attribution": {
+      "alwaysShow": true,
+      "showInAffirmation": true,
+      "showInLiteracy": true
+    },
+    "audio": {
+      "style": "Ambient reflektif original",
+      "originalOrLicense": "Original, belum diproduksi",
+      "frequencyPreset": "relaksasi",
+      "notes": "Bukan rekaman atau melodi suci; hanya inspirasi suasana."
+    },
+    "reviewStatus": "needs_cultural_review",
+    "notes": "Paraphrase, bukan kutipan dari terjemahan James Legge. Perlu review oleh praktisi atau pakar Taoisme."
   }
 ]

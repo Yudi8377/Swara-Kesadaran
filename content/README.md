@@ -2,7 +2,7 @@
 
 `literasi.schema.json` adalah skema untuk entri literasi, affirmasi, atribusi, audio, dan status review.
 
-Belum ada entri tradisi spesifik yang diaktifkan. `drafts.json` berisi empat draft paraphrase dengan rujukan untuk Islam, Buddha, Hindu, dan Kristen; semuanya berstatus `needs_cultural_review` dan belum ditampilkan di aplikasi. Setiap entri baru harus melalui verifikasi sumber, konteks budaya, hak kutipan, dan review sebelum publikasi. Primbon Nusantara belum memiliki entri karena memerlukan rujukan lokal dan reviewer yang memahami konteksnya.
+Belum ada entri tradisi spesifik yang diaktifkan. `drafts.json` berisi lima draft paraphrase dengan rujukan untuk Islam, Buddha, Hindu, Kristen, dan Taoisme/Tiongkok; semuanya berstatus `needs_cultural_review` dan belum ditampilkan di aplikasi. Setiap entri baru harus melalui verifikasi sumber, konteks budaya, hak kutipan, dan review sebelum publikasi. Primbon Nusantara belum memiliki entri karena memerlukan rujukan lokal dan reviewer yang memahami konteksnya.
 
 Jenis konten yang didukung:
 
