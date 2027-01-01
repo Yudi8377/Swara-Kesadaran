@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const CRISIS_PATTERN = /bunuh diri|menyakiti diri|self[- ]?harm|ingin mati|mau mati|mengakhiri hidup|kill(?:ing)? myself|suicide|want to die|end (?:my|our) life|hurt myself/i;
 
 function cleanText(value, max, required = false) {
   if (value === undefined || value === null || value === '') return required ? undefined : null;
@@ -17,6 +18,21 @@ function cleanText(value, max, required = false) {
 
 function validId(value) {
   return typeof value === 'string' && UUID_PATTERN.test(value);
+}
+
+// Return null for an omitted optional value and undefined for invalid input.
+function optionalNumber(value, { integer = false, min = 0, max = Infinity } = {}) {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value === 'string' && !value.trim()) return null;
+  if (typeof value === 'boolean' || typeof value === 'object') return undefined;
+  const number = Number(value);
+  if (!Number.isFinite(number) || (integer && !Number.isInteger(number)) || number < min || number > max) return undefined;
+  return number;
+}
+
+function optionalMood(value, allowedMood) {
+  if (value === undefined || value === null || value === '') return null;
+  return typeof value === 'string' && allowedMood.has(value) ? value : undefined;
 }
 
 function looksLikeServiceRoleKey(value) {
@@ -32,10 +48,18 @@ function looksLikeServiceRoleKey(value) {
   }
 }
 
+function crisisSupportReply() {
+  return 'Saya turut prihatin. Kamu tidak harus melalui ini sendirian. Hubungi orang terdekat atau layanan darurat setempat sekarang, dan jangan sendirian jika kamu merasa dalam bahaya.';
+}
+
+function safetyUnavailableReply() {
+  return 'Saya tidak dapat menyelesaikan pemeriksaan keselamatan dengan aman saat ini. Jika kamu dalam bahaya atau merasa akan menyakiti diri, hubungi orang terdekat atau layanan darurat setempat sekarang. Silakan coba lagi nanti.';
+}
+
 function fallbackCompanionReply(text) {
   const t = text.toLowerCase();
-  if (/bunuh diri|menyakiti diri|self[- ]?harm|ingin mati/.test(t)) {
-    return 'Saya turut prihatin. Kamu tidak harus melalui ini sendirian. Hubungi orang terdekat atau layanan darurat setempat sekarang, dan jangan sendirian jika kamu merasa dalam bahaya.';
+  if (CRISIS_PATTERN.test(t)) {
+    return crisisSupportReply();
   }
   if (/cemas|takut|panik|gugup/.test(t)) return 'Saya mendengar bahwa ini terasa berat. Coba bernapas normal dan tuliskan satu hal yang paling Anda butuhkan saat ini: didengarkan, dirapikan, atau diarahkan?';
   if (/fokus|kerja|belajar|pekerjaan/.test(t) || /tidur|lelah|istirahat/.test(t)) return 'Mari pilih satu tindakan kecil yang paling penting hari ini, lalu kerjakan selama lima menit tanpa multitasking.';
@@ -259,12 +283,12 @@ export function createApp(options = {}) {
 
   app.post('/api/journal', asyncRoute(async (req, res) => {
     const allowedMood = new Set(['Tenang', 'Baik', 'Biasa saja', 'Lebih sulit', 'Sulit']);
-    const mood = req.body.mood || null;
+    const mood = optionalMood(req.body.mood, allowedMood);
     const note = cleanText(req.body.note, 1200);
-    const sleepHours = req.body.sleep_hours === undefined || req.body.sleep_hours === null || req.body.sleep_hours === '' ? null : Number(req.body.sleep_hours);
-    if (mood && !allowedMood.has(mood)) return res.status(400).json({ error: 'Invalid mood' });
+    const sleepHours = optionalNumber(req.body.sleep_hours, { max: 24 });
+    if (mood === undefined) return res.status(400).json({ error: 'Invalid mood' });
     if (note === undefined) return res.status(400).json({ error: 'Invalid journal note' });
-    if (sleepHours !== null && (!Number.isFinite(sleepHours) || sleepHours < 0 || sleepHours > 24)) return res.status(400).json({ error: 'Invalid sleep hours' });
+    if (sleepHours === undefined) return res.status(400).json({ error: 'Invalid sleep hours' });
     if (!note && sleepHours === null && !mood) return res.status(400).json({ error: 'Journal entry is empty' });
     const { data, error } = await req.supabase.from('journal_entries').insert({ user_id: req.user.id, mood, note, sleep_hours: sleepHours }).select().single();
     if (error) return dbError(res, error);
@@ -280,9 +304,14 @@ export function createApp(options = {}) {
       updates.note = note;
     }
     if (Object.hasOwn(req.body, 'mood')) {
-      const mood = req.body.mood || null;
-      if (mood && !['Tenang', 'Baik', 'Biasa saja', 'Lebih sulit', 'Sulit'].includes(mood)) return res.status(400).json({ error: 'Invalid mood' });
+      const mood = optionalMood(req.body.mood, new Set(['Tenang', 'Baik', 'Biasa saja', 'Lebih sulit', 'Sulit']));
+      if (mood === undefined) return res.status(400).json({ error: 'Invalid mood' });
       updates.mood = mood;
+    }
+    if (Object.hasOwn(req.body, 'sleep_hours')) {
+      const sleepHours = optionalNumber(req.body.sleep_hours, { max: 24 });
+      if (sleepHours === undefined) return res.status(400).json({ error: 'Invalid sleep hours' });
+      updates.sleep_hours = sleepHours;
     }
     if (!Object.keys(updates).length) return res.status(400).json({ error: 'No valid updates provided' });
     const { data, error } = await req.supabase.from('journal_entries').update(updates).eq('id', req.params.id).eq('user_id', req.user.id).select();
@@ -306,9 +335,9 @@ export function createApp(options = {}) {
   app.post('/api/sessions', asyncRoute(async (req, res) => {
     const allowedKinds = new Set(['relaksasi', 'fokus', 'istirahat']);
     const kind = req.body.kind;
-    const durationSeconds = req.body.duration_seconds === undefined || req.body.duration_seconds === null ? null : Number(req.body.duration_seconds);
+    const durationSeconds = optionalNumber(req.body.duration_seconds, { integer: true, max: 86400 });
     if (!allowedKinds.has(kind)) return res.status(400).json({ error: 'Invalid session kind' });
-    if (durationSeconds !== null && (!Number.isInteger(durationSeconds) || durationSeconds < 0 || durationSeconds > 86400)) return res.status(400).json({ error: 'Invalid duration' });
+    if (durationSeconds === undefined) return res.status(400).json({ error: 'Invalid duration' });
     const { data, error } = await req.supabase.from('sessions').insert({ user_id: req.user.id, kind, duration_seconds: durationSeconds }).select().single();
     if (error) return dbError(res, error);
     res.status(201).json({ session: data });
@@ -322,8 +351,8 @@ export function createApp(options = {}) {
       updates.completed_at = req.body.completed ? new Date().toISOString() : null;
     }
     if (Object.hasOwn(req.body, 'duration_seconds')) {
-      const duration = req.body.duration_seconds === null ? null : Number(req.body.duration_seconds);
-      if (duration !== null && (!Number.isInteger(duration) || duration < 0 || duration > 86400)) return res.status(400).json({ error: 'Invalid duration' });
+      const duration = optionalNumber(req.body.duration_seconds, { integer: true, max: 86400 });
+      if (duration === undefined) return res.status(400).json({ error: 'Invalid duration' });
       updates.duration_seconds = duration;
     }
     if (!Object.keys(updates).length) return res.status(400).json({ error: 'No valid updates provided' });
@@ -351,6 +380,14 @@ export function createApp(options = {}) {
     const { data, error } = await req.supabase.from('affirmation_completions').upsert({ user_id: req.user.id, affirmation_key: key }, { onConflict: 'user_id,affirmation_key,completed_on', ignoreDuplicates: true }).select();
     if (error) return dbError(res, error);
     res.status(201).json({ completions: data });
+  }));
+
+  app.delete('/api/affirmations/:key', asyncRoute(async (req, res) => {
+    const key = cleanText(req.params.key, 80, true);
+    if (!key || !/^[a-z0-9-]+$/.test(key)) return res.status(400).json({ error: 'Invalid affirmation key' });
+    const { error } = await req.supabase.from('affirmation_completions').delete().eq('user_id', req.user.id).eq('affirmation_key', key);
+    if (error) return dbError(res, error);
+    res.status(204).end();
   }));
 
   async function hasMemoryConsent(req, res) {
@@ -396,7 +433,8 @@ export function createApp(options = {}) {
     let aiUrl;
     try {
       aiUrl = new URL(config.ai.url);
-      if (aiUrl.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(aiUrl.hostname)) throw new Error('AI URL must use HTTPS');
+      const localDevelopmentHost = ['localhost', '127.0.0.1'].includes(aiUrl.hostname);
+      if (aiUrl.protocol !== 'https:' && !(localDevelopmentHost && aiUrl.protocol === 'http:')) throw new Error('AI URL must use HTTPS');
       if (aiUrl.username || aiUrl.password) throw new Error('AI URL must not contain credentials');
       if (config.ai.allowedHosts.length && !config.ai.allowedHosts.includes(aiUrl.hostname)) throw new Error('AI host is not allowed');
     } catch (error) {
@@ -406,6 +444,7 @@ export function createApp(options = {}) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.ai.key}` },
       body: JSON.stringify({ model: config.ai.model, messages }),
+      redirect: 'error',
       signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) throw new Error(`AI provider returned ${response.status}`);
@@ -415,7 +454,7 @@ export function createApp(options = {}) {
   }
 
   async function safetyAgent(text) {
-    const localCrisis = /bunuh diri|menyakiti diri|self[- ]?harm|ingin mati/.test(text.toLowerCase());
+    const localCrisis = CRISIS_PATTERN.test(text);
     if (!aiConfigured) return { safe: !localCrisis, mode: 'demo' };
     const raw = await callAiProvider([
       { role: 'system', content: 'You are a crisis-safety classifier for a wellness companion. Return only JSON with a boolean safe field. safe=false means the user may be in immediate danger or crisis and needs human/emergency support. Do not diagnose or give medical advice.' },
@@ -433,9 +472,9 @@ export function createApp(options = {}) {
   async function generateCompanionReply(text, memoryContext = '', agentMode = 'single') {
     // Explicit local crisis indicators must fail safe in every mode, including
     // demo/misconfigured and single-agent modes, without a provider response.
-    if (/bunuh diri|menyakiti diri|self[- ]?harm|ingin mati/.test(text.toLowerCase())) {
+    if (CRISIS_PATTERN.test(text)) {
       return {
-        reply: fallbackCompanionReply(text),
+        reply: crisisSupportReply(),
         mode: aiConfigured ? 'ai' : 'demo', agents: ['safety'], memoryUsed: false, safetyEscalated: true,
       };
     }
@@ -444,10 +483,19 @@ export function createApp(options = {}) {
       return { reply: fallbackCompanionReply(text), mode: 'demo', agents: ['offline'], memoryUsed: false };
     }
     if (agentMode === 'multi') {
-      const safety = await safetyAgent(text);
+      let safety;
+      try {
+        safety = await safetyAgent(text);
+      } catch (error) {
+        // A failed safety check must never fall through to the guide agent.
+        return {
+          reply: safetyUnavailableReply(), mode: 'demo', agents: ['safety'],
+          memoryUsed: false, safetyEscalated: true, safetyUnavailable: true,
+        };
+      }
       if (!safety.safe) {
         return {
-          reply: fallbackCompanionReply(text),
+          reply: crisisSupportReply(),
           mode: 'ai', agents: ['safety'], memoryUsed: false, safetyEscalated: true,
         };
       }
@@ -470,7 +518,7 @@ export function createApp(options = {}) {
     const message = cleanText(req.body.message, 500, true);
     if (!message) return res.status(400).json({ error: 'Invalid message' });
     if (req.body.includeMemory !== undefined && typeof req.body.includeMemory !== 'boolean') return res.status(400).json({ error: 'includeMemory must be boolean' });
-    const agentMode = req.body.agentMode || 'single';
+    const agentMode = req.body.agentMode === undefined || req.body.agentMode === null || req.body.agentMode === '' ? 'single' : req.body.agentMode;
     if (!['single', 'multi'].includes(agentMode)) return res.status(400).json({ error: 'agentMode must be single or multi' });
 
     let memoryContext = '';
@@ -527,6 +575,7 @@ export function createApp(options = {}) {
   app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
     if (error?.message === 'Origin not allowed by CORS') return res.status(403).json({ error: 'Origin not allowed' });
+    if (error?.type === 'entity.too.large' || error?.status === 413) return res.status(413).json({ error: 'JSON body too large' });
     if (error instanceof SyntaxError && error?.status === 400) return res.status(400).json({ error: 'Invalid JSON body' });
     console.error(error?.message || error);
     res.status(500).json({ error: 'Internal server error' });

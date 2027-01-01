@@ -20,6 +20,8 @@ requests_seen = []
 
 
 def fulfill(route, payload, status=200):
+    if status == 204:
+        return route.fulfill(status=204, body="")
     route.fulfill(status=status, content_type="application/json", body=json.dumps(payload))
 
 
@@ -47,6 +49,10 @@ with sync_playwright() as playwright:
             return fulfill(route, {"goals": []})
         if path == "/api/goals" and method == "POST":
             return fulfill(route, {"goal": {"id": GOAL_ID, "title": body["title"], "active": True}}, 201)
+        if path == f"/api/goals/{GOAL_ID}" and method == "PATCH":
+            return fulfill(route, {"goals": [{"id": GOAL_ID, "title": body["title"], "active": body.get("active", True)}]})
+        if path == f"/api/goals/{GOAL_ID}" and method == "DELETE":
+            return fulfill(route, None, 204)
         if path == "/api/journal" and method == "GET":
             return fulfill(route, {"entries": []})
         if path == "/api/journal" and method == "POST":
@@ -59,7 +65,15 @@ with sync_playwright() as playwright:
             return fulfill(route, {"completions": []})
         if path == "/api/affirmations" and method == "POST":
             return fulfill(route, {"completions": []}, 201)
+        if path.startswith("/api/affirmations/") and method == "DELETE":
+            return fulfill(route, None, 204)
         if path == "/api/companion/chat" and method == "POST":
+            if body.get("message") == "uji classifier gagal":
+                # Invalid successful payload exercises the same safe fallback path
+                # without intentionally generating a browser console error.
+                return fulfill(route, {"error": "AI unavailable"})
+            if body.get("message") == "uji krisis classifier":
+                return fulfill(route, {"reply": "Hubungi layanan darurat uji", "mode": "ai", "safetyEscalated": True})
             return fulfill(route, {"reply": "Jawaban backend uji", "mode": "ai", "agents": ["safety", "guide"], "memoryUsed": body.get("includeMemory", False)})
         if path == "/api/me/export" and method == "GET":
             return fulfill(route, {"exported_at": "2027-01-01T00:00:00Z", "data": {}})
@@ -105,6 +119,15 @@ with sync_playwright() as playwright:
     assert chat_request["body"]["includeMemory"] is True
     assert chat_request["authorization"] == "Bearer access-test"
 
+    page.locator("#companionInput").fill("uji krisis classifier")
+    page.locator('#chatForm button[type="submit"]').click()
+    page.wait_for_function("document.querySelector('#chatLog').textContent.includes('Hubungi layanan darurat uji')")
+    assert "Peringatan keselamatan" in page.locator("#chatStatus").inner_text()
+    page.locator("#companionInput").fill("uji classifier gagal")
+    page.locator('#chatForm button[type="submit"]').click()
+    page.wait_for_function("document.querySelector('#chatLog').textContent.includes('tidak dapat menyelesaikan')")
+    assert "Peringatan keselamatan" in page.locator("#chatStatus").inner_text()
+
     page.locator('.sidebar [data-view="journal"]').click()
     page.locator("#journalNote").fill("Refleksi remote uji")
     page.locator('#journalForm button[type="submit"]').click()
@@ -115,10 +138,23 @@ with sync_playwright() as playwright:
     page.locator("#goalInput").fill("Tujuan remote uji")
     page.locator("#saveGoal").click()
     assert any(item["path"] == "/api/goals" and item["method"] == "POST" for item in requests_seen)
+    page.wait_for_function(f"JSON.parse(localStorage.getItem('swara-kesadaran-v2')).goalId === '{GOAL_ID}'")
+    page.locator("#goalInput").fill("Tujuan remote diperbarui")
+    page.locator("#saveGoal").click()
+    page.wait_for_function("JSON.parse(localStorage.getItem('swara-kesadaran-v2')).goal === 'Tujuan remote diperbarui'")
+    assert any(item["path"] == f"/api/goals/{GOAL_ID}" and item["method"] == "PATCH" and item["body"].get("active") is True for item in requests_seen)
+    page.locator("#goalInput").fill("")
+    page.locator("#saveGoal").click()
+    page.wait_for_function("JSON.parse(localStorage.getItem('swara-kesadaran-v2')).goalId === null")
+    assert any(item["path"] == f"/api/goals/{GOAL_ID}" and item["method"] == "DELETE" for item in requests_seen)
 
     page.locator('.sidebar [data-view="affirmations"]').click()
-    page.locator("#affirmationList [data-done]").first.click()
+    done_button = page.locator("#affirmationList [data-done]").first
+    done_button.click()
     assert any(item["path"] == "/api/affirmations" and item["method"] == "POST" for item in requests_seen)
+    done_button.click()
+    page.wait_for_function("!JSON.parse(localStorage.getItem('swara-kesadaran-v2')).affirmations.includes('health')")
+    assert any(item["path"] == "/api/affirmations/health" and item["method"] == "DELETE" for item in requests_seen)
 
     page.locator('.sidebar [data-view="sessions"]').click()
     page.locator("#playAudio").click()

@@ -50,6 +50,10 @@ with sync_playwright() as playwright:
     page.wait_for_function("document.querySelector('#audioStatus').textContent.includes('diputar')")
     page.locator("#stopAudio").click()
     assert "dihentikan" in page.locator("#audioStatus").inner_text()
+    for _ in range(2):
+        page.locator("#playAudio").click()
+        page.wait_for_function("document.querySelector('#audioStatus').textContent.includes('diputar')")
+        page.locator("#stopAudio").click()
 
     page.locator("#view-sessions [data-open-ritual]").click()
     assert page.locator("#ritualModal").is_visible()
@@ -96,6 +100,25 @@ with sync_playwright() as playwright:
     assert terms_response.ok and privacy_response.ok
     assert "needs_source_review" in terms_response.text()
     assert "retensi provider" in privacy_response.text()
+    normalized = page.evaluate("normalizeState({goal: 'uji', accessToken: 'secret', refreshToken: 'secret', companion: {raw: 'chat'}})")
+    assert normalized["goal"] == "uji"
+    assert "accessToken" not in normalized and "refreshToken" not in normalized and "companion" not in normalized
+    remote_goals = page.evaluate("""() => {
+      const oldGoal = state.goal; const oldId = state.goalId;
+      const id = '123e4567-e89b-42d3-a456-426614174002';
+      state.goal = 'Goal lama'; state.goalId = id;
+      mergeRemoteData({goals: [{id, title: 'Goal nonaktif', active: false}]});
+      const inactive = {goal: state.goal, goalId: state.goalId};
+      state.goal = 'Goal lama'; state.goalId = id;
+      mergeRemoteData({goals: []});
+      const deleted = {goal: state.goal, goalId: state.goalId};
+      state.goal = oldGoal; state.goalId = oldId; save();
+      return {inactive, deleted};
+    }""")
+    assert remote_goals == {
+        "inactive": {"goal": "", "goalId": None},
+        "deleted": {"goal": "", "goalId": None},
+    }, remote_goals
     assert not errors, errors
     browser.close()
 

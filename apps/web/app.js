@@ -7,6 +7,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const API_BASE = String(window.SWARA_API_URL || '').replace(/\/+$/, '');
+const CRISIS_PATTERN = /bunuh diri|menyakiti diri|self[- ]?harm|ingin mati|mau mati|mengakhiri hidup|kill(?:ing)? myself|suicide|want to die|end (?:my|our) life|hurt myself/i;
 
 const defaultState = {
   goal: '', goalId: null, journal: [], sessions: 0, sessionRecords: [],
@@ -16,7 +17,12 @@ const defaultState = {
 
 function normalizeState(value) {
   const input = value && typeof value === 'object' ? value : {};
-  const state = { ...defaultState, ...input };
+  // Whitelist application fields so old/tampered storage cannot persist tokens,
+  // raw chat, or arbitrary sensitive properties into later exports.
+  const state = { ...defaultState };
+  Object.keys(defaultState).forEach(key => {
+    if (Object.hasOwn(input, key)) state[key] = input[key];
+  });
   state.goal = typeof state.goal === 'string' ? state.goal.slice(0, 140) : '';
   state.goalId = typeof state.goalId === 'string' ? state.goalId : null;
   state.journal = Array.isArray(state.journal) ? state.journal.filter(item => item && typeof item === 'object').slice(-100).map(item => ({
@@ -173,11 +179,22 @@ $('#affirmationList').addEventListener('click', async event => {
   if (done) {
     const id = done.dataset.done;
     const adding = !state.affirmations.includes(id);
+    const previousAffirmations = [...state.affirmations];
     state.affirmations = adding ? [...state.affirmations, id] : state.affirmations.filter(item => item !== id);
     save(); renderAffirmations(); renderStats();
-    if (adding && authSession) {
-      try { await apiRequest('/api/affirmations', { method: 'POST', body: { affirmation_key: id } }); }
-      catch (error) { toast('Tersimpan lokal; sinkronisasi afirmasi akan dicoba lagi.', true); }
+    if (authSession) {
+      try {
+        if (adding) await apiRequest('/api/affirmations', { method: 'POST', body: { affirmation_key: id } });
+        else await apiRequest(`/api/affirmations/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      } catch (error) {
+        if (!adding) {
+          // Do not leave a local unmark that the next remote sync would resurrect.
+          state.affirmations = previousAffirmations;
+          save(); renderAffirmations(); renderStats();
+          toast('Penghapusan server gagal; tanda afirmasi sebelumnya dipulihkan.', true);
+        } else toast('Tersimpan lokal; sinkronisasi afirmasi gagal.', true);
+        return;
+      }
     }
     toast(adding ? 'Progres afirmasi diperbarui.' : 'Tanda afirmasi dibatalkan.');
   }
@@ -243,15 +260,31 @@ function renderStats() {
 
 $('#saveGoal').addEventListener('click', async () => {
   const title = $('#goalInput').value.trim().slice(0, 140);
+  const previousGoal = state.goal;
+  const previousGoalId = state.goalId;
   state.goal = title;
   save(); renderStats();
-  if (authSession && title) {
+  if (authSession) {
     try {
-      const result = await apiRequest(state.goalId ? `/api/goals/${state.goalId}` : '/api/goals', { method: state.goalId ? 'PATCH' : 'POST', body: state.goalId ? { title } : { title } });
-      const goal = result.goal || result.goals?.[0];
-      if (goal?.id) state.goalId = goal.id;
-      save();
-    } catch (error) { toast('Niat tersimpan lokal; sinkronisasi akan dicoba lagi.', true); }
+      if (title) {
+        const result = await apiRequest(state.goalId ? `/api/goals/${state.goalId}` : '/api/goals', { method: state.goalId ? 'PATCH' : 'POST', body: state.goalId ? { title, active: true } : { title } });
+        const goal = result.goal || result.goals?.[0];
+        if (goal?.id) state.goalId = goal.id;
+        save();
+      } else if (previousGoalId) {
+        await apiRequest(`/api/goals/${encodeURIComponent(previousGoalId)}`, { method: 'DELETE' });
+        state.goalId = null;
+        save();
+      }
+    } catch (error) {
+      if (!title && previousGoalId) {
+        state.goal = previousGoal;
+        state.goalId = previousGoalId;
+        save(); renderStats();
+        toast('Penghapusan server gagal; niat sebelumnya dipulihkan.', true);
+      } else toast('Niat tersimpan lokal; sinkronisasi gagal.', true);
+      return;
+    }
   }
   toast(title ? 'Niat tersimpan.' : 'Niat dihapus.');
 });
@@ -275,7 +308,7 @@ $('#journalForm').addEventListener('submit', async event => {
     try {
       const result = await apiRequest('/api/journal', { method: 'POST', body: { mood: entry.mood, note: entry.note || null, sleep_hours: sleep === '' ? null : Number(sleep) } });
       if (result.entry?.id) { entry.remoteId = result.entry.id; entry.id = result.entry.id; save(); renderJournal(); }
-    } catch (error) { toast('Refleksi tersimpan lokal; sinkronisasi akan dicoba lagi.', true); }
+    } catch (error) { toast('Refleksi tersimpan lokal; sinkronisasi gagal.', true); return; }
   }
   toast('Refleksi tersimpan.');
 });
@@ -290,7 +323,7 @@ $('#journalList').addEventListener('click', async event => {
     const remoteId = button.dataset.remoteId || id;
     if (remoteId && !String(remoteId).startsWith('local-')) {
       try { await apiRequest(`/api/journal/${remoteId}`, { method: 'DELETE' }); }
-      catch (error) { toast('Catatan dihapus lokal; penghapusan server gagal.', true); }
+      catch (error) { toast('Catatan dihapus lokal; penghapusan server gagal.', true); return; }
     }
   }
   toast('Catatan dihapus dari browser.');
@@ -299,6 +332,8 @@ $('#journalList').addEventListener('click', async event => {
 // Original, low-volume Web Audio synthesis. No external recording or melody is used.
 let audioContext = null;
 let masterGain = null;
+let audioFilter = null;
+let audioGainNodes = [];
 let oscillators = [];
 let audioOn = false;
 let currentSession = '';
@@ -325,9 +360,15 @@ function updateAudioButtons() {
 
 function stopAudio() {
   clearTimeout(audioTimer); audioTimer = null;
-  if (audioContext && masterGain) masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.08);
-  const oldOscillators = oscillators; oscillators = [];
-  setTimeout(() => oldOscillators.forEach(oscillator => { try { oscillator.stop(); } catch (error) { /* already stopped */ } }), 260);
+  const oldMaster = masterGain; const oldFilter = audioFilter; const oldGains = audioGainNodes; const oldOscillators = oscillators;
+  masterGain = null; audioFilter = null; audioGainNodes = []; oscillators = [];
+  if (audioContext && oldMaster) oldMaster.gain.setTargetAtTime(0, audioContext.currentTime, 0.08);
+  setTimeout(() => {
+    oldOscillators.forEach(oscillator => { try { oscillator.stop(); } catch (error) { /* already stopped */ } });
+    oldGains.forEach(node => { try { node.disconnect(); } catch (error) { /* already disconnected */ } });
+    try { oldFilter?.disconnect(); } catch (error) { /* already disconnected */ }
+    try { oldMaster?.disconnect(); } catch (error) { /* already disconnected */ }
+  }, 260);
   audioOn = false; currentSession = '';
   updateAudioButtons();
   $('#audioStatus').textContent = 'Audio dihentikan.';
@@ -341,7 +382,7 @@ async function playAudio(kind) {
     if (!audioContext) audioContext = new AudioContext();
     await audioContext.resume();
     masterGain = audioContext.createGain(); masterGain.gain.value = 0; masterGain.connect(audioContext.destination);
-    const filter = audioContext.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1000; filter.Q.value = 0.4; filter.connect(masterGain);
+    audioFilter = audioContext.createBiquadFilter(); audioFilter.type = 'lowpass'; audioFilter.frequency.value = 1000; audioFilter.Q.value = 0.4; audioFilter.connect(masterGain);
     const style = $('#audioStyle').value || state.audioStyle;
     const musicPreset = $('#musicPreset').value || state.musicPreset;
     const selectedFrequency = audioPresets[$('#frequencyPreset').value] || audioPresets[kind] || audioPresets.relaksasi;
@@ -352,12 +393,12 @@ async function playAudio(kind) {
       const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
       oscillator.type = index % 2 ? 'triangle' : 'sine'; oscillator.frequency.value = frequency;
       gain.gain.value = (style === 'frequency' ? 0.12 : 0.18) / (index + 1);
-      oscillator.connect(gain); gain.connect(filter); oscillator.start(); oscillators.push(oscillator);
+      oscillator.connect(gain); gain.connect(audioFilter); oscillator.start(); oscillators.push(oscillator); audioGainNodes.push(gain);
     });
     if (style === 'both') {
       const frequencyOscillator = audioContext.createOscillator(); const frequencyGain = audioContext.createGain();
       frequencyOscillator.type = 'sine'; frequencyOscillator.frequency.value = selectedFrequency.frequency; frequencyGain.gain.value = 0.06;
-      frequencyOscillator.connect(frequencyGain); frequencyGain.connect(masterGain); frequencyOscillator.start(); oscillators.push(frequencyOscillator);
+      frequencyOscillator.connect(frequencyGain); frequencyGain.connect(masterGain); frequencyOscillator.start(); oscillators.push(frequencyOscillator); audioGainNodes.push(frequencyGain);
     }
     masterGain.gain.linearRampToValueAtTime((Number(volume.value) / 100) * 0.08, audioContext.currentTime + 1.2);
     audioOn = true; currentSession = kind; state.audioStyle = style; state.musicPreset = musicPreset; state.frequencyPreset = $('#frequencyPreset').value; state.audioDuration = Number($('#audioDuration').value); state.sessions += 1;
@@ -438,9 +479,16 @@ document.addEventListener('keydown', event => {
   }
 });
 
+function crisisSupportReply() {
+  return 'Saya turut prihatin. Kamu tidak harus melalui ini sendirian. Hubungi orang terdekat atau layanan darurat setempat sekarang, dan jangan sendirian jika kamu merasa dalam bahaya.';
+}
+function safetyUnavailableReply() {
+  return 'Saya tidak dapat menyelesaikan pemeriksaan keselamatan dengan aman saat ini. Jika kamu dalam bahaya atau merasa akan menyakiti diri, hubungi orang terdekat atau layanan darurat setempat sekarang. Silakan coba lagi nanti.';
+}
+
 function offlineCompanionReply(text) {
   const t = text.toLowerCase();
-  if (/bunuh diri|menyakiti diri|self[- ]?harm|ingin mati/.test(t)) return 'Saya turut prihatin. Kamu tidak harus melalui ini sendirian. Hubungi orang terdekat atau layanan darurat setempat sekarang, dan jangan sendirian jika kamu merasa dalam bahaya.';
+  if (CRISIS_PATTERN.test(t)) return crisisSupportReply();
   if (/cemas|takut|panik|gugup/.test(t)) return 'Saya mendengar bahwa ini terasa berat. Coba hentikan sejenak dan bernapas normal. Apa satu hal yang sedang kamu butuhkan: didengarkan, dirapikan, atau diarahkan?';
   if (/fokus|belajar|kerja|pekerjaan/.test(t)) return 'Mari pilih satu tugas paling penting, lalu kerjakan selama lima menit tanpa multitasking. Apa tugas itu?';
   if (/tidur|lelah|istirahat/.test(t)) return 'Istirahat juga bagian dari progres. Apakah kamu bisa menurunkan volume, meredupkan layar, dan memberi diri waktu tenang?';
@@ -467,16 +515,26 @@ async function sendCompanion(text) {
   if (!message) return;
   addMessage('user', message); chatMessages.push({ role: 'user', text: message }); $('#companionInput').value = ''; $('#chatStatus').textContent = 'SwarA sedang menyiapkan jawaban…';
   const submit = $('#chatForm button[type="submit"]'); submit.disabled = true;
-  let reply; let mode = 'demo';
+  let reply; let mode = 'demo'; let safetyEscalated = false;
+  const requestedMulti = runtimeConfig.aiMode === 'configured';
   if (authSession) {
     try {
-      const result = await apiRequest('/api/companion/chat', { method: 'POST', body: { message, includeMemory: state.memoryEnabled, agentMode: runtimeConfig.aiMode === 'configured' ? 'multi' : 'single' } });
-      reply = result.reply; mode = result.mode;
-    } catch (error) { reply = offlineCompanionReply(message); toast('Backend/AI tidak tersedia; jawaban demo offline digunakan.', true); }
+      const result = await apiRequest('/api/companion/chat', { method: 'POST', body: { message, includeMemory: state.memoryEnabled, agentMode: requestedMulti ? 'multi' : 'single' } });
+      if (typeof result.reply !== 'string' || !result.reply.trim()) throw new Error('Backend returned an invalid reply');
+      reply = result.reply; mode = result.mode || 'ai'; safetyEscalated = result.safetyEscalated === true;
+    } catch (error) {
+      if (requestedMulti) {
+        reply = safetyUnavailableReply(); mode = 'demo'; safetyEscalated = true;
+        toast('Pemeriksaan backend gagal; jawaban keselamatan digunakan.', true);
+      } else {
+        reply = offlineCompanionReply(message);
+        toast('Backend/AI tidak tersedia; jawaban demo offline digunakan.', true);
+      }
+    }
   } else reply = offlineCompanionReply(message);
   if (state.memoryEnabled && mode === 'demo' && !authSession) reply += ` Saya dapat menggunakan ${state.journal.length} refleksi lokal sebagai konteks hanya dengan izinmu.`;
   addMessage('bot', reply); chatMessages.push({ role: 'bot', text: reply }); chatMessages = chatMessages.slice(-30);
-  $('#chatStatus').textContent = mode === 'ai' ? 'Jawaban AI · bukan diagnosis atau terapi.' : 'Jawaban demo · bukan diagnosis atau terapi.';
+  $('#chatStatus').textContent = safetyEscalated ? 'Peringatan keselamatan · companion bukan layanan darurat.' : mode === 'ai' ? 'Jawaban AI · bukan diagnosis atau terapi.' : 'Jawaban demo · bukan diagnosis atau terapi.';
   submit.disabled = false; renderChatStatusOnly();
 }
 function renderChatStatusOnly() { $('#companionMode').textContent = authSession ? (runtimeConfig.aiMode === 'configured' ? 'Companion · AI terkonfigurasi' : 'Companion · demo backend') : 'Companion · demo offline rule-based'; }
@@ -580,7 +638,16 @@ async function loadRuntimeConfig() {
 
 function mergeRemoteData(remote) {
   if (remote.profile) state.memoryEnabled = remote.profile.ai_memory_consent === true;
-  if (Array.isArray(remote.goals) && remote.goals.length) { const goal = remote.goals.find(item => item.active) || remote.goals[0]; state.goal = goal.title; state.goalId = goal.id; }
+  if (Array.isArray(remote.goals)) {
+    if (remote.goals.length) {
+      const goal = remote.goals.find(item => item.active);
+      if (goal) { state.goal = goal.title; state.goalId = goal.id; }
+      else if (state.goalId) { state.goal = ''; state.goalId = null; }
+    } else if (state.goalId) {
+      // A previously synced goal was deleted remotely; do not resurrect it.
+      state.goal = ''; state.goalId = null;
+    }
+  }
   const journalMap = new Map();
   state.journal.forEach(entry => journalMap.set(entry.remoteId || entry.id, entry));
   (remote.entries || []).forEach(entry => journalMap.set(entry.id, { id: entry.id, remoteId: entry.id, date: new Date(entry.reflected_at).toLocaleString('id-ID'), mood: entry.mood || 'Biasa saja', sleep: entry.sleep_hours ?? '', note: entry.note || '' }));

@@ -66,9 +66,9 @@ Buka `http://localhost:4000`. Mode lokal tetap tersedia tanpa akun. Mode akun op
 
 ## Pengujian yang sudah dilakukan
 
-- `npm test` di `apps/api`: **9/9 lulus** dengan Supabase/AI mock, termasuk multi-agent safety→guide, eskalasi krisis lokal pada mode single, dan validasi body.
+- `npm test` di `apps/api` dan bundle `deploy/`: **13/13 lulus** dengan Supabase/AI mock, termasuk multi-agent safety→guide, eskalasi krisis lokal, validasi body, validasi `sleep_hours`, aktivasi goal, dan penghapusan goal/affirmasi yang ter-scope user.
 - Browser Playwright/Chromium: navigasi, modal, jurnal, companion, Web Audio, reset, literasi, dan privasi lulus tanpa error console.
-- Integrasi browser dengan Auth/API mock lulus untuk consent, chat multi-agent, jurnal, tujuan, afirmasi, audio, dan penghapusan data; regresi URL API ganda telah diperbaiki.
+- Integrasi browser dengan Auth/API mock lulus untuk consent, chat multi-agent, jurnal, tujuan, afirmasi, audio, dan penghapusan data; pengosongan niat dan pembatalan affirmasi ikut diverifikasi.
 - Audit aksesibilitas terarah lulus untuk nama field, dialog, focus trap, pengembalian fokus, navigasi mobile, dan overflow; PWA offline shell lulus tanpa cache API.
 - Static checks: HTML ID/referensi, JavaScript syntax, JSON, SVG, dan bundle deploy.
 - Supabase read-only inspection: 6 tabel, 24 policies, 3 triggers, RLS aktif; tidak ada perubahan skema pada pemeriksaan ini.

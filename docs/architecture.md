@@ -22,7 +22,7 @@ scripts/               # Pembangun bundle deploy
 
 ## Backend
 
-`apps/api/server.js` mengekspor `createApp()` dan hanya memanggil `listen()` saat dijalankan langsung. Endpoint mencakup profil/consent, goals, journal, sessions, affirmations, companion memory/chat, export, dan deletion. Autentikasi bearer diverifikasi melalui Supabase Auth; client Supabase memakai token pengguna sehingga RLS tetap berlaku.
+`apps/api/server.js` mengekspor `createApp()` dan hanya memanggil `listen()` saat dijalankan langsung. Endpoint mencakup profil/consent, goals, journal, sessions, affirmations (termasuk penghapusan per key), companion memory/chat, export, dan deletion. Autentikasi bearer diverifikasi melalui Supabase Auth; client Supabase memakai token pengguna sehingga RLS tetap berlaku.
 
 Keamanan dasar mencakup validasi input, body limit, security headers, CORS allowlist opsional, rate limit sederhana, penolakan service-role-looking key, dan error tanpa detail internal. Rate limit in-memory perlu diganti/dilengkapi dengan solusi terdistribusi untuk skala produksi.
 

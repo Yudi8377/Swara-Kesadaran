@@ -9,7 +9,7 @@ Proyek telah memiliki paket terintegrasi dan lulus tes lokal, tetapi **belum lay
 ## Gate teknis
 
 - [x] Instal dependensi npm dan jalankan backend secara lokal.
-- [x] Lulus 9/9 tes API dengan Supabase/AI mock.
+- [x] Lulus 13/13 tes API pada source dan bundle deploy dengan Supabase/AI mock.
 - [x] Lulus browser smoke test desktop dan mobile pada sumber dan bundle deploy.
 - [x] Lulus integrasi frontend–backend dengan Auth/API mock, termasuk pencegahan regresi URL API ganda.
 - [x] Lulus audit aksesibilitas terarah dan PWA offline shell; audit bukan sertifikasi WCAG penuh.
@@ -21,6 +21,8 @@ Proyek telah memiliki paket terintegrasi dan lulus tes lokal, tetapi **belum lay
 - [ ] Uji keamanan produksi, rate limiting terdistribusi, privasi, audit WCAG menyeluruh dengan alat/reviewer aksesibilitas, dan kompatibilitas browser/HP.
 - [x] Implementasikan mode multi-agent safety→guide dengan tes mock dan voice companion berbasis Web Speech API.
 - [x] Lulus regression eskalasi krisis lokal pada mode single/misconfigured dan regression escaping attribute konten.
+- [x] Perbaiki sinkronisasi penghapusan niat, goal nonaktif, aktivasi ulang goal, dan pembatalan affirmasi beserta regression test ter-scope user.
+- [x] Tambahkan validasi pembaruan `sleep_hours` pada jurnal serta uji regressi API.
 - [ ] Uji provider AI dan voice companion end-to-end pada perangkat target; lengkapi agen journal summary/content-license jika diperlukan untuk visi penuh.
 
 ## Gate konten dan budaya

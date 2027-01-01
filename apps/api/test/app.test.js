@@ -18,7 +18,7 @@ function fakeSupabase({ consent = true } = {}) {
       upsert(payload) { state.action = 'upsert'; state.payload = payload; calls.push({ table, method: 'upsert', payload }); return api; },
       update(payload) { state.action = 'update'; state.payload = payload; calls.push({ table, method: 'update', payload }); return api; },
       delete() { state.action = 'delete'; calls.push({ table, method: 'delete' }); return api; },
-      eq(column, value) { state.filters.push([column, value]); return api; },
+      eq(column, value) { state.filters.push([column, value]); calls.push({ table, method: 'eq', column, value }); return api; },
       order() { return api; },
       limit() { return api; },
       maybeSingle: async () => {
@@ -83,6 +83,51 @@ test('protected routes reject a missing bearer token', async () => {
   });
 });
 
+test('goal and affirmation deletion are scoped to the current user', async () => {
+  const db = fakeSupabase();
+  const app = createApp({
+    supabaseUrl: 'https://db.example.test', supabaseKey: 'publishable-test', rateLimit: false,
+    authenticate(req, res, next) { req.user = { id: USER_ID }; req.supabase = db.client; next(); },
+  });
+  await withServer(app, async base => {
+    const goalId = '123e4567-e89b-42d3-a456-426614174002';
+    const goalResult = await fetch(`${base}/api/goals/${goalId}`, { method: 'DELETE' });
+    assert.equal(goalResult.status, 204);
+    const affirmationResult = await fetch(`${base}/api/affirmations/health`, { method: 'DELETE' });
+    assert.equal(affirmationResult.status, 204);
+    const invalid = await fetch(`${base}/api/affirmations/not_valid!`, { method: 'DELETE' });
+    assert.equal(invalid.status, 400);
+    assert.equal(db.calls.some(call => call.table === 'goals' && call.method === 'eq' && call.column === 'user_id' && call.value === USER_ID), true);
+    assert.equal(db.calls.some(call => call.table === 'affirmation_completions' && call.method === 'eq' && call.column === 'affirmation_key' && call.value === 'health'), true);
+  });
+});
+
+test('journal sleep updates and goal reactivation are validated and user-scoped', async () => {
+  const db = fakeSupabase();
+  const app = createApp({
+    supabaseUrl: 'https://db.example.test', supabaseKey: 'publishable-test', rateLimit: false,
+    authenticate(req, res, next) { req.user = { id: USER_ID }; req.supabase = db.client; next(); },
+  });
+  const goalId = '123e4567-e89b-42d3-a456-426614174002';
+  const entryId = '123e4567-e89b-42d3-a456-426614174003';
+  const patch = (base, path, body) => fetch(`${base}${path}`, {
+    method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  await withServer(app, async base => {
+    assert.equal((await patch(base, `/api/goals/${goalId}`, { active: 'yes' })).status, 400);
+    assert.equal((await patch(base, `/api/goals/${goalId}`, { title: 'Tujuan baru', active: true })).status, 200);
+    const goalUpdate = db.calls.find(call => call.table === 'goals' && call.method === 'update');
+    assert.deepEqual(goalUpdate.payload, { title: 'Tujuan baru', active: true });
+    assert.equal(db.calls.some(call => call.table === 'goals' && call.method === 'eq' && call.column === 'user_id' && call.value === USER_ID), true);
+
+    assert.equal((await patch(base, `/api/journal/${entryId}`, { sleep_hours: 25 })).status, 400);
+    assert.equal((await patch(base, `/api/journal/${entryId}`, { sleep_hours: 7.5 })).status, 200);
+    const journalUpdate = db.calls.find(call => call.table === 'journal_entries' && call.method === 'update');
+    assert.deepEqual(journalUpdate.payload, { sleep_hours: 7.5 });
+    assert.equal(db.calls.some(call => call.table === 'journal_entries' && call.method === 'eq' && call.column === 'user_id' && call.value === USER_ID), true);
+  });
+});
+
 test('demo companion works without sending memory and rejects invalid input', async () => {
   const db = fakeSupabase();
   const app = createApp({
@@ -135,6 +180,25 @@ test('malformed and missing JSON bodies return client errors instead of crashes'
   });
 });
 
+test('invalid scalar types and oversized JSON are rejected safely', async () => {
+  const db = fakeSupabase();
+  const app = createApp({
+    supabaseUrl: 'https://db.example.test', supabaseKey: 'publishable-test', rateLimit: false,
+    authenticate(req, res, next) { req.user = { id: USER_ID }; req.supabase = db.client; next(); },
+  });
+  await withServer(app, async base => {
+    const post = (path, body) => fetch(`${base}${path}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+    });
+    assert.equal((await post('/api/journal', { mood: false, note: 'uji' })).status, 400);
+    assert.equal((await post('/api/journal', { note: 'uji', sleep_hours: true })).status, 400);
+    assert.equal((await post('/api/sessions', { kind: 'fokus', duration_seconds: true })).status, 400);
+    assert.equal((await post('/api/companion/chat', { message: 'Halo', agentMode: false })).status, 400);
+    const oversized = await post('/api/companion/chat', { message: 'x'.repeat(33 * 1024) });
+    assert.equal(oversized.status, 413);
+  });
+});
+
 test('multi-agent mode runs safety then guide and returns agent metadata', async () => {
   const db = fakeSupabase();
   let providerCalls = 0;
@@ -159,6 +223,64 @@ test('multi-agent mode runs safety then guide and returns agent metadata', async
   });
 });
 
+test('multi-agent safety failures fail closed and provider redirects are blocked', async () => {
+  const db = fakeSupabase();
+  const baseOptions = {
+    supabaseUrl: 'https://db.example.test', supabaseKey: 'publishable-test', rateLimit: false,
+    authenticate(req, res, next) { req.user = { id: USER_ID }; req.supabase = db.client; next(); },
+  };
+  let providerCalls = 0;
+  let providerInit;
+  const unsafeApp = createApp({
+    ...baseOptions,
+    aiUrl: 'https://ai.example.test/chat', aiKey: 'test-key', aiModel: 'test-model', aiAllowedHosts: 'ai.example.test',
+    fetchImpl: async (url, init) => {
+      providerCalls += 1; providerInit = init;
+      return response({ choices: [{ message: { content: JSON.stringify({ safe: false }) } }] });
+    },
+  });
+  await withServer(unsafeApp, async base => {
+    const result = await fetch(`${base}/api/companion/chat`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: 'Saya butuh bantuan', agentMode: 'multi' }),
+    }).then(r => r.json());
+    assert.equal(result.safetyEscalated, true);
+    assert.deepEqual(result.agents, ['safety']);
+    assert.match(result.reply, /darurat/i);
+    assert.equal(providerCalls, 1);
+    assert.equal(providerInit.redirect, 'error');
+  });
+
+  const failingApp = createApp({
+    ...baseOptions,
+    aiUrl: 'https://ai.example.test/chat', aiKey: 'test-key', aiModel: 'test-model', aiAllowedHosts: 'ai.example.test',
+    fetchImpl: async () => { throw new Error('provider unavailable'); },
+  });
+  await withServer(failingApp, async base => {
+    const result = await fetch(`${base}/api/companion/chat`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: 'Saya butuh bantuan', agentMode: 'multi' }),
+    }).then(r => r.json());
+    assert.equal(result.safetyUnavailable, true);
+    assert.equal(result.safetyEscalated, true);
+    assert.match(result.reply, /tidak dapat/i);
+  });
+
+  const invalidUrlApp = createApp({
+    ...baseOptions,
+    aiUrl: 'ftp://localhost/chat', aiKey: 'test-key', aiModel: 'test-model',
+    fetchImpl: async () => { providerCalls += 1; return response({}); },
+  });
+  await withServer(invalidUrlApp, async base => {
+    const result = await fetch(`${base}/api/companion/chat`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: 'Halo', agentMode: 'single' }),
+    });
+    assert.equal(result.status, 502);
+  });
+  assert.equal(providerCalls, 1);
+});
+
 test('AI memory requires explicit consent', async () => {
   const db = fakeSupabase({ consent: false });
   const app = createApp({
@@ -181,14 +303,16 @@ test('local crisis input escalates safely in single AI mode without a provider c
     fetchImpl: async () => { providerCalls += 1; return response({ choices: [{ message: { content: 'unexpected' } }] }); },
   });
   await withServer(app, async base => {
-    const result = await fetch(`${base}/api/companion/chat`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ message: 'Saya ingin mati', agentMode: 'single' }),
-    }).then(r => r.json());
-    assert.equal(result.mode, 'ai');
-    assert.equal(result.safetyEscalated, true);
-    assert.deepEqual(result.agents, ['safety']);
-    assert.match(result.reply, /darurat/i);
+    for (const message of ['Saya ingin mati', 'I want to kill myself', 'Saya ingin mengakhiri hidup']) {
+      const result = await fetch(`${base}/api/companion/chat`, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ message, agentMode: 'single' }),
+      }).then(r => r.json());
+      assert.equal(result.mode, 'ai');
+      assert.equal(result.safetyEscalated, true);
+      assert.deepEqual(result.agents, ['safety']);
+      assert.match(result.reply, /darurat/i);
+    }
     assert.equal(providerCalls, 0);
   });
 
