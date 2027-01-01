@@ -22,6 +22,7 @@ docs/content-licensing.md                  # Aturan penggunaan konten eksternal
 docs/runtime-testing.md                    # Status dan panduan uji runtime
 docs/literasi-lintas-tradisi.md            # Prinsip kurasi literasi lintas tradisi
 content/literasi.schema.json               # Skema konten literasi/affirmasi/audio
+content/drafts.json                        # Draft paraphrase dengan rujukan; belum dipublikasikan
 content/README.md                          # Panduan kurasi konten
 .gitignore
 ```
@@ -46,7 +47,7 @@ Buka `http://localhost:3000`. Prototipe tidak memerlukan dependensi eksternal.
 - Skeleton backend Express/Supabase sudah disertakan; integrasi model AI masih belum diimplementasikan.
 - Pemeriksaan sintaks dan ZIP berhasil; uji runtime API masih menunggu dependensi/npm di lingkungan lokal. Lihat `docs/runtime-testing.md`.
 - SQL telah dilengkapi guard untuk trigger dan policy agar lebih aman saat dijalankan ulang; tetap tinjau objek yang sudah ada.
-- Modul **Literasi Lintas Tradisi** sudah tersedia dengan refleksi universal original dan tiga mode tampilan; konten tradisi spesifik belum diaktifkan sebelum verifikasi sumber, konteks, dan review.
+- Modul **Literasi Lintas Tradisi** sudah tersedia dengan refleksi universal original dan tiga mode tampilan. Empat draft paraphrase dengan rujukan sudah disiapkan di `content/drafts.json`, tetapi belum diaktifkan sebelum review budaya.
 
 ## Menjalankan skeleton backend
 

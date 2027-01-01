@@ -1,0 +1,114 @@
+[
+  {
+    "id": "quran-49-13",
+    "tradition": "Islam",
+    "contentType": "paraphrase_with_source",
+    "theme": "Saling mengenal dan menghormati keberagaman",
+    "source": {
+      "title": "Al-Qur'an",
+      "reference": "Quran 49:13 (Al-Hujurat)",
+      "url": "https://quran.com/al-hujurat/13",
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review required before any direct quotation"
+    },
+    "summary": "Ayat ini menyampaikan bahwa keberagaman manusia diciptakan agar saling mengenal, dengan penilaian yang berpusat pada ketakwaan.",
+    "affirmation": "Saya menghormati keberagaman dan membuka diri untuk saling mengenal.",
+    "attribution": {
+      "alwaysShow": true,
+      "showInAffirmation": true,
+      "showInLiteracy": true
+    },
+    "audio": {
+      "style": "Ambient reflektif original",
+      "originalOrLicense": "Original, belum diproduksi",
+      "frequencyPreset": "relaksasi",
+      "notes": "Bukan rekaman atau melodi suci; hanya inspirasi suasana."
+    },
+    "reviewStatus": "needs_cultural_review",
+    "notes": "Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Islam."
+  },
+  {
+    "id": "dhammapada-5",
+    "tradition": "Buddha",
+    "contentType": "paraphrase_with_source",
+    "theme": "Non-kebencian dan pengendalian diri",
+    "source": {
+      "title": "Dhammapada",
+      "reference": "Dhammapada 5, Chapter 1",
+      "url": "https://www.buddhanet.net/e-learning/buddhism/dp01/",
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review translation and license before direct quotation"
+    },
+    "summary": "Bagian ini menekankan bahwa kebencian tidak diselesaikan dengan kebencian, melainkan dengan non-kebencian.",
+    "affirmation": "Saya memilih empati dan pengendalian diri daripada membalas kebencian.",
+    "attribution": {
+      "alwaysShow": true,
+      "showInAffirmation": true,
+      "showInLiteracy": true
+    },
+    "audio": {
+      "style": "Ambient reflektif original",
+      "originalOrLicense": "Original, belum diproduksi",
+      "frequencyPreset": "relaksasi",
+      "notes": "Bukan rekaman atau melodi suci; hanya inspirasi suasana."
+    },
+    "reviewStatus": "needs_cultural_review",
+    "notes": "Paraphrase, bukan kutipan. Perlu review oleh praktisi atau pakar Buddha."
+  },
+  {
+    "id": "bhagavad-gita-2-47",
+    "tradition": "Hindu",
+    "contentType": "paraphrase_with_source",
+    "theme": "Tindakan yang bertanggung jawab",
+    "source": {
+      "title": "Bhagavad Gita",
+      "reference": "Bhagavad Gita 2.47",
+      "url": "https://heritage.iitk.ac.in/SBG/2.47?view=simple",
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review context and license before direct quotation"
+    },
+    "summary": "Bagian ini menekankan tanggung jawab untuk melakukan tindakan yang benar tanpa terikat pada hasil.",
+    "affirmation": "Saya melakukan bagian saya dengan jujur dan bertanggung jawab.",
+    "attribution": {
+      "alwaysShow": true,
+      "showInAffirmation": true,
+      "showInLiteracy": true
+    },
+    "audio": {
+      "style": "Ambient reflektif original",
+      "originalOrLicense": "Original, belum diproduksi",
+      "frequencyPreset": "fokus",
+      "notes": "Bukan rekaman atau melodi suci; hanya inspirasi suasana."
+    },
+    "reviewStatus": "needs_cultural_review",
+    "notes": "Paraphrase dalam konteks karma yoga; perlu review oleh praktisi atau pakar Hindu."
+  },
+  {
+    "id": "matthew-5-7",
+    "tradition": "Kristen",
+    "contentType": "paraphrase_with_source",
+    "theme": "Belas kasihan",
+    "source": {
+      "title": "Alkitab",
+      "reference": "Matius 5:7",
+      "url": "https://bible.usccb.org/bible/matthew/5",
+      "license": "Paraphrase only; no direct quotation included",
+      "permission": "Review translation and license before direct quotation"
+    },
+    "summary": "Bagian ini menempatkan belas kasihan sebagai bagian dari ajaran kebahagiaan dalam Khotbah di Bukit.",
+    "affirmation": "Saya memilih belas kasihan dalam hubungan sehari-hari.",
+    "attribution": {
+      "alwaysShow": true,
+      "showInAffirmation": true,
+      "showInLiteracy": true
+    },
+    "audio": {
+      "style": "Ambient reflektif original",
+      "originalOrLicense": "Original, belum diproduksi",
+      "frequencyPreset": "relaksasi",
+      "notes": "Bukan rekaman atau melodi suci; hanya inspirasi suasana."
+    },
+    "reviewStatus": "needs_cultural_review",
+    "notes": "Paraphrase, bukan kutipan dari terjemahan USCCB. Perlu review oleh praktisi atau pakar Kristen."
+  }
+]

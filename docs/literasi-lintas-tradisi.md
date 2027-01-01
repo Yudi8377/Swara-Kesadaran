@@ -25,4 +25,4 @@ Menambahkan lapisan literasi dan afirmasi yang terinspirasi dari berbagai tradis
 
 ## Status awal
 
-Fondasi dokumentasi dan skema konten sudah disiapkan. Konten tradisi spesifik belum diaktifkan dalam prototipe sampai sumber dan reviewnya lengkap.
+Fondasi dokumentasi dan skema konten sudah disiapkan. `content/drafts.json` memuat empat draft paraphrase dengan rujukan untuk Islam, Buddha, Hindu, dan Kristen. Semua draft berstatus `needs_cultural_review` dan belum diaktifkan dalam prototipe. Primbon Nusantara belum diisi sampai tersedia rujukan lokal dan reviewer yang memahami konteksnya.
