@@ -20,6 +20,7 @@ docs/privacy.md                            # Kebijakan data dan memori
 docs/safety.md                             # Batas keamanan aplikasi
 docs/content-licensing.md                  # Aturan penggunaan konten eksternal
 docs/runtime-testing.md                    # Status dan panduan uji runtime
+docs/production-readiness.md               # Gate live dan komersial
 docs/literasi-lintas-tradisi.md            # Prinsip kurasi literasi lintas tradisi
 content/literasi.schema.json               # Skema konten literasi/affirmasi/audio
 content/drafts.json                        # Draft paraphrase dengan rujukan; belum dipublikasikan
@@ -44,7 +45,7 @@ Buka `http://localhost:3000`. Prototipe tidak memerlukan dependensi eksternal.
 - Audio adalah ambient original melalui Web Audio API, bukan klaim hipnoterapi atau penyembuhan.
 - Data prototipe disimpan di `localStorage` browser.
 - SQL Supabase sudah dicoba diterapkan. Migration melaporkan error karena trigger sudah ada, tetapi verifikasi menunjukkan tabel, policy, trigger, dan RLS sudah terbuat. Migration history masih kosong; tinjau sebelum menjalankan ulang.
-- Skeleton backend Express/Supabase sudah disertakan; integrasi model AI masih belum diimplementasikan.
+- Skeleton backend Express/Supabase dan endpoint companion AI dengan fallback demo sudah disertakan; integrasi model AI produksi masih memerlukan konfigurasi dan uji runtime.
 - Pemeriksaan sintaks dan ZIP berhasil; uji runtime API masih menunggu dependensi/npm di lingkungan lokal. Lihat `docs/runtime-testing.md`.
 - SQL telah dilengkapi guard untuk trigger dan policy agar lebih aman saat dijalankan ulang; tetap tinjau objek yang sudah ada.
 - Modul **Literasi Lintas Tradisi** sudah tersedia dengan refleksi universal original dan tiga mode tampilan. Lima draft paraphrase dengan rujukan sudah disiapkan di `content/drafts.json` dan ditampilkan sebagai antrian kurasi read-only di modul Literasi; draft belum diaktifkan sebelum review budaya.

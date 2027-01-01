@@ -33,5 +33,10 @@ Backend memverifikasi token melalui Supabase Auth, lalu membuat client Supabase 
 - `GET|POST /api/journal`
 - `GET|POST /api/sessions`
 - `GET|POST /api/companion/memory` — wajib `ai_memory_consent = true`
+- `POST /api/companion/chat` — companion dengan fallback demo offline
 
-Endpoint chat/model AI akan ditambahkan setelah integrasi model dan kebijakan privasi disetujui.
+## Konfigurasi AI
+
+Isi `AI_API_URL`, `AI_API_KEY`, dan `AI_MODEL` pada environment yang aman. Endpoint mendukung provider kompatibel Chat Completions. Jika variabel belum diisi, endpoint mengembalikan mode `demo` dengan jawaban aturan sederhana. Memori hanya dikirim ke provider ketika request memiliki `includeMemory: true` dan pengguna telah memberi consent.
+
+Jangan membagikan `AI_API_KEY` di chat atau repository. Untuk produksi, tambahkan rate limiting, monitoring, dan kebijakan privasi provider.

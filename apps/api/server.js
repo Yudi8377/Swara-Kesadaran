@@ -207,6 +207,69 @@ app.post('/api/companion/memory', asyncRoute(async (req, res) => {
   res.status(201).json({ memory: data });
 }));
 
+function fallbackCompanionReply(text) {
+  const t = text.toLowerCase();
+  if (/cemas|takut|panik|gugup/.test(t)) return 'Saya mendengar bahwa ini terasa berat. Coba bernapas normal dan tuliskan satu hal yang paling Anda butuhkan saat ini: didengarkan, dirapikan, atau diarahkan?';
+  if (/fokus|kerja|belajar|pekerjaan/.test(t) || /tidur|lelah|istirahat/.test(t)) return 'Mari pilih satu tindakan kecil yang paling penting hari ini, lalu kerjakan selama lima menit tanpa multitasking.';
+  if (/usaha|keuangan|bisnis/.test(t)) return 'Pecah tujuan usaha atau keuangan Anda menjadi satu tindakan nyata dan terukur untuk hari ini.';
+  return 'Terima kasih sudah berbagi. Apa satu hal yang ingin Anda rasakan lebih ringan atau lebih terarah hari ini?';
+}
+
+async function generateCompanionReply(text, memoryContext = '') {
+  const aiUrl = process.env.AI_API_URL;
+  const aiKey = process.env.AI_API_KEY;
+  const aiModel = process.env.AI_MODEL;
+  if (!aiUrl || !aiKey || !aiModel) {
+    return { reply: fallbackCompanionReply(text), mode: 'demo' };
+  }
+
+  const messages = [{
+    role: 'system',
+    content: 'You are SwarA, a wellness reflection companion. Respond in Indonesian unless the user writes in another language. Do not diagnose, prescribe, or claim to heal. Do not manipulate the user. If the user may be in crisis, encourage contacting qualified professional help or emergency services. Keep responses calm, concise, and respectful of religious and cultural beliefs.',
+  }];
+  if (memoryContext) {
+    messages.push({ role: 'system', content: `Ringkasan refleksi yang disetujui pengguna: ${memoryContext}` });
+  }
+  messages.push({ role: 'user', content: text });
+
+  const response = await fetch(aiUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${aiKey}`,
+    },
+    body: JSON.stringify({ model: aiModel, messages }),
+  });
+  if (!response.ok) throw new Error(`AI provider returned ${response.status}`);
+  const data = await response.json();
+  const reply = data.choices?.[0]?.message?.content || data.output_text || data.text;
+  if (typeof reply !== 'string' || !reply.trim()) throw new Error('AI provider returned no content');
+  return { reply: reply.trim(), mode: 'ai' };
+}
+
+app.post('/api/companion/chat', asyncRoute(async (req, res) => {
+  const message = cleanText(req.body.message, 500, true);
+  if (!message) return res.status(400).json({ error: 'Invalid message' });
+
+  let memoryContext = '';
+  if (req.body.includeMemory === true) {
+    if (!await hasMemoryConsent(req, res)) return;
+    const [{ data: memories, error: memoryError }, { data: journal, error: journalError }] = await Promise.all([
+      req.supabase.from('companion_memory').select('summary').order('created_at', { ascending: false }).limit(5),
+      req.supabase.from('journal_entries').select('note').order('reflected_at', { ascending: false }).limit(3),
+    ]);
+    if (memoryError) return dbError(res, memoryError);
+    if (journalError) return dbError(res, journalError);
+    memoryContext = [
+      ...(memories || []).map(item => item.summary),
+      ...(journal || []).map(item => item.note).filter(Boolean),
+    ].join('\n').slice(0, 4000);
+  }
+
+  const result = await generateCompanionReply(message, memoryContext);
+  res.json(result);
+}));
+
 app.use((error, req, res, next) => {
   console.error(error?.message || error);
   res.status(500).json({ error: 'Internal server error' });
