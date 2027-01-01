@@ -6,6 +6,10 @@ Paket hasil kerja untuk diunggah secara manual ke repository GitHub `Swara-Kesad
 
 ```text
 apps/web/index.html                         # Prototipe web mandiri
+apps/api/server.js                          # Skeleton backend Express + Supabase
+apps/api/package.json                       # Dependensi backend
+apps/api/.env.example                       # Template konfigurasi tanpa kredensial
+apps/api/README.md                          # Panduan backend
 apps/web/assets/Afirmasi_2027_Kartu_HP.png # Aset kartu affirmasi untuk HP
 apps/web/assets/Afirmasi_2027_Kartu.pdf    # Aset kartu affirmasi untuk cetak
 supabase/migrations/001_initial_schema.sql # SQL awal untuk ditinjau
@@ -33,7 +37,20 @@ Buka `http://localhost:3000`. Prototipe tidak memerlukan dependensi eksternal.
 - Audio adalah ambient original melalui Web Audio API, bukan klaim hipnoterapi atau penyembuhan.
 - Data prototipe disimpan di `localStorage` browser.
 - SQL Supabase sudah dicoba diterapkan. Migration melaporkan error karena trigger sudah ada, tetapi verifikasi menunjukkan tabel, policy, trigger, dan RLS sudah terbuat. Migration history masih kosong; tinjau sebelum menjalankan ulang.
-- Backend produksi dan integrasi model AI belum diimplementasikan.
+- Skeleton backend Express/Supabase sudah disertakan; integrasi model AI masih belum diimplementasikan.
+- SQL telah dilengkapi guard untuk trigger dan policy agar lebih aman saat dijalankan ulang; tetap tinjau objek yang sudah ada.
+
+## Menjalankan skeleton backend
+
+```bash
+cd apps/api
+cp .env.example .env
+# Isi SUPABASE_URL dan SUPABASE_ANON_KEY pada .env
+npm install
+npm start
+```
+
+Backend memerlukan user access token dalam header `Authorization: Bearer ...`. Lihat `apps/api/README.md` untuk endpoint dan batas keamanannya.
 
 ## Unggah manual ke GitHub
 

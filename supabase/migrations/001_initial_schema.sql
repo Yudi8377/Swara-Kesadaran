@@ -1,6 +1,6 @@
 -- Swara Kesadaran — initial schema
--- Review only: this file has NOT been applied to the Supabase project.
--- Run once on an empty public schema after reviewing RLS and grants.
+-- Initial schema with trigger/policy guards for safer reruns.
+-- Review current objects and RLS before running; table definitions use IF NOT EXISTS.
 
 begin;
 
@@ -84,14 +84,17 @@ begin
 end;
 $$;
 
+drop trigger if exists profiles_set_updated_at on public.profiles;
 create trigger profiles_set_updated_at
 before update on public.profiles
 for each row execute function public.set_updated_at();
 
+drop trigger if exists goals_set_updated_at on public.goals;
 create trigger goals_set_updated_at
 before update on public.goals
 for each row execute function public.set_updated_at();
 
+drop trigger if exists companion_memory_set_updated_at on public.companion_memory;
 create trigger companion_memory_set_updated_at
 before update on public.companion_memory
 for each row execute function public.set_updated_at();
@@ -103,57 +106,81 @@ alter table public.sessions enable row level security;
 alter table public.companion_memory enable row level security;
 alter table public.affirmation_completions enable row level security;
 
+drop policy if exists profiles_select_own on public.profiles;
 create policy profiles_select_own on public.profiles
   for select to authenticated using (auth.uid() = id);
+drop policy if exists profiles_insert_own on public.profiles;
 create policy profiles_insert_own on public.profiles
   for insert to authenticated with check (auth.uid() = id);
+drop policy if exists profiles_update_own on public.profiles;
 create policy profiles_update_own on public.profiles
   for update to authenticated using (auth.uid() = id) with check (auth.uid() = id);
+drop policy if exists profiles_delete_own on public.profiles;
 create policy profiles_delete_own on public.profiles
   for delete to authenticated using (auth.uid() = id);
 
+drop policy if exists goals_select_own on public.goals;
 create policy goals_select_own on public.goals
   for select to authenticated using (auth.uid() = user_id);
+drop policy if exists goals_insert_own on public.goals;
 create policy goals_insert_own on public.goals
   for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists goals_update_own on public.goals;
 create policy goals_update_own on public.goals
   for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists goals_delete_own on public.goals;
 create policy goals_delete_own on public.goals
   for delete to authenticated using (auth.uid() = user_id);
 
+drop policy if exists journal_select_own on public.journal_entries;
 create policy journal_select_own on public.journal_entries
   for select to authenticated using (auth.uid() = user_id);
+drop policy if exists journal_insert_own on public.journal_entries;
 create policy journal_insert_own on public.journal_entries
   for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists journal_update_own on public.journal_entries;
 create policy journal_update_own on public.journal_entries
   for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists journal_delete_own on public.journal_entries;
 create policy journal_delete_own on public.journal_entries
   for delete to authenticated using (auth.uid() = user_id);
 
+drop policy if exists sessions_select_own on public.sessions;
 create policy sessions_select_own on public.sessions
   for select to authenticated using (auth.uid() = user_id);
+drop policy if exists sessions_insert_own on public.sessions;
 create policy sessions_insert_own on public.sessions
   for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists sessions_update_own on public.sessions;
 create policy sessions_update_own on public.sessions
   for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists sessions_delete_own on public.sessions;
 create policy sessions_delete_own on public.sessions
   for delete to authenticated using (auth.uid() = user_id);
 
+drop policy if exists companion_memory_select_own on public.companion_memory;
 create policy companion_memory_select_own on public.companion_memory
   for select to authenticated using (auth.uid() = user_id);
+drop policy if exists companion_memory_insert_own on public.companion_memory;
 create policy companion_memory_insert_own on public.companion_memory
   for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists companion_memory_update_own on public.companion_memory;
 create policy companion_memory_update_own on public.companion_memory
   for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists companion_memory_delete_own on public.companion_memory;
 create policy companion_memory_delete_own on public.companion_memory
   for delete to authenticated using (auth.uid() = user_id);
 
+drop policy if exists affirmation_select_own on public.affirmation_completions;
 create policy affirmation_select_own on public.affirmation_completions
   for select to authenticated using (auth.uid() = user_id);
+drop policy if exists affirmation_insert_own on public.affirmation_completions;
 create policy affirmation_insert_own on public.affirmation_completions
   for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists affirmation_update_own on public.affirmation_completions;
 create policy affirmation_update_own on public.affirmation_completions
   for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists affirmation_delete_own on public.affirmation_completions;
 create policy affirmation_delete_own on public.affirmation_completions
   for delete to authenticated using (auth.uid() = user_id);
 

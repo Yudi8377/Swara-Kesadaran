@@ -5,7 +5,7 @@
 ```text
 apps/
   web/                 # PWA dan antarmuka pengguna
-  api/                 # Backend dan integrasi AI, belum diimplementasikan
+  api/                 # Skeleton backend Express/Supabase
 packages/
   shared/              # Tipe data dan aturan bersama
 supabase/
@@ -17,9 +17,9 @@ docs/
   content-licensing.md
 ```
 
-## Backend masa depan
+## Backend
 
-Backend sebaiknya memiliki endpoint terpisah untuk:
+Skeleton Express/Supabase sudah tersedia di `apps/api`. Backend sebaiknya memiliki endpoint terpisah untuk:
 
 - autentikasi dan profil pengguna;
 - preferensi dan consent memori AI;
